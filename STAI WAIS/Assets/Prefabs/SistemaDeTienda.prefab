@@ -4100,7 +4100,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8036854191050629236
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4180,16 +4180,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Botones_tienda
   ventana: {fileID: 8768101104262438019}
   boton: {fileID: 3671429475584410607}
-  gameManager: {fileID: 0}
   player: {fileID: 0}
   troops:
-  - {fileID: 2705571814516224481, guid: 2a19dcc453371a74bb067980c7fd2a06, type: 3}
-  - {fileID: 2705571814516224481, guid: 25318f7fe72e67f48a9f369962ebea3b, type: 3}
-  - {fileID: 2705571814516224481, guid: 74ded84e9d5fd6e4f86176892ef6a637, type: 3}
-  - {fileID: 2705571814516224481, guid: 719e12a03189d1442aedddf91586c4d7, type: 3}
-  - {fileID: 2705571814516224481, guid: 851e11762d626b94da958eab1d4dc1d1, type: 3}
-  - {fileID: 2705571814516224481, guid: c641ccb5d5cc1a347b25e5d001f55102, type: 3}
-  - {fileID: 2705571814516224481, guid: 7fb47fb4a0791dd4e93aef037b41d1e3, type: 3}
+  - {fileID: 5674261329887699120, guid: e8421c5cbecb7114c98a373cb95cb010, type: 3}
+  - {fileID: -4939925475776703209, guid: ced35092c1e4087459aa773a504a0808, type: 3}
+  - {fileID: -7495714381606187131, guid: 1c40c50ae6308254b8c652323a7b74d3, type: 3}
+  - {fileID: 2074064472521130050, guid: 4d365e191bcc5ff488714b714e25b37e, type: 3}
+  - {fileID: -8720059250120229199, guid: 6ea7b60c1dbaf854ab0d0548fd6d3174, type: 3}
+  - {fileID: -9033096892636416898, guid: 4437d0baa20cca44b86442b5f1fed441, type: 3}
+  - {fileID: -6378629955758997280, guid: d5700a2eb6b0a6a4885f230a3de2848a, type: 3}
+  gridManager: {fileID: 0}
   textoNombre: {fileID: 3601920612244337981}
   textoDescripcion: {fileID: 8859595423345854895}
   textoCreditos: {fileID: 2735471027726920085}

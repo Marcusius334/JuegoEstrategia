@@ -446,5 +446,5 @@ MonoBehaviour:
     factionTroopName: Tie avanzado
     factionDescription: Un tie hecho para arrasar contra las naves enemigas
     sprite: {fileID: 5339220066031868377, guid: 3714e88fe1f638b43a957b1caa0180fe, type: 3}
-  estructurasConstruibles: 00000000010000000200000003000000
+  estructurasConstruibles: 00000000
   healthBar: {fileID: 3448152127295461160}

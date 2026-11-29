@@ -65,6 +65,9 @@ public class Botones_tienda : MonoBehaviour
         //Abrimos la tienda y ocultamos el botón:
         ventana.SetActive(true);
         boton.SetActive(false);
+
+        //Desmarcamos las casillas marcadas por si hubo alguna nave seleccionada:
+        DesmarcarCasillas();
     }
 
     public void CloseWindow()
@@ -141,6 +144,24 @@ public class Botones_tienda : MonoBehaviour
         textoVelocity.text = naveActual.velocity.ToString();
 
         marcosBotones[tier].SetActive(true);
+    }
+
+    public void DesmarcarCasillas()
+    {
+        foreach (Structure estructura in gridManager.estructuras)
+        {
+            HexCell estrcuturaCell = estructura.GetComponentInParent<HexCell>();
+            for (int i = 0; i < 6; i++) 
+            {
+                Debug.Log("3");
+                HexCoordinates coordinates = estrcuturaCell.Coordinates.GetNeighbor(i);
+                if (gridManager.CoordinateInWorld(coordinates))
+                {
+                    HexCell neighbourCell = gridManager.GetCell(coordinates);
+                    neighbourCell.EnableBorder(false);
+                }
+            }
+        }
     }
     
     // Update is called once per frame
