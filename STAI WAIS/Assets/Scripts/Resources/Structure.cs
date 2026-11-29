@@ -6,15 +6,24 @@ public class Structure : MonoBehaviour
     [SerializeField] private StructureTpe structureType;
     public StructureTpe StructureType => structureType;
 
-    [Header("Producción")]
+    [Header("Producciï¿½n")]
     [SerializeField] public int recursosPorTurno = 10;
 
-    [Header("Interés estratégico")]
+    [Header("Interï¿½s estratï¿½gico")]
     [SerializeField] private float strategicValue = 20f;
     public float StrategicValue => strategicValue;
 
     //jugador que controla actualmente la estructura
     public Player ControllingPLayer { get; private set; }
+
+    private Player baseOwner;             //Nuevo aÃ±adido de more
+
+    public void SetBaseOwner(Player owner)
+    {
+        baseOwner = owner;
+        ControllingPLayer = owner;
+    }
+
     //tipo de recurso que produce esta estructura
     public ResourceType ResourceProduced 
     {
@@ -76,10 +85,10 @@ public class Structure : MonoBehaviour
                 jugadorImperio = tropa.owner;
             }
         }
-        //determinar el dueño. En caso de empate queda neutral
+        // determinar el dueÃ±o. En caso de empate mantiene el dueÃ±o base (null si es neutral)
         if (rebeldes > imperio) ControllingPLayer = jugadorRebelde;
         else if (imperio > rebeldes) ControllingPLayer = jugadorImperio;
-        else ControllingPLayer = null;
+        else ControllingPLayer = baseOwner;
     }
 
 }

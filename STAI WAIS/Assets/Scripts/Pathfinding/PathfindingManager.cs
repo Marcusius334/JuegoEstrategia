@@ -24,9 +24,9 @@ public class PathfindingManager
     // ================================
     protected static void AddToVisiting(HexNode hex)
     {
-        if (!closed.Contains(hex) && hex.priority < int.MaxValue)
+        if (!closed.Any(x => SameNode(x, hex)) && hex.priority < int.MaxValue)
         {
-            int index = visiting.FindIndex(x => x.Equals(hex));
+            int index = visiting.FindIndex(x => SameNode(x, hex));
 
             if(index != -1)
             {
@@ -43,7 +43,7 @@ public class PathfindingManager
                 visiting.Sort((a, b) => a.priority.CompareTo(b.priority));
             }
             
-        }else if (!closed.Contains(hex))
+        }else if (!closed.Any(x => SameNode(x, hex)))
         {
             closed.Add(hex);
         }
@@ -55,9 +55,11 @@ public class PathfindingManager
     // ================================
     protected static void AddToClosed(HexNode hex)
     {
-        if (closed.Contains(hex) && hex.priority < int.MaxValue)
+        // Comprobamos por coordenadas con SameNode para evitar nodos duplicados en closed
+        int index = closed.FindIndex(x => SameNode(x, hex));
+
+        if (index != -1 && hex.priority < int.MaxValue)
         {
-            int index = closed.FindIndex(x => x.Equals(hex));
             if(hex.priority < closed[index].priority)
             {
                 closed.RemoveAt(index);
@@ -65,7 +67,7 @@ public class PathfindingManager
                 closed.Sort((a, b) => a.priority.CompareTo(b.priority));
             }
             
-        }else if (!closed.Contains(hex))
+        }else if (index == -1)
         {
             closed.Add(hex);
         }
@@ -108,16 +110,25 @@ public class PathfindingManager
     // ================================
     protected static int CalculateMovement(HexNode hex, Terrain terrain)
     {
+
+        if (hex == null || terrain == null || troop == null){
+            return 0;
+        }
+        
+
         int currentMovement = hex.currentMovementPoints;
 
         currentMovement -= terrain.MovementCost;
 
-        foreach(BonusMovementTerrain bonus in troop.movementBonuses)
+         if (troop.movementBonuses != null)
         {
-            if(terrain.Type == bonus.terrain)
+            foreach(BonusMovementTerrain bonus in troop.movementBonuses)
             {
-                currentMovement -= bonus.value; //Mayor número = peor
-                break;
+                if(terrain.Type == bonus.terrain)
+                {
+                    currentMovement -= bonus.value; //Mayor número = peor
+                    break;
+                }
             }
         }
 
@@ -130,8 +141,19 @@ public class PathfindingManager
     // ================================
     public static bool CellIsOccupied(HexNode hex)
     {
+        // Protección contra coordenadas nulas o fuera de rango
+        if (hex == null || gridManager == null) return true;
+
         HexCell cell = gridManager.GetCell(hex.coordinates);
+        if (cell == null) return true;
+
         return cell.IsOccupied;
     }
     // ================================
+
+    protected static bool SameNode(HexNode a, HexNode b)
+    {
+        return a.coordinates.Q == b.coordinates.Q &&
+            a.coordinates.R == b.coordinates.R;
+    }
 }
