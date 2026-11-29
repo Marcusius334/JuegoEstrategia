@@ -140,6 +140,7 @@ public class HexCell : MonoBehaviour //Representa cada hex�gono inividual que 
     {
         outline.enabled = enable;
     }
+    
     public void SetTerrain(Terrain terrain) 
     {
         Terrain = terrain;
