@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class HexGridManager : MonoBehaviour //Administra todo el tablero
 {
+    public List<Structure> estructuras;//Lugar donde guardar todas las estructuras
+
     [Header("Configuracion del tablero")]
     public GameObject hexPrefab; //prefab del hexagono
     public int mapRadius = 6; //Radio del tablero N = 1 + 3R(R+1) donde N = numero de casillas y R el radio
@@ -348,6 +350,8 @@ public class HexGridManager : MonoBehaviour //Administra todo el tablero
                 casilla.AddNeighborStructure(nuevaEstructura.StructureType);
             }
         }
+
+        estructuras.Add(nuevaEstructura);
 
         return nuevaEstructura;
     }

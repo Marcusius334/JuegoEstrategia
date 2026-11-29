@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using System.Linq;
 
 public class Botones_tienda : MonoBehaviour
 {
@@ -13,6 +14,9 @@ public class Botones_tienda : MonoBehaviour
     [Header("Jugador y naves")]
     [SerializeField] private HumanPlayer player;
     public Troop[] troops;
+
+    [Header("Grid manager")]
+    [SerializeField] private HexGridManager gridManager;
 
 
     [Header("Textos")]
@@ -79,6 +83,28 @@ public class Botones_tienda : MonoBehaviour
 
         //Actualizamos la nave seleccionada del jugador:
         player.selectedTroop = troops[tier];
+
+        //Cosa para pintar zonas construibles
+        foreach (Structure estructura in gridManager.estructuras) {
+            if (player.selectedTroop.estructurasConstruibles.Contains(estructura.StructureType))
+            {
+                HexCell estrcuturaCell = estructura.GetComponentInParent<HexCell>();
+
+                for (int i = 0; i < 6; i++) 
+                {
+                    HexCoordinates coordinates = estrcuturaCell.Coordinates.GetNeighbor(i);
+                    if (gridManager.CoordinateInWorld(coordinates))
+                    {
+                        HexCell neighbourCell = gridManager.GetCell(coordinates);
+
+                        if (!player.selectedTroop.impassableTerrains.Contains(neighbourCell.TerrainType))
+                        {
+                            neighbourCell.EnableBorder(true);
+                        }
+                    }
+                }
+            }
+        }
 
         //Actualizamos el cursor:
         Texture2D textura = texturaCursor[tier];

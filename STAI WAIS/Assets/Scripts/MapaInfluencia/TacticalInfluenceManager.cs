@@ -92,5 +92,16 @@ public class TacticalInfluenceManager : MonoBehaviour
         return value;
     }
 
+    //--------------------------------
+    //COSAS PARA OBTENER MILITARY MAPS
+    //--------------------------------
+    //Obtiene el mapa de influencia de los aliados en 1 y enemigos en 0
+    public InfluenceMap[] GetMilitaryInfluence(Player perspective)
+    {
+        InfluenceMap alliedMap = perspective? MilitaryMap.AlliedInfluence : MilitaryMap.EnemyInfluence;
+        InfluenceMap enemyMap = !perspective? MilitaryMap.AlliedInfluence : MilitaryMap.EnemyInfluence;
+        return new InfluenceMap[] {enemyMap, alliedMap};
+    }
+
     
 }

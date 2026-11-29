@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using System.Collections.Generic;
 using TMPro;
+using System.Linq;
 
 public class HumanPlayer : Player
 {
@@ -118,6 +119,33 @@ public class HumanPlayer : Player
 
                     //Añadimos la nueva tropa a la lista de tropas:
                     tropasActivas.Add(nuevaTropa);
+
+                    //Desmarcamos las casillas marcadas
+                    foreach (Structure estructura in gridManager.estructuras) {
+                        Debug.Log("1");
+                        if (nuevaTropa.estructurasConstruibles.Contains(estructura.StructureType))
+                        {
+                            Debug.Log("2");
+                            HexCell estrcuturaCell = estructura.GetComponentInParent<HexCell>();
+
+                            for (int i = 0; i < 6; i++) 
+                            {
+                                Debug.Log("3");
+                                HexCoordinates coordinates = estrcuturaCell.Coordinates.GetNeighbor(i);
+                                if (gridManager.CoordinateInWorld(coordinates))
+                                {
+                                    Debug.Log("4");
+                                    HexCell neighbourCell = gridManager.GetCell(coordinates);
+
+                                    if (!nuevaTropa.impassableTerrains.Contains(neighbourCell.TerrainType))
+                                    {
+                                        Debug.Log("5");
+                                        neighbourCell.EnableBorder(false);
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
     }
