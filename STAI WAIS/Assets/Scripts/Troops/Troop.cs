@@ -112,12 +112,16 @@ public class Troop : MonoBehaviour
     [Header("GridManager")]
     private HexGridManager gridManager;
 
+    [Header("Barra de vida")]
+    public HealthBar healthBar;
+
     void Awake()
     {
         influenceManager = FindAnyObjectByType<TacticalInfluenceManager>();
         gridManager = FindAnyObjectByType<HexGridManager>();
 
         spriteRenderer = GetComponent<SpriteRenderer>();
+        healthBar = GetComponentInChildren<HealthBar>();
 
         //Inicializamos los estados:
         seHaMovido = false;
@@ -243,9 +247,12 @@ public class Troop : MonoBehaviour
     public virtual void TakeDamage(int amount)
     {
         hp -= amount;
+        hp = Mathf.Max(0, hp);
+        if (healthBar != null)
+            healthBar.UpdateHealth(hp, maxhp);
+
         if (hp <= 0)
         {
-            hp = 0;
             Die();
         }
     }
@@ -310,8 +317,12 @@ public class Troop : MonoBehaviour
 
         currentCell = startingCell;
         owner = troopOwner;
+        if (healthBar != null)
+            healthBar.UpdateHealth(hp, maxhp);
 
         transform.position = currentCell.transform.position;
+
+        
 
         Debug.Log("Tropa creada en " + currentCell.Coordinates);
 

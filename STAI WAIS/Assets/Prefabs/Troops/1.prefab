@@ -108,6 +108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AlaXoCaza
   currentCell: {fileID: 0}
   owner: {fileID: 0}
+  influenceManager: {fileID: 0}
   category: 0
   troopType: 3
   damageBonuses:
@@ -132,7 +133,7 @@ MonoBehaviour:
   descripcion: "Nave de combate b\xE1sica, adaptada para todos las situaciones de
     manera eficiente pero con ninguna especializaci\xF3n. La m\xE1s barata pero m\xE1s
     simple"
-  spriteRenderer: {fileID: 0}
+  impSprite: {fileID: 0}
   factionSkins:
   - faction: 0
     factionTroopName: Ala-X
@@ -142,6 +143,7 @@ MonoBehaviour:
     factionTroopName: Caza Tie
     factionDescription: "El tie m\xE1s basico del imperio"
     sprite: {fileID: 0}
+  estructurasConstruibles: 
 --- !u!61 &1774468867470188277
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -202,6 +204,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Troop
   currentCell: {fileID: 0}
   owner: {fileID: 0}
+  influenceManager: {fileID: 0}
   category: 0
   troopType: 0
   damageBonuses: []
@@ -220,5 +223,6 @@ MonoBehaviour:
   cristales: 0
   name: 
   descripcion: 
-  spriteRenderer: {fileID: 0}
+  impSprite: {fileID: 0}
   factionSkins: []
+  estructurasConstruibles: 
