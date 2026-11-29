@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Timers;
 using UnityEngine;
 
 
@@ -1281,6 +1282,13 @@ public class AIPlayer : Player
             if (structure == null)
                 continue;
 
+            //////////////////////////////////////////////////
+            //COSA COMENTADA POR SI PETA ALGO RARO QUE NO CREO
+            //
+            //int[] numberOfTroops = NumberOfTroops(structure);
+            //
+            //////////////////////////////////////////////////
+
             // Ignorar estructuras que ya controla la IA.
             if (structure.ControllingPLayer == this)
                 continue;
@@ -1332,6 +1340,82 @@ public class AIPlayer : Player
         return true;
     }
 
+
+    //------------------------------------
+    //COSA DE SABER NÚMEROS DE ESTRUCTURA
+    //------------------------------------
+    //Esto devuelve un int con dos valores:
+    //  -El primero puede ser 0 o 1:
+    //      -0 -> Hay que añadir tropas (si el número es negativo es restar)
+    //      -1 -> Hay que mirar más a fondo si merece la pena (se da un número de tropas a enviar, luego se mira si a la IA le merece la pena)
+    //  -El segundo valor indica el número de tropas que se envían/quitan
+    private int[] NumberOfTroops(Structure structure)
+    {
+        int[] troops = structure.GetNeighbourTroops(gridManager);
+        float[] influence = structure.GetNeighbourInfluence(gridManager, influenceManager);
+
+        if(troops[0] == 0 && troops[1] == 0)//Nadie tiene tropas
+        {
+            if(influence[0] == 0 && influence[1] == 0)//Nadie está cerca
+            {
+                //Enviar una tropa
+                return new int[] {0,1};
+            }
+
+            if (influence[0] == 0)//Tú estás cerca
+            {
+                //Enviar una tropa
+                return new int[] {0,1};
+            }
+
+            if (influence[1] == 0)//El enemigo está cerca
+            {
+                //Mirar si merece la pena enviar tropas
+                return new int[] {1,2};
+            }
+        }
+
+        if (influence[0] == 0 && troops[1] >= 0)//El enemigo está lejos y tú tienes tropas
+        {
+            //Quitar tropas sobrantes
+            return new int[] {0,-(troops[1]-1)};
+        }
+
+        if (influence[1] == 0 && troops[0] >= 0)//Tú estás lejos y el enemigo tiene tropas
+        {
+            //Mirar si merece la pena enviar tropas
+            return new int[] {1,troops[0]+1};
+        }
+
+        if(troops[0] >= 0 && troops[1] >= 0)//Ambos tienen tropas
+        {
+            if(troops[0] >= troops[1])//El enemigo tiene más o igual de tropas
+            {
+                //Poner más tropas que el enemigo
+                return new int[] {0,troops[0]-troops[1]+1};
+            }
+
+            //El enemigo tiene menos tropas
+            //No hace falta poner más tropas
+            return new int[] {0,0};
+        }
+
+        if (troops[1] > 0 && influence[1] < influence[0])//Solo tú tienes tropas pero el enemigo tiene más influencia
+        {
+            //Poner más tropas en función de la influencia y tal (tal vez hay que abandonar la base)
+            return new int[] {1,1};
+        }
+
+        if (troops[0] > 0 && influence[0] < influence[1])//Solo el enemigo tiene tropas pero tú más influencia
+        {
+            //Poner más tropas
+            return new int[] {0,troops[0]+1};
+        }
+
+        //El resto de casos
+        //Se quedan las tropas que están
+        return new int[] {0,0};
+    }
 }
 
 

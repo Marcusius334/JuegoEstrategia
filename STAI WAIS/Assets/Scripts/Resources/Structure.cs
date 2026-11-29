@@ -91,4 +91,56 @@ public class Structure : MonoBehaviour
         else ControllingPLayer = baseOwner;
     }
 
+    //----------------------------------------------------------
+    //
+    //COSAS PARA OBTENER LAS NAVES rodeando la estructura
+    //
+    //-----------------------------------------------------------
+    public int[] GetNeighbourTroops(HexGridManager grid)
+    {
+        int rebeldes = 0;
+        int imperio = 0;
+        HexCell estrcuturaCell = GetComponentInParent<HexCell>();
+
+        for (int i = 0; i < 6; i++) 
+        {
+            HexCoordinates coordinates = estrcuturaCell.Coordinates.GetNeighbor(i);
+            
+            HexCell vecino = grid.GetCell(coordinates);
+            if (vecino == null || vecino.OccupyingTroop == null) continue;
+
+            Troop tropa = vecino.OccupyingTroop;
+            if (tropa.owner == null) continue;
+            if (tropa.owner.faction == Faction.Rebeldes)
+            {
+                rebeldes++;
+            }
+            else if (tropa.owner.faction == Faction.Imperio) 
+            {
+                imperio++;
+            }
+        }
+        return new int[] {rebeldes, imperio};
+    }
+
+    public float[] GetNeighbourInfluence(HexGridManager grid, TacticalInfluenceManager tacticalInfluenceManager)
+    {
+        float rebeldes = 0;
+        float imperio = 0;
+        HexCell estrcuturaCell = GetComponentInParent<HexCell>();
+        InfluenceMap[] influenceMaps = tacticalInfluenceManager.GetMilitaryInfluence(ControllingPLayer);
+
+        for (int i = 0; i < 6; i++) 
+        {
+            HexCoordinates coordinates = estrcuturaCell.Coordinates.GetNeighbor(i);
+            
+            HexCell vecino = grid.GetCell(coordinates);
+            if (vecino == null) continue;
+
+            rebeldes += influenceMaps[0].GetInfluence(coordinates);
+            imperio += influenceMaps[1].GetInfluence(coordinates);
+        }
+        return new float[] {rebeldes, imperio};
+    }
+
 }
