@@ -21484,6 +21484,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2020708099}
     - target: {fileID: 4220539620781644362, guid: f063ceea0127cf541a72dba7fe0604d3, type: 3}
+      propertyPath: gridManager
+      value: 
+      objectReference: {fileID: 314139850}
+    - target: {fileID: 4220539620781644362, guid: f063ceea0127cf541a72dba7fe0604d3, type: 3}
       propertyPath: 'troops.Array.data[0]'
       value: 
       objectReference: {fileID: 5674261329887699120, guid: e8421c5cbecb7114c98a373cb95cb010, type: 3}

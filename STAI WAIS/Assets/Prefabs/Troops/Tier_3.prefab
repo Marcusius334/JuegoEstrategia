@@ -470,5 +470,5 @@ MonoBehaviour:
     factionTroopName: Bombardero tie
     factionDescription: Efectivo para destruir naves y estructuras de gran calibre
     sprite: {fileID: -1409330379305639698, guid: 2d67bf04f2eeb9d4aaa94df40402630b, type: 3}
-  estructurasConstruibles: 00000000010000000200000003000000
+  estructurasConstruibles: 00000000
   healthBar: {fileID: 612118407410860337}

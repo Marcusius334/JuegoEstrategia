@@ -452,5 +452,5 @@ MonoBehaviour:
     factionDescription: "Una de las naves m\xE1s poderosas, efectiva contra edificios
       y naves grandes"
     sprite: {fileID: -512339760866797728, guid: a4a290710799829438ac291118f7e9ea, type: 3}
-  estructurasConstruibles: 00000000010000000200000003000000
+  estructurasConstruibles: 
   healthBar: {fileID: 7278024660577302839}

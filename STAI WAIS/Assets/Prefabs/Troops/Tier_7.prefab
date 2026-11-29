@@ -452,5 +452,5 @@ MonoBehaviour:
     factionTroopName: Tie Strike
     factionDescription: Un tie megaOfensivo contra todo tipo de naves
     sprite: {fileID: 6195373481580250214, guid: 0fca3fb6f0ff08f47bf01c08f7c08610, type: 3}
-  estructurasConstruibles: 00000000010000000200000003000000
+  estructurasConstruibles: 
   healthBar: {fileID: 3237790256822598032}
