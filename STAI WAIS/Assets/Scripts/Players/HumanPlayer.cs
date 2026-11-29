@@ -218,27 +218,30 @@ public class HumanPlayer : Player
     // FASE 3: ATAQUE
     // =========================================
 
+    
     private void Ataque(RaycastHit2D hit)
     {
         if (hit.collider == null) return;
 
-        // Comprobar si hemos pulsado una tropa
+        // Comprobar si hemos pulsado una tropa o una base principal
         Troop clickedTroop = hit.collider.GetComponentInParent<Troop>();
+        BasePrincipal clickedBase = hit.collider.GetComponentInParent<BasePrincipal>();
 
-        if (clickedTroop == null) return;
+        if (clickedTroop == null && clickedBase == null) return;
 
         // 1. Si no tenemos ninguna tropa seleccionada,
         // seleccionamos una tropa propia.
 
         if (selectedAttackTroop == null)
         {
-            if (clickedTroop.owner == this)
+            if (clickedTroop != null && clickedTroop.owner == this)
             {
                 if (clickedTroop.EstadoAtaque())
                 {
                     Debug.Log("Testing atacar tropas: La tropa " + clickedTroop.name + " ya ha atacado, no puede volver a atacar");
                     return;
                 }
+
                 selectedAttackTroop = clickedTroop;
                 Debug.Log("Tropa atacante seleccionada: " + selectedAttackTroop.name);
             }
@@ -249,13 +252,14 @@ public class HumanPlayer : Player
         // 2. Si pulsamos otra tropa propia,
         // cambiamos la selección.
 
-        if (clickedTroop.owner == this)
+        if (clickedTroop != null && clickedTroop.owner == this)
         {
             if (clickedTroop.EstadoAtaque())
             {
                 Debug.Log("Testing atacar tropas: La tropa " + clickedTroop.name + " ya se ha atacado, no puede volver a atacar");
                 return;
             }
+
             selectedAttackTroop = clickedTroop;
             Debug.Log("Nueva tropa atacante seleccionada: " + selectedAttackTroop.name);
             return;
@@ -263,17 +267,32 @@ public class HumanPlayer : Player
 
         // 3. Comprobar que tenemos una tropa atacante válida.
 
-        if (selectedAttackTroop.currentCell == null || clickedTroop.currentCell == null)
+        if (selectedAttackTroop.currentCell == null)
         {
-            Debug.LogWarning("No se puede atacar: alguna tropa no tiene casilla.");
+            Debug.LogWarning("No se puede atacar: la tropa atacante no tiene casilla.");
             return;
         }
 
-        // 4. Calcular distancia entre las dos casillas.
+        
 
-        int distancia = selectedAttackTroop.currentCell.Coordinates.DistanceTo(clickedTroop.currentCell.Coordinates);
+        // 4. Calcular distancia y comprobar rango de ataque.
 
-        // 5. Comprobar rango de ataque.
+        HexCell casillaObjetivo = null;
+
+        if (clickedTroop != null)
+            casillaObjetivo = clickedTroop.currentCell;
+        else if (clickedBase != null)
+            casillaObjetivo = clickedBase.CasillaActual;
+
+        if (casillaObjetivo == null)
+        {
+            Debug.LogWarning("No se puede atacar: el objetivo no tiene casilla.");
+            return;
+        }
+
+        int distancia = selectedAttackTroop.currentCell.Coordinates.DistanceTo(
+            casillaObjetivo.Coordinates
+        );
 
         if (distancia > selectedAttackTroop.range)
         {
@@ -285,12 +304,28 @@ public class HumanPlayer : Player
             return;
         }
 
-        // 6. Ejecutar ataque.
+        // 5. Ejecutar ataque.
 
-        Debug.Log(selectedAttackTroop.name + " ataca a " +clickedTroop.name);
+        if (clickedTroop != null)
+        {
+            Debug.Log(selectedAttackTroop.name + " ataca a " + clickedTroop.name);
 
-        selectedAttackTroop.Attack(clickedTroop);
+            selectedAttackTroop.Attack(clickedTroop);
+        }
+        else if (clickedBase != null)
+        {
+            if (clickedBase.Propietario == this)
+            {
+                Debug.Log("No puedes atacar tu propia base principal.");
+                return;
+            }
+
+            Debug.Log(selectedAttackTroop.name + " ataca a la base principal.");
+
+            selectedAttackTroop.Attack(clickedBase);
+        }
     }
+
 
     //Resetear los valores de topas las tropas:
     public void ReiniciarTropas()

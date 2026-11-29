@@ -26,10 +26,15 @@ public class TurnsManager : MonoBehaviour
     [SerializeField] private HumanPlayer jugadorHumano;
     [SerializeField] private AIPlayer jugadorEnemigo;
 
+    [Header("Final de partida")]
+    [SerializeField] private GameObject panelVictoria;
+    [SerializeField] private TextMeshProUGUI textoVictoria;
+
     public enum Fase { Construccion, Movimiento, Ataque }
     private bool enTurno;
     public Fase faseActual;
     private bool estaEnTransicion = false;
+    private bool partidaTerminada = false;
     
     //Variable general para deshabilitar las casillas:
     public static bool EstaEnTransicion { get; private set; }
@@ -255,4 +260,33 @@ public class TurnsManager : MonoBehaviour
 
     private void ActFaseTexto() { textoDeFase.text = "Fase de " + faseActual.ToString(); }
     private void ActTurnoTexto() { textoDeTurno.text = enTurno ? "Tu turno" : "Turno del enemigo"; }
+
+    public void FinalizarPartida(Player propietarioBaseDestruida)
+    {
+        if (partidaTerminada) return;
+
+        partidaTerminada = true;
+
+        string ganador;
+
+        if (propietarioBaseDestruida == jugadorHumano)
+            ganador = "¡GANA LA IA!";
+        else
+            ganador = "¡VICTORIA DEL JUGADOR!";
+
+        Debug.Log(ganador);
+
+        if (panelVictoria != null)
+            panelVictoria.SetActive(true);
+
+        if (textoVictoria != null)
+            textoVictoria.text = ganador;
+
+        enTurno = false;
+        EstaEnTransicion = false;
+        estaEnTransicion = false;
+        
+
+        StopAllCoroutines();
+    }
 }
