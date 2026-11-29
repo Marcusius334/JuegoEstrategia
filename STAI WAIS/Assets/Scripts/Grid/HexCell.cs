@@ -1,13 +1,15 @@
+
 using UnityEngine;
 using UnityEngine.EventSystems;
 using System.Collections.Generic;
 using UnityEngine.UI;
 
-public class HexCell : MonoBehaviour //Representa cada hex�gono inividual que aparece en el tablero
+public class HexCell : MonoBehaviour //Representa cada hexágono individual que aparece en el tablero
 {
     [SerializeField] private int coordinatesQ;
     [SerializeField]private int coordinatesR;
     [SerializeField] private HexTerrainType terrainType;
+
     public HexCoordinates Coordinates => new HexCoordinates(coordinatesQ, coordinatesR); //Guarda las coordenadas de la casilla
     public HexTerrainType TerrainType => terrainType;//guarda que terreno tiene la propia casilla
     public Terrain Terrain { get; private set; }
@@ -20,7 +22,6 @@ public class HexCell : MonoBehaviour //Representa cada hex�gono inividual que 
 
     // Comprobar si la casilla está ocupada
     public bool IsOccupied => occupyingTroop != null;
-    
 
     //ESTRUCTURAS
     private Structure occupyingStructure;
@@ -35,6 +36,7 @@ public class HexCell : MonoBehaviour //Representa cada hex�gono inividual que 
         outline = transform.GetChild(0).GetComponent<SpriteRenderer>();
         outline.enabled = false;
     }
+
     // Intentar colocar una tropa en esta casilla
     public bool TrySetOccupant(Troop troop)
     {
@@ -52,7 +54,7 @@ public class HexCell : MonoBehaviour //Representa cada hex�gono inividual que 
     public void ClearOccupant(Troop troop)
     {
         if (occupyingTroop == troop)
-        occupyingTroop = null;
+            occupyingTroop = null;
     }
 
     private HexGridManager grid;//Administrador del tablero
@@ -62,12 +64,19 @@ public class HexCell : MonoBehaviour //Representa cada hex�gono inividual que 
     public Color normalColor = new Color(1f, 1f, 1f, 0.15f);
     public Color hoverColor = new Color(0f, 0f, 0f, 0.25f);
     public Color selectedColor = new Color(0f, 0f, 0f, 0.40f);
-    
+
     private bool isSelected = false;
     private bool isHovered = false;
+
+    // Identificar visualmente las casillas de las bases principales
+    private bool esBasePrincipal = false;
+
+    [SerializeField] private Color colorBasePrincipal =
+        new Color(0.8f, 0.1f, 0.1f, 1f);
+
     private Transform tr;
 
-    public HexCell destino; //Solo para agujeros de gusano. 
+    public HexCell destino; //Solo para agujeros de gusano.
 
     public void Initialize(HexGridManager gridManager, HexCoordinates coordinates)
     {
@@ -84,19 +93,23 @@ public class HexCell : MonoBehaviour //Representa cada hex�gono inividual que 
         UpdateVisual();
     }
 
-    private void OnMouseEnter()//cuadno el raton entra en la casilla
+    private void OnMouseEnter()//cuando el ratón entra en la casilla
     {
         if (TurnsManager.EstaEnTransicion) return;
+
         isHovered = true;
         UpdateVisual();
     }
-    private void OnMouseExit()//cuando el at�n sale de la casilla
+
+    private void OnMouseExit()//cuando el ratón sale de la casilla
     {
         if (TurnsManager.EstaEnTransicion) return;
+
         isHovered = false;
         UpdateVisual();
     }
-    private void OnMouseDown()//Detectar los clics del rat�n sobre las celdas
+
+    private void OnMouseDown()//Detectar los clics del ratón sobre las celdas
     {
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
         {
@@ -105,6 +118,7 @@ public class HexCell : MonoBehaviour //Representa cada hex�gono inividual que 
         }
 
         if (TurnsManager.EstaEnTransicion) return;
+
         if (grid != null)
         {
             if (isSelected)
@@ -122,26 +136,42 @@ public class HexCell : MonoBehaviour //Representa cada hex�gono inividual que 
             }
         }
     }
-    public void SetSelected(bool selected) 
+
+    public void SetSelected(bool selected)
     {
         isSelected = selected;
         UpdateVisual();
     }
-    private void UpdateVisual() 
-    {
-        if(spriteRenderer == null || Terrain == null) return;
 
-        if (isSelected) { spriteRenderer.color = Color.Lerp(Terrain.TerrainColor, selectedColor, 0.5f); }
-        else if (isHovered) { spriteRenderer.color = Color.Lerp(spriteRenderer.color, hoverColor, 0.5f); }
-        else { spriteRenderer.color = Terrain.TerrainColor; }
+    private void UpdateVisual()
+    {
+        if (spriteRenderer == null || Terrain == null) return;
+
+        // Determinar el color base según el terreno o si es una base principal
+        Color colorBase = esBasePrincipal
+            ? colorBasePrincipal
+            : Terrain.TerrainColor;
+
+        if (isSelected)
+        {
+            spriteRenderer.color = Color.Lerp(colorBase, selectedColor, 0.5f);
+        }
+        else if (isHovered)
+        {
+            spriteRenderer.color = Color.Lerp(colorBase, hoverColor, 0.5f);
+        }
+        else
+        {
+            spriteRenderer.color = colorBase;
+        }
     }
 
     public void EnableBorder(bool enable)
     {
         outline.enabled = enable;
     }
-    
-    public void SetTerrain(Terrain terrain) 
+
+    public void SetTerrain(Terrain terrain)
     {
         Terrain = terrain;
         terrainType = terrain.Type;
@@ -149,6 +179,7 @@ public class HexCell : MonoBehaviour //Representa cada hex�gono inividual que 
         // Obtener el SpriteRenderer si todavía no está asignado
         if (spriteRenderer == null)
             spriteRenderer = GetComponent<SpriteRenderer>();
+
         // Aplicar directamente el color del terreno
         spriteRenderer.color = terrain.TerrainColor;
 
@@ -157,7 +188,8 @@ public class HexCell : MonoBehaviour //Representa cada hex�gono inividual que 
         UnityEditor.EditorUtility.SetDirty(spriteRenderer);
 #endif
     }
-    public void LoadTerrain(HexGridManager grid) 
+
+    public void LoadTerrain(HexGridManager grid)
     {
         Terrain = grid.CreateTerrain(terrainType);
         UpdateVisual();
@@ -170,26 +202,34 @@ public class HexCell : MonoBehaviour //Representa cada hex�gono inividual que 
         destino = c;
     }
 
-
     ////////////////////////////////////////////////
     /// ESTRUCTURAS
     ///////////////////////////////////////////////
-    public bool TrySetStructure(Structure structure) 
+    public bool TrySetStructure(Structure structure)
     {
-        if(structure == null) return false;
-        //Noo permitimos tener 2 estructuras en la misma casilla
-        if(occupyingStructure != null) return false;
+        if (structure == null) return false;
+
+        //No permitimos tener 2 estructuras en la misma casilla
+        if (occupyingStructure != null) return false;
 
         occupyingStructure = structure;
         return true;
     }
-    public void ClearStructure() 
+
+    public void ClearStructure()
     {
-        if (occupyingStructure != null) 
+        if (occupyingStructure != null)
         {
             Destroy(occupyingStructure.gameObject);
             occupyingStructure = null;
         }
+    }
+
+    // Marcar visualmente la casilla como base principal
+    public void MarcarComoBasePrincipal()
+    {
+        esBasePrincipal = true;
+        UpdateVisual();
     }
 
     public void AddNeighborStructure(StructureTpe est)
@@ -203,6 +243,7 @@ public class HexCell : MonoBehaviour //Representa cada hex�gono inividual que 
     public bool ComprobarEstructuraCercana(StructureTpe est)
     {
         if (listaEstructuras.Contains(est)) return true;
+
         return false;
     }
 }

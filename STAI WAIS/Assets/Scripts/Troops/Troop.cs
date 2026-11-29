@@ -230,6 +230,25 @@ public class Troop : MonoBehaviour
         return totalDamage;
     }
 
+    public virtual int CalculateDamageAgainst(BasePrincipal target)//para las naves principales
+    {
+        int totalDamage = attack;
+
+        if (damageBonuses != null)
+        {
+            foreach (var bonus in damageBonuses)
+            {
+                // Las bases principales cuentan como edificios.
+                if (bonus.allBuildings)
+                {
+                    totalDamage += bonus.extraDamage;
+                }
+            }
+        }
+
+        return Mathf.Max(1, totalDamage);
+    }
+
     public virtual void Attack(Troop target)
     {
         if (target == null || target.owner == this.owner) return;
@@ -243,6 +262,24 @@ public class Troop : MonoBehaviour
         
         target.TakeDamage(finalDamage);
     }
+
+
+    public virtual void Attack(BasePrincipal target) //para las naves principales
+    {
+        if (target == null || target.Propietario == owner)
+            return;
+
+        int finalDamage = CalculateDamageAgainst(target);
+
+        Debug.Log($"{name} ataca a la base principal de {target.Propietario.name} causando {finalDamage} de daño.");
+
+        // Declaramos que la tropa ya ha atacado:
+        haAtacado = true;
+        seHaMovido = true;
+
+        target.RecibirDaño(finalDamage);
+    }
+
 
     public virtual void TakeDamage(int amount)
     {
