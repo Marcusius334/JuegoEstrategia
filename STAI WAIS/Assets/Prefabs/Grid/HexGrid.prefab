@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aced07b85c294974b9750ce1f6936722, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexGridManager
+  estructuras: []
   hexPrefab: {fileID: 4758753633746839665, guid: 3a48d170f9925cd4fbd18659f0b4b10f, type: 3}
   mapRadius: 7
   hexSize: 0.5
@@ -53,10 +54,20 @@ MonoBehaviour:
   planetaPrefab: {fileID: 5354358307204103557, guid: 642d5bd20ffc3b248b7e1745a327165b, type: 3}
   asteroidesPrefab: {fileID: 0}
   kyberPrefab: {fileID: 0}
+  navePrincipalHumanoPrefab: {fileID: 0}
+  navePrincipalIAPrefab: {fileID: 0}
+  humanPlayer: {fileID: 0}
+  aiPlayer: {fileID: 0}
   minStructuresPerType: 1
   maxStructuresPerType: 3
   preferredTerrainWeight: 5
   otherTerrainWeight: 1
+  espacioSprite: {fileID: 21300000, guid: 1841f6e400bc03c409537eb39346f9ab, type: 3}
+  orbitaSprite: {fileID: 21300000, guid: 84c6e6d0730c7d14ab7286761a6422ad, type: 3}
+  asteroidesSprite: {fileID: 21300000, guid: 4decca9afa3ef9140a203ee4562ac11e, type: 3}
+  escombrosSprite: {fileID: 21300000, guid: 10a8b9b4327c24a4799819e5dc36f110, type: 3}
+  nebulosaSprite: {fileID: 21300000, guid: 1e922a89264bde84e9e1b6e60ab65d24, type: 3}
+  agujeroGusanoSprite: {fileID: 21300000, guid: c50a480b46d89e64780a2746bb9d2de6, type: 3}
 --- !u!60 &3117730054915724361
 PolygonCollider2D:
   m_ObjectHideFlags: 0

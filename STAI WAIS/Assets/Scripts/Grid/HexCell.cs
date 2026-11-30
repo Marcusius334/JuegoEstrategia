@@ -68,6 +68,7 @@ public class HexCell : MonoBehaviour //Representa cada hexágono individual que 
 
     private HexGridManager grid;//Administrador del tablero
     private SpriteRenderer spriteRenderer;
+    private SpriteRenderer terrainVisualRenderer;
 
     [Header("Colores de la casilla")]//el ultimo digito es para la componente opacidad
     public Color normalColor = new Color(1f, 1f, 1f, 0.15f);
@@ -97,6 +98,10 @@ public class HexCell : MonoBehaviour //Representa cada hexágono individual que 
 
         spriteRenderer = GetComponent<SpriteRenderer>();
 
+        terrainVisualRenderer = transform.GetChild(3).GetComponent<SpriteRenderer>();
+
+        terrainVisualRenderer.drawMode = SpriteDrawMode.Simple;
+        terrainVisualRenderer.transform.localScale = Vector3.one;
         tr = GetComponent<Transform>();
 
         UpdateVisual();
@@ -156,22 +161,25 @@ public class HexCell : MonoBehaviour //Representa cada hexágono individual que 
     {
         if (spriteRenderer == null || Terrain == null) return;
 
-        // Determinar el color base según el terreno o si es una base principal
-        Color colorBase = esBasePrincipal
-            ? colorBasePrincipal
-            : Terrain.TerrainColor;
+        // Mantener el sprite correspondiente al terreno
+        terrainVisualRenderer.sprite = Terrain.TerrainSprite;
 
-        if (isSelected)
+        // Determinar el color según el estado de la casilla
+        if (esBasePrincipal)
         {
-            spriteRenderer.color = Color.Lerp(colorBase, selectedColor, 0.5f);
+            spriteRenderer.color = colorBasePrincipal;
+        }
+        else if (isSelected)
+        {
+            spriteRenderer.color = selectedColor;
         }
         else if (isHovered)
         {
-            spriteRenderer.color = Color.Lerp(colorBase, hoverColor, 0.5f);
+            spriteRenderer.color = hoverColor;
         }
         else
         {
-            spriteRenderer.color = colorBase;
+            spriteRenderer.color = Color.white;
         }
     }
 
@@ -182,15 +190,15 @@ public class HexCell : MonoBehaviour //Representa cada hexágono individual que 
 
     public void SetTerrain(Terrain terrain)
     {
+        if (terrain == null) return;
+
         Terrain = terrain;
         terrainType = terrain.Type;
 
-        // Obtener el SpriteRenderer si todavía no está asignado
         if (spriteRenderer == null)
             spriteRenderer = GetComponent<SpriteRenderer>();
 
-        // Aplicar directamente el color del terreno
-        spriteRenderer.color = terrain.TerrainColor;
+        UpdateVisual();
 
 #if UNITY_EDITOR
         UnityEditor.EditorUtility.SetDirty(this);

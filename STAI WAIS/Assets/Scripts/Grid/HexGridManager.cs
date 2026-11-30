@@ -44,6 +44,14 @@ public class HexGridManager : MonoBehaviour //Administra todo el tablero
     // Probabilidad relativa de aparecer en otros terrenos
     [SerializeField] private int otherTerrainWeight = 1;
 
+    [Header("Sprites de terrenos")]
+    [SerializeField] private Sprite espacioSprite;
+    [SerializeField] private Sprite orbitaSprite;
+    [SerializeField] private Sprite asteroidesSprite;
+    [SerializeField] private Sprite escombrosSprite;
+    [SerializeField] private Sprite nebulosaSprite;
+    [SerializeField] private Sprite agujeroGusanoSprite;
+
     private List<HexCell> vecinasDeBase = new List<HexCell>{};
 
     private void Start()
@@ -199,22 +207,28 @@ public class HexGridManager : MonoBehaviour //Administra todo el tablero
         switch (type) //se crean los terrenos con los valores: Typo de terreno, Coste de movimiento, Bono de Defensa, Color del terreno
         {
             case HexTerrainType.TerrenoEspacio:
-                return new Terrain(type, 1, 0, new Color(0.79f, 0.92f, 0.92f)); //Azul oscuro
+                return new Terrain(type, 1, 0,
+                    Color.white, espacioSprite);
 
             case HexTerrainType.TerrenoOrbitaPlanetaria:
-                return new Terrain(type, 2, 0, new Color(0.2f, 0.45f, 0.85f)); //Azul claro
+                return new Terrain(type, 2, 0,
+                    Color.white, orbitaSprite);
 
             case HexTerrainType.TerrenoAsteroides:
-                return new Terrain(type, 3, 1, new Color(0.70f, 0.58f, 0.43f)); //Marrón
+                return new Terrain(type, 3, 1,
+                    Color.white, asteroidesSprite);
 
             case HexTerrainType.TerrenoEscombros:
-                return new Terrain(type, 5, 3, new Color(0.45f, 0.45f, 0.45f)); //Gris
+                return new Terrain(type, 5, 3,
+                    Color.white, escombrosSprite);
 
             case HexTerrainType.TerrenoNebulosa:
-                return new Terrain(type, 3, -1, new Color(0.50f, 0.38f, 0.85f)); //Morado
+                return new Terrain(type, 3, -1,
+                    Color.white, nebulosaSprite);
 
             case HexTerrainType.TerrenoAgujeroDeGusano:
-                return new Terrain(type, 0, 0, new Color(0.0f, 0.0f, 0.0f)); //NEGRO
+                return new Terrain(type, 0, 0,
+                    Color.white, agujeroGusanoSprite);
 
             default:
                 return null;
