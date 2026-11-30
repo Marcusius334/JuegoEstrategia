@@ -44,6 +44,8 @@ public class HexGridManager : MonoBehaviour //Administra todo el tablero
     // Probabilidad relativa de aparecer en otros terrenos
     [SerializeField] private int otherTerrainWeight = 1;
 
+    private List<HexCell> vecinasDeBase = new List<HexCell>{};
+
     private void Start()
     {
         RegistrarGrid();
@@ -429,6 +431,18 @@ public class HexGridManager : MonoBehaviour //Administra todo el tablero
             Debug.LogError("No se pudo crear la base principal humana.");
         }
 
+        //Damos a conocer a las casillas alrededor de que hay una base:
+        for (int i = 0; i < 6; i++)
+        {
+            HexCoordinates coordinates = celdaHumano.Coordinates.GetNeighbor(i);
+            if (CoordinateInWorld(coordinates))
+            {
+                HexCell neighbourCell = GetCell(coordinates);
+                vecinasDeBase.Add(neighbourCell);
+                neighbourCell.tieneBaseCerca = true;
+            }
+        }
+
         // Crear base de la IA.
         if (celdaIA != null && navePrincipalIAPrefab != null)
         {
@@ -454,6 +468,16 @@ public class HexGridManager : MonoBehaviour //Administra todo el tablero
         {
             if (cell.HasStructure) cell.ClearStructure();
         }
+    }
+
+    public void MarcarVecinasBase()
+    {
+        foreach(HexCell celda in vecinasDeBase) celda.EnableBorder(true);
+    }
+
+    public void DesmarcarVecinasBase()
+    {
+        foreach(HexCell celda in vecinasDeBase) celda.EnableBorder(false);
     }
 
 #if UNITY_EDITOR

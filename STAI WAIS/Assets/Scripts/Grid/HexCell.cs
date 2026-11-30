@@ -31,6 +31,8 @@ public class HexCell : MonoBehaviour //Representa cada hexágono individual que 
     //Para saber si tiene alguna estructura cerca:
     public List<StructureTpe> listaEstructuras;
 
+    public bool tieneBaseCerca = false;
+
     void Awake()
     {
         outline = transform.GetChild(0).GetComponent<SpriteRenderer>();
@@ -69,7 +71,7 @@ public class HexCell : MonoBehaviour //Representa cada hexágono individual que 
     private bool isHovered = false;
 
     // Identificar visualmente las casillas de las bases principales
-    private bool esBasePrincipal = false;
+    public bool esBasePrincipal = false;
 
     [SerializeField] private Color colorBasePrincipal =
         new Color(0.8f, 0.1f, 0.1f, 1f);
