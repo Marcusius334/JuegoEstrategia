@@ -140,6 +140,8 @@ public class HumanPlayer : Player
                         //Reseteamos valores:
                         selectedTroop = null;
                         Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+
+                        ActualizarMapasInfluencia();
                     }
 
                     //Añadimos la nueva tropa a la lista de tropas:
@@ -219,9 +221,11 @@ public class HumanPlayer : Player
                 
                 selectedTroop = clickedTroop;
                 //Debug.Log("Testing mover tropas: Tropa seleccionada: " + selectedTroop.name);
-                
-                // ACTUALIZAR MAPAS ANTES DE UTILIZAR DIJKSTRA
-                influenceMap.RefreshMaps(this);
+
+                // Actualizar los mapas antes de calcular las posiciones válidas.
+                ActualizarMapasInfluencia();
+
+                if (influenceMap == null) return;
 
                 //Mostramos las posiciones válidas:
                 validPositions = PathfindingDijkstra.GetValidPositions(gridManager, clickedTroop, influenceMap);
@@ -237,9 +241,26 @@ public class HumanPlayer : Player
 
                 //Comprobamos si se intenta construir sobre una estructura:
                 if (clickedCell.HasStructure) return;
-                
-                selectedTroop.MoveToCell(clickedCell, gridManager);
-                selectedTroop = null; 
+
+                /*selectedTroop.MoveToCell(clickedCell, gridManager);
+                selectedTroop = null; */
+                // Guardamos la tropa y su posición anterior.
+                Troop troopToMove = selectedTroop;
+                HexCell previousCell = troopToMove.currentCell;
+
+                // Intentamos moverla.
+                troopToMove.MoveToCell(clickedCell, gridManager);
+
+                // Comprobamos si realmente se ha movido.
+                bool seHaMovido = troopToMove.currentCell != previousCell;
+
+                selectedTroop = null;
+
+                // Si se ha movido, actualizamos todos los mapas.
+                if (seHaMovido)
+                {
+                    ActualizarMapasInfluencia();
+                }
             }
         }
     }
@@ -341,6 +362,7 @@ public class HumanPlayer : Player
             Debug.Log(selectedAttackTroop.name + " ataca a " + clickedTroop.name);
 
             selectedAttackTroop.Attack(clickedTroop);
+            ActualizarMapasInfluencia();
         }
         else if (clickedBase != null)
         {

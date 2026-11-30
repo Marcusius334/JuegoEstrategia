@@ -6,7 +6,8 @@ public class TacticalInfluenceManager : MonoBehaviour
     [SerializeField] private HexGridManager gridManager;
     [Header("Configuracion de influencia militar")]
     [SerializeField] private int influenceRadius = 4;
-    [SerializeField] private float influenceDecay = 1.5f;
+    [SerializeField] private float influenceDecay = 1f;
+
     [SerializeField] private HeatMapVisualizer heatMapVisualizer;
 
     //Mapas de Influencia
