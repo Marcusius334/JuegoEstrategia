@@ -101,9 +101,13 @@ public class HumanPlayer : Player
                     if (clickedCell.HasStructure) return;
                     
                     //Comprobamos si hay estructura válida:
-                    bool sePuedeConstruir = false;
-                    foreach (StructureTpe estructura in selectedTroop.estructurasConstruibles) {
-                        if (clickedCell.ComprobarEstructuraCercana(estructura)) sePuedeConstruir = true;
+                    bool sePuedeConstruir = true;
+                    if (!clickedCell.tieneBaseCerca) 
+                    {
+                        sePuedeConstruir = false;
+                        foreach (StructureTpe estructura in selectedTroop.estructurasConstruibles) {
+                            if (clickedCell.ComprobarEstructuraCercana(estructura)) sePuedeConstruir = true;
+                        }
                     }
 
                     if (!sePuedeConstruir) return;
@@ -146,6 +150,8 @@ public class HumanPlayer : Player
                             }
                         }
                     }
+
+                    gridManager.DesmarcarVecinasBase();
                 }
             }
     }

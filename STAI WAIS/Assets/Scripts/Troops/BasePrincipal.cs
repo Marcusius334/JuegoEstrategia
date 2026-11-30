@@ -65,5 +65,4 @@ public class BasePrincipal : MonoBehaviour
 
         Destroy(gameObject);
     }
-
 }

@@ -68,6 +68,7 @@ public class Botones_tienda : MonoBehaviour
 
         //Desmarcamos las casillas marcadas por si hubo alguna nave seleccionada:
         DesmarcarCasillas();
+        gridManager.DesmarcarVecinasBase();
     }
 
     public void CloseWindow()
@@ -108,6 +109,8 @@ public class Botones_tienda : MonoBehaviour
                 }
             }
         }
+
+        gridManager.MarcarVecinasBase();
 
         //Actualizamos el cursor:
         Texture2D textura = texturaCursor[tier];
