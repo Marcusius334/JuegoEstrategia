@@ -737,7 +737,7 @@ public class AIPlayer : Player
         Troop troop = _blackboard.Get<Troop>("CurrentTroop");
         if (influenceManager != null && troop != null)
         {
-            influenceManager.RefreshMaps(this, troop);
+            influenceManager.RefreshMaps(this);
         }
         return NodeState.Success;
     }
@@ -813,7 +813,7 @@ public class AIPlayer : Player
         Troop troop = _blackboard.Get<Troop>("CurrentTroop");
         if (troop == null || !_globalPlan.TryGetValue(troop, out var plan)) return false;
 
-        if (influenceManager != null) influenceManager.RefreshMaps(this, troop);
+        if (influenceManager != null) influenceManager.RefreshMaps(this);
 
         HexCoordinates goal = plan.TargetEnemy.currentCell.Coordinates;
         HexCoordinates stepCoords = PathfindingAStar.GetBestPosition(gridManager, troop, goal, influenceManager);
@@ -841,7 +841,7 @@ public class AIPlayer : Player
         // Si ya está adyacente a la estructura asignada, mantiene la posición para controlarla
         if (troop.currentCell.Coordinates.Equals(plan.TargetCoordinates)) return false;
 
-        if (influenceManager != null) influenceManager.RefreshMaps(this, troop);
+        if (influenceManager != null) influenceManager.RefreshMaps(this);
 
         HexCoordinates stepCoords = PathfindingAStar.GetBestPosition(gridManager, troop, plan.TargetCoordinates, influenceManager);
         HexCell stepCell = gridManager.GetCell(stepCoords);

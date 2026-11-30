@@ -86,7 +86,15 @@ public class TurnsManager : MonoBehaviour
         ActButton();
         ActFaseTexto();
         ActTurnoTexto();
-        if(jugadorHumano != null) jugadorHumano.PlayerTurnStart();
+        if (jugadorHumano != null)
+        {
+            jugadorHumano.PlayerTurnStart();
+            jugadorHumano.ActualizarMapasInfluencia();
+        }
+        else 
+        {
+            Debug.LogError("TurnsManager: No hay HumanPlayer asignado.");
+        }
     }
 
     private void ActButton()
@@ -198,7 +206,11 @@ public class TurnsManager : MonoBehaviour
         // =========================================
         // DEVOLVER EL TURNO AL JUGADOR
         // =========================================
-        if (jugadorHumano != null) jugadorHumano.PlayerTurnStart();
+        if (jugadorHumano != null)
+        {
+            jugadorHumano.PlayerTurnStart();
+            jugadorHumano.ActualizarMapasInfluencia();
+        }
 
         enTurno = true;
         boton.SetActive(true); //Activamos la tienda

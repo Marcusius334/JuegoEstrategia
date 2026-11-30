@@ -2,9 +2,10 @@ using UnityEngine;
 
 public class StructureInfluenceMap: InfluenceMap
 {
-    public void Calculate(int radius, float decay)
+    public void Calculate(int radius, float decay,HexGridManager gridManager)
     {
-        Clear();
+        InitializeForGrid(gridManager);
+        if(gridManager == null) return;
 
         Structure[] structures =Object.FindObjectsByType<Structure>(FindObjectsSortMode.None); //detecta todas las estruturas del mapa
 

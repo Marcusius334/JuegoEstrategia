@@ -9,11 +9,12 @@ public class MilitaryInfluenceMap
         AlliedInfluence = new InfluenceMap();
         EnemyInfluence = new InfluenceMap();
     }
-    public void Calculate(Player perspective, int radius, float decay) 
+    public void Calculate(Player perspective, int radius, float decay, HexGridManager gridManager) 
     {
-        AlliedInfluence.Clear();
-        EnemyInfluence.Clear();
-        if(perspective == null) return;
+        AlliedInfluence.InitializeForGrid(gridManager);
+        EnemyInfluence.InitializeForGrid(gridManager);
+        if(gridManager == null || perspective == null) return;
+   
 
         HexCell[] allCells = Object.FindObjectsByType<HexCell>(FindObjectsSortMode.None);
 
@@ -37,6 +38,8 @@ public class MilitaryInfluenceMap
                 if (distance > radius) continue;
                 //Decaimineto linera
                 float influence = Mathf.Max(0f, strenght - decay * distance);
+
+                
 
                 targetMap.AddInfluence(cell.Coordinates, influence);
             }
