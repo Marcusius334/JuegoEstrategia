@@ -38,7 +38,28 @@ public class HumanPlayer : Player
     void Start(){
         validPositions = new List<HexCoordinates>{};
     }
-    
+    public void ActualizarMapasInfluencia()
+    {
+        // Buscar el manager si no está asignado en el Inspector.
+        if (influenceMap == null)
+        {
+            influenceMap = FindFirstObjectByType<TacticalInfluenceManager>();
+        }
+
+        if (influenceMap == null)
+        {
+            Debug.LogError(
+                "HumanPlayer: No se ha encontrado TacticalInfluenceManager."
+            );
+            return;
+        }
+
+        Debug.Log("HUMAN PLAYER: Actualizando mapas de influencia.");
+
+        influenceMap.RefreshMaps(this);
+
+        Debug.Log("HUMAN PLAYER: Actualización de mapas solicitada.");
+    }
     // --- NUEVO: Necesitamos leer el turno ---
     public TurnsManager turnsManager;
 
@@ -197,7 +218,10 @@ public class HumanPlayer : Player
                 }
                 
                 selectedTroop = clickedTroop;
-                Debug.Log("Testing mover tropas: Tropa seleccionada: " + selectedTroop.name);
+                //Debug.Log("Testing mover tropas: Tropa seleccionada: " + selectedTroop.name);
+                
+                // ACTUALIZAR MAPAS ANTES DE UTILIZAR DIJKSTRA
+                influenceMap.RefreshMaps(this);
 
                 //Mostramos las posiciones válidas:
                 validPositions = PathfindingDijkstra.GetValidPositions(gridManager, clickedTroop, influenceMap);

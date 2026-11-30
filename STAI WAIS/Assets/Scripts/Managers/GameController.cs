@@ -35,7 +35,21 @@ public class GameController : MonoBehaviour
                     if (activeTroop == null)
                     {
                         activeTroop = Instantiate(troopPrefab);
-                        activeTroop.Initialize(clickedCell, currentPlayer);
+                        bool creada = activeTroop.Initialize(clickedCell, currentPlayer);
+
+                        if (creada)
+                        {
+                            HumanPlayer humanPlayer = currentPlayer as HumanPlayer;
+
+                            if (humanPlayer != null)
+                            {
+                                humanPlayer.ActualizarMapasInfluencia();
+                            }
+                        }
+                        else
+                        {
+                            activeTroop = null;
+                        }
                     }
                     else
                     {

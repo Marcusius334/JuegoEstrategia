@@ -4,7 +4,7 @@ public class TerrainInfluenceMap : InfluenceMap
 {
     public void Calculate(HexGridManager gridManager) 
     {
-        Clear();
+        InitializeForGrid(gridManager);
         if(gridManager == null) return;
         HexCell[] allCells = Object.FindObjectsByType<HexCell>(FindObjectsSortMode.None);
 

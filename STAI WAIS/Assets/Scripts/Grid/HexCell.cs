@@ -28,6 +28,10 @@ public class HexCell : MonoBehaviour //Representa cada hexágono individual que 
     public Structure OccupyingStructure => occupyingStructure;
     public bool HasStructure => occupyingStructure != null;
 
+    //MAPAS DE INFLUENCIA
+    //[Header("Mapa de calor")]
+    private SpriteRenderer heatmapOverlay;
+
     //Para saber si tiene alguna estructura cerca:
     public List<StructureTpe> listaEstructuras;
 
@@ -37,6 +41,9 @@ public class HexCell : MonoBehaviour //Representa cada hexágono individual que 
     {
         outline = transform.GetChild(0).GetComponent<SpriteRenderer>();
         outline.enabled = false;
+
+        heatmapOverlay = transform.GetChild(1).GetComponent<SpriteRenderer>();
+        heatmapOverlay.enabled = false;
     }
 
     // Intentar colocar una tropa en esta casilla
@@ -247,5 +254,23 @@ public class HexCell : MonoBehaviour //Representa cada hexágono individual que 
         if (listaEstructuras.Contains(est)) return true;
 
         return false;
+    }
+
+    ////////////////////////////////////////////////
+    /// MAPAS DE CALOR 
+    ///////////////////////////////////////////////
+    public void SetHeatmapColor(Color color)
+    {
+        if (heatmapOverlay == null) return;
+
+        heatmapOverlay.color = color;
+        heatmapOverlay.enabled = true;
+    }
+
+    public void HideHeatmap()
+    {
+        if (heatmapOverlay == null) return;
+
+        heatmapOverlay.enabled = false;
     }
 }
