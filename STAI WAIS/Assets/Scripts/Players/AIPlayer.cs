@@ -99,6 +99,12 @@ public class AIPlayer : Player
                 new ConditionNode(FindRetreatCell),
                 new ActionNode(MoveCurrentTroopAction)
             }),
+            //Rama 2 defender estructuras propias de la IA
+            new Sequence(new List<BTNode>
+            {
+                new ConditionNode(FindBestStructureToDefend),
+                new ActionNode(MoveCurrentTroopAction)
+            }),
 
             // Rama 2 (IA Global): Cazar nave enemiga prioritaria / baja de vida con A*
             new Sequence(new List<BTNode>
@@ -152,13 +158,19 @@ public class AIPlayer : Player
                 new ConditionNode(FindLowHealthOrFocusTargetInRange),
                 new ActionNode(AttackTargetAction)
             }),
-            // Rama 2 (Prioridad media): Atacar al enemigo en rango al que mas daño haga
+            // Rama 3 (Prioridad media): Atacar al enemigo en rango al que mas daño haga
             new Sequence(new List<BTNode>
             {
                 new ConditionNode(FindBestTargetInRange),
                 new ActionNode(AttackTargetAction)
             }),
-            // Rama 3 (Fallback): No hay nadie en rango
+            //Rama 4 ataque a la base principal si esta en rango
+            new Sequence(new List<BTNode>
+            {
+                new ConditionNode(FindEnemyBaseInRange),
+                new ActionNode(AttackBaseAction)
+            }),
+            // Rama 5 (Fallback): No hay nadie en rango
             new ActionNode(() => NodeState.Success)
         });
     }
@@ -565,6 +577,70 @@ public class AIPlayer : Player
             _blackboard.Set("SelectedTroopPrefab", troopPrefab);
         }
         return canAffordDefault;
+    }
+
+    private bool FindEnemyBaseInRange()
+    {
+        Troop troop = _blackboard.Get<Troop>("CurrentTroop");
+
+        if (troop == null || troop.currentCell == null)
+            return false;
+
+        BasePrincipal[] bases = FindObjectsByType<BasePrincipal>(
+            FindObjectsSortMode.None
+        );
+
+        BasePrincipal enemyBase = null;
+        int bestDistance = int.MaxValue;
+
+        foreach (BasePrincipal basePrincipal in bases)
+        {
+            if (basePrincipal == null ||
+                basePrincipal.Propietario == null ||
+                basePrincipal.Propietario == this ||
+                basePrincipal.CasillaActual == null ||
+                basePrincipal.VidaActual <= 0)
+                continue;
+
+            int distance = troop.currentCell.Coordinates.DistanceTo(
+                basePrincipal.CasillaActual.Coordinates
+            );
+
+            if (distance > troop.range)
+                continue;
+
+            if (distance < bestDistance)
+            {
+                bestDistance = distance;
+                enemyBase = basePrincipal;
+            }
+        }
+
+        if (enemyBase == null)
+            return false;
+
+        _blackboard.Set("TargetBase", enemyBase);
+
+        Debug.Log(
+            $"{troop.name} tiene la base enemiga en rango. " +
+            $"Distancia: {bestDistance}"
+        );
+
+        return true;
+    }
+
+    // Para que pueda atacar a la base principal
+    private NodeState AttackBaseAction()
+    {
+        Troop troop = _blackboard.Get<Troop>("CurrentTroop");
+        BasePrincipal target = _blackboard.Get<BasePrincipal>("TargetBase");
+
+        if (troop == null || target == null)
+            return NodeState.Failure;
+
+        troop.Attack(target);
+
+        return NodeState.Success;
     }
 
     private bool CanBuildAtOwnedStructures(Troop prefab)  // Esto solo sirve para comprobar si puede construir en la casilla cerca de la estructura
@@ -1251,6 +1327,7 @@ public class AIPlayer : Player
         return -(distance - desiredRange) * 100f;
     }
 
+    
     private bool FindBestStructureToCapture()
     {
         Troop troop = _blackboard.Get<Troop>("CurrentTroop");
@@ -1282,18 +1359,26 @@ public class AIPlayer : Player
             if (structure == null)
                 continue;
 
-            //////////////////////////////////////////////////
-            //COSA COMENTADA POR SI PETA ALGO RARO QUE NO CREO
-            //
-            //int[] numberOfTroops = NumberOfTroops(structure);
-            //
-            //////////////////////////////////////////////////
-
             // Ignorar estructuras que ya controla la IA.
+            // Su defensa se gestionará en otra rama del árbol local.
             if (structure.ControllingPLayer == this)
                 continue;
 
-            if (estructurasReservadas.Contains(structure))
+            // Obtener las naves que ya están alrededor.
+            // Índice 0 = Rebeldes.
+            // Índice 1 = Imperio.
+            int[] numberOfTroops =
+                structure.GetNeighbourTroops(gridManager);
+
+            int enemyTroops = numberOfTroops[0];
+            int alliedTroops = numberOfTroops[1];
+
+            // Necesitamos superar el número de naves enemigas
+            // para poder conquistar la estructura.
+            int requiredTroops = enemyTroops + 1;
+
+            // Si ya tenemos suficientes naves, no enviar más.
+            if (alliedTroops >= requiredTroops)
                 continue;
 
             for (int i = 0; i < 6; i++)
@@ -1315,6 +1400,8 @@ public class AIPlayer : Player
                 float score =
                     structure.StrategicValue * 10f - distance * 20f;
 
+                // Preferimos estructuras donde todavía necesitamos
+                // refuerzos y que sean más rentables y cercanas.
                 if (score > bestScore)
                 {
                     bestScore = score;
@@ -1330,15 +1417,164 @@ public class AIPlayer : Player
         _blackboard.Set("MoveDestination", bestCell);
         _blackboard.Set("TargetStructure", bestStructure);
 
-        estructurasReservadas.Add(bestStructure);
-
         Debug.Log(
-            $"{troop.name} intenta conquistar una estructura. " +
-            $"Destino: {bestCell.Coordinates}. Puntuación: {bestScore}"
+            $"{troop.name} intenta conquistar {bestStructure.name}. " +
+            $"Destino: {bestCell.Coordinates}. " +
+            $"Puntuación: {bestScore}"
         );
 
         return true;
     }
+
+
+    
+    private bool FindBestStructureToDefend()
+    {
+        Troop troop = _blackboard.Get<Troop>("CurrentTroop");
+        List<Troop> enemies =
+            _blackboard.Get<List<Troop>>("EnemyTroops");
+
+        if (troop == null || troop.currentCell == null ||
+            enemies == null)
+            return false;
+
+        // Calculamos las posiciones alcanzables una sola vez.
+        List<HexCoordinates> reachable =
+            PathfindingDijkstra.GetValidPositions(
+                gridManager, troop, influenceManager
+            );
+
+        HexCell[] allCells = FindObjectsByType<HexCell>(
+            FindObjectsSortMode.None
+        );
+
+        HexCell bestCell = null;
+        Structure bestStructure = null;
+        float bestScore = 0f;
+
+        foreach (HexCell structureCell in allCells)
+        {
+            if (structureCell == null || !structureCell.HasStructure)
+                continue;
+
+            Structure structure = structureCell.OccupyingStructure;
+
+            if (structure == null)
+                continue;
+
+            // Solo nos interesan las estructuras controladas por la IA.
+            if (structure.ControllingPLayer != this)
+                continue;
+
+            // Si esta nave ya está junto a la estructura,
+            // ya está contribuyendo a su defensa.
+            if (troop.currentCell.Coordinates.DistanceTo(
+                structureCell.Coordinates) == 1)
+                continue;
+
+            // Índice 0 = Rebeldes.
+            // Índice 1 = Imperio.
+            int[] numberOfTroops =
+                structure.GetNeighbourTroops(gridManager);
+
+            int enemyTroops = numberOfTroops[0];
+            int alliedTroops = numberOfTroops[1];
+
+            // Contar enemigos que se encuentran cerca de la estructura.
+            int nearbyEnemies = 0;
+
+            foreach (Troop enemy in enemies)
+            {
+                if (enemy == null || enemy.currentCell == null)
+                    continue;
+
+                int enemyDistance =
+                    structureCell.Coordinates.DistanceTo(
+                        enemy.currentCell.Coordinates
+                    );
+
+                if (enemyDistance <= 3)
+                    nearbyEnemies++;
+            }
+
+            // Si no hay enemigos cerca, no necesitamos defenderla.
+            if (nearbyEnemies == 0)
+                continue;
+
+            // Calculamos cuántas naves necesitamos para mantener
+            // la superioridad alrededor de la estructura.
+            int requiredTroops = Mathf.Max(
+                enemyTroops + 1,
+                nearbyEnemies
+            );
+
+            int missingTroops = requiredTroops - alliedTroops;
+
+            // Ya tenemos suficientes defensores.
+            if (missingTroops <= 0)
+                continue;
+
+            // Importancia estratégica y económica.
+            float resourceWeight = 0f;
+
+            _resourceWeights.TryGetValue(
+                structure.ResourceProduced,
+                out resourceWeight
+            );
+
+            float importance =
+                structure.StrategicValue + resourceWeight;
+
+            for (int i = 0; i < 6; i++)
+            {
+                HexCoordinates coords =
+                    structureCell.Coordinates.GetNeighbor(i);
+
+                HexCell adjacentCell = gridManager.GetCell(coords);
+
+                if (adjacentCell == null || adjacentCell.IsOccupied)
+                    continue;
+
+                if (!reachable.Contains(coords))
+                    continue;
+
+                int distance =
+                    troop.currentCell.Coordinates.DistanceTo(coords);
+
+                // Valoramos la importancia de defender frente
+                // al coste de desplazar esta nave.
+                float score =
+                    importance * nearbyEnemies
+                    - distance * 20f
+                    - missingTroops * 10f;
+
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    bestCell = adjacentCell;
+                    bestStructure = structure;
+                }
+            }
+        }
+
+        // Si ninguna estructura merece la pena defender,
+        // la nave continúa con las siguientes ramas del árbol.
+        if (bestCell == null)
+            return false;
+
+        _blackboard.Set("MoveDestination", bestCell);
+        _blackboard.Set("TargetStructure", bestStructure);
+
+        Debug.Log(
+            $"{troop.name} decide reforzar {bestStructure.name}. " +
+            $"Puntuación defensiva: {bestScore}"
+        );
+
+        return true;
+    }
+
+
+
 
 
     //------------------------------------
