@@ -193,7 +193,7 @@ public class HumanPlayer : Player
             foreach(HexCoordinates position in validPositions)
             {
                 HexCell hex = gridManager.GetCell(position);
-                Debug.Log("Hexexexe");
+                //Debug.Log("Hexexexe");
                 hex.EnableBorder(false);
             }
         }

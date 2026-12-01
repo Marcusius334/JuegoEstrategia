@@ -48,9 +48,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Troop
   currentCell: {fileID: 0}
   owner: {fileID: 0}
+  influenceManager: {fileID: 0}
+  category: 0
+  troopType: 0
+  damageBonuses: []
   attack: 0
+  maxhp: 0
   hp: 0
   velocity: 0
+  extradmg: 0
+  range: 0
   movementBonuses: []
   defenseBonuses: []
   impassableTerrains: 
@@ -60,6 +67,10 @@ MonoBehaviour:
   cristales: 0
   name: Troop
   descripcion: Troop
+  impSprite: {fileID: 0}
+  factionSkins: []
+  estructurasConstruibles: 
+  healthBar: {fileID: 0}
 --- !u!212 &-5218783866795178269
 SpriteRenderer:
   serializedVersion: 2
