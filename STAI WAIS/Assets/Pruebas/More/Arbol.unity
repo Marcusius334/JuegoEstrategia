@@ -352,9 +352,12 @@ MonoBehaviour:
   coordinatesR: 0
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &27371659
 PolygonCollider2D:
@@ -519,9 +522,12 @@ MonoBehaviour:
   coordinatesR: 1
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &29303862
 PolygonCollider2D:
@@ -777,9 +783,12 @@ MonoBehaviour:
   coordinatesR: 6
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &41258156
 PolygonCollider2D:
@@ -1308,9 +1317,12 @@ MonoBehaviour:
   coordinatesR: -5
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &95670976
 PolygonCollider2D:
@@ -1753,9 +1765,12 @@ MonoBehaviour:
   coordinatesR: 1
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &120462840
 PolygonCollider2D:
@@ -2102,9 +2117,12 @@ MonoBehaviour:
   coordinatesR: 2
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &149126148
 PolygonCollider2D:
@@ -2360,9 +2378,12 @@ MonoBehaviour:
   coordinatesR: 3
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &161949206
 PolygonCollider2D:
@@ -2709,9 +2730,12 @@ MonoBehaviour:
   coordinatesR: -2
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &198191063
 PolygonCollider2D:
@@ -3058,9 +3082,12 @@ MonoBehaviour:
   coordinatesR: 2
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &210694928
 PolygonCollider2D:
@@ -3600,9 +3627,12 @@ MonoBehaviour:
   coordinatesR: -3
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &273226896
 PolygonCollider2D:
@@ -3767,9 +3797,12 @@ MonoBehaviour:
   coordinatesR: -3
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &286750660
 PolygonCollider2D:
@@ -4025,9 +4058,12 @@ MonoBehaviour:
   coordinatesR: 4
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &309141974
 PolygonCollider2D:
@@ -4299,9 +4335,12 @@ MonoBehaviour:
   coordinatesR: 3
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &324751370
 PolygonCollider2D:
@@ -4471,9 +4510,12 @@ MonoBehaviour:
   coordinatesR: 5
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &333601254
 PolygonCollider2D:
@@ -4638,9 +4680,12 @@ MonoBehaviour:
   coordinatesR: 4
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &340648140
 PolygonCollider2D:
@@ -4975,9 +5020,12 @@ MonoBehaviour:
   coordinatesR: 5
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &351056642
 PolygonCollider2D:
@@ -5142,9 +5190,12 @@ MonoBehaviour:
   coordinatesR: 1
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &352348133
 PolygonCollider2D:
@@ -5491,9 +5542,12 @@ MonoBehaviour:
   coordinatesR: 3
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &362171743
 PolygonCollider2D:
@@ -5658,9 +5712,12 @@ MonoBehaviour:
   coordinatesR: 5
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &364398987
 PolygonCollider2D:
@@ -6007,9 +6064,12 @@ MonoBehaviour:
   coordinatesR: -1
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &404745947
 PolygonCollider2D:
@@ -6174,9 +6234,12 @@ MonoBehaviour:
   coordinatesR: -6
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &405760679
 PolygonCollider2D:
@@ -6341,9 +6404,12 @@ MonoBehaviour:
   coordinatesR: 3
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &407317158
 PolygonCollider2D:
@@ -6508,9 +6574,12 @@ MonoBehaviour:
   coordinatesR: -6
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &407712360
 PolygonCollider2D:
@@ -6675,9 +6744,12 @@ MonoBehaviour:
   coordinatesR: 5
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &408879960
 PolygonCollider2D:
@@ -6853,9 +6925,12 @@ MonoBehaviour:
   coordinatesR: -3
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &432830277
 PolygonCollider2D:
@@ -7111,9 +7186,12 @@ MonoBehaviour:
   coordinatesR: -6
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &435261283
 PolygonCollider2D:
@@ -7278,9 +7356,12 @@ MonoBehaviour:
   coordinatesR: 2
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &435693693
 PolygonCollider2D:
@@ -7536,9 +7617,12 @@ MonoBehaviour:
   coordinatesR: 0
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &443619341
 PolygonCollider2D:
@@ -7885,9 +7969,12 @@ MonoBehaviour:
   coordinatesR: -4
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &486557120
 PolygonCollider2D:
@@ -8052,9 +8139,12 @@ MonoBehaviour:
   coordinatesR: 0
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &488100998
 PolygonCollider2D:
@@ -8219,9 +8309,12 @@ MonoBehaviour:
   coordinatesR: 5
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &499923638
 PolygonCollider2D:
@@ -8386,9 +8479,12 @@ MonoBehaviour:
   coordinatesR: -6
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &503087377
 PolygonCollider2D:
@@ -8826,9 +8922,12 @@ MonoBehaviour:
   coordinatesR: -2
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &533899826
 PolygonCollider2D:
@@ -8993,9 +9092,12 @@ MonoBehaviour:
   coordinatesR: 3
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &537222377
 PolygonCollider2D:
@@ -9160,9 +9262,12 @@ MonoBehaviour:
   coordinatesR: 3
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &540311326
 PolygonCollider2D:
@@ -9327,9 +9432,12 @@ MonoBehaviour:
   coordinatesR: -1
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &543676306
 PolygonCollider2D:
@@ -9494,9 +9602,12 @@ MonoBehaviour:
   coordinatesR: -1
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &548091744
 PolygonCollider2D:
@@ -9661,9 +9772,12 @@ MonoBehaviour:
   coordinatesR: -2
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &583349154
 PolygonCollider2D:
@@ -10101,9 +10215,12 @@ MonoBehaviour:
   coordinatesR: -6
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &628692278
 PolygonCollider2D:
@@ -10268,9 +10385,12 @@ MonoBehaviour:
   coordinatesR: -1
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &632052827
 PolygonCollider2D:
@@ -10435,9 +10555,12 @@ MonoBehaviour:
   coordinatesR: 4
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &637611305
 PolygonCollider2D:
@@ -10784,9 +10907,12 @@ MonoBehaviour:
   coordinatesR: 1
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &671672565
 PolygonCollider2D:
@@ -11053,9 +11179,12 @@ MonoBehaviour:
   coordinatesR: -2
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &717937802
 PolygonCollider2D:
@@ -11220,9 +11349,12 @@ MonoBehaviour:
   coordinatesR: -2
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &720933462
 PolygonCollider2D:
@@ -11387,9 +11519,12 @@ MonoBehaviour:
   coordinatesR: 5
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &727233541
 PolygonCollider2D:
@@ -11645,9 +11780,12 @@ MonoBehaviour:
   coordinatesR: 2
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &750218501
 PolygonCollider2D:
@@ -12283,9 +12421,12 @@ MonoBehaviour:
   coordinatesR: -3
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &757083299
 PolygonCollider2D:
@@ -12541,9 +12682,12 @@ MonoBehaviour:
   coordinatesR: -2
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &790437037
 PolygonCollider2D:
@@ -13083,9 +13227,12 @@ MonoBehaviour:
   coordinatesR: 4
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &828033555
 PolygonCollider2D:
@@ -13572,9 +13719,12 @@ MonoBehaviour:
   coordinatesR: -1
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &862592547
 PolygonCollider2D:
@@ -13739,9 +13889,12 @@ MonoBehaviour:
   coordinatesR: -1
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &873980341
 PolygonCollider2D:
@@ -13906,9 +14059,12 @@ MonoBehaviour:
   coordinatesR: 1
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &875910194
 PolygonCollider2D:
@@ -14346,9 +14502,12 @@ MonoBehaviour:
   coordinatesR: 6
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &912856857
 PolygonCollider2D:
@@ -14899,9 +15058,12 @@ MonoBehaviour:
   coordinatesR: 0
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &961318972
 PolygonCollider2D:
@@ -15066,9 +15228,12 @@ MonoBehaviour:
   coordinatesR: -4
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &962545979
 PolygonCollider2D:
@@ -15233,9 +15398,12 @@ MonoBehaviour:
   coordinatesR: 2
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &971583199
 PolygonCollider2D:
@@ -15400,9 +15568,12 @@ MonoBehaviour:
   coordinatesR: -5
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &973419331
 PolygonCollider2D:
@@ -15567,9 +15738,12 @@ MonoBehaviour:
   coordinatesR: 2
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &978539494
 PolygonCollider2D:
@@ -15737,7 +15911,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
       propertyPath: tritio
-      value: 20
+      value: 9999
       objectReference: {fileID: 0}
     - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
       propertyPath: cristal
@@ -15749,11 +15923,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
       propertyPath: chatarra
-      value: 200
+      value: 9999
       objectReference: {fileID: 0}
     - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
       propertyPath: creditos
-      value: 100
+      value: 9999
       objectReference: {fileID: 0}
     - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
       propertyPath: gameManager
@@ -15768,13 +15942,41 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1678639885}
     - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
-      propertyPath: troopPrefab
-      value: 
-      objectReference: {fileID: -4939925475776703209, guid: ced35092c1e4087459aa773a504a0808, type: 3}
-    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
       propertyPath: influenceManager
       value: 
       objectReference: {fileID: 703865990}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: myTroops.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: 'myTroops.Array.data[0]'
+      value: 
+      objectReference: {fileID: 5674261329887699120, guid: e8421c5cbecb7114c98a373cb95cb010, type: 3}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: 'myTroops.Array.data[1]'
+      value: 
+      objectReference: {fileID: -4939925475776703209, guid: ced35092c1e4087459aa773a504a0808, type: 3}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: 'myTroops.Array.data[2]'
+      value: 
+      objectReference: {fileID: -7495714381606187131, guid: 1c40c50ae6308254b8c652323a7b74d3, type: 3}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: 'myTroops.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2074064472521130050, guid: 4d365e191bcc5ff488714b714e25b37e, type: 3}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: 'myTroops.Array.data[4]'
+      value: 
+      objectReference: {fileID: -8720059250120229199, guid: 6ea7b60c1dbaf854ab0d0548fd6d3174, type: 3}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: 'myTroops.Array.data[5]'
+      value: 
+      objectReference: {fileID: -9033096892636416898, guid: 4437d0baa20cca44b86442b5f1fed441, type: 3}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: 'myTroops.Array.data[6]'
+      value: 
+      objectReference: {fileID: -6378629955758997280, guid: d5700a2eb6b0a6a4885f230a3de2848a, type: 3}
     - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
       propertyPath: availableTroopPrefabs.Array.size
       value: 7
@@ -15958,9 +16160,12 @@ MonoBehaviour:
   coordinatesR: -5
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &987569429
 PolygonCollider2D:
@@ -16125,9 +16330,12 @@ MonoBehaviour:
   coordinatesR: 6
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &990892377
 PolygonCollider2D:
@@ -16474,9 +16682,12 @@ MonoBehaviour:
   coordinatesR: 3
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1037345078
 PolygonCollider2D:
@@ -16823,9 +17034,12 @@ MonoBehaviour:
   coordinatesR: -4
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1075935963
 PolygonCollider2D:
@@ -16990,9 +17204,12 @@ MonoBehaviour:
   coordinatesR: -6
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1097525858
 PolygonCollider2D:
@@ -17157,9 +17374,12 @@ MonoBehaviour:
   coordinatesR: 3
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1105054490
 PolygonCollider2D:
@@ -17324,9 +17544,12 @@ MonoBehaviour:
   coordinatesR: -3
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1108264191
 PolygonCollider2D:
@@ -17582,9 +17805,12 @@ MonoBehaviour:
   coordinatesR: 4
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1157607458
 PolygonCollider2D:
@@ -17749,9 +17975,12 @@ MonoBehaviour:
   coordinatesR: 1
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1173937012
 PolygonCollider2D:
@@ -18189,9 +18418,12 @@ MonoBehaviour:
   coordinatesR: -4
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1209679800
 PolygonCollider2D:
@@ -18447,9 +18679,12 @@ MonoBehaviour:
   coordinatesR: 4
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1220060902
 PolygonCollider2D:
@@ -18614,9 +18849,12 @@ MonoBehaviour:
   coordinatesR: 3
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1229240149
 PolygonCollider2D:
@@ -18781,9 +19019,12 @@ MonoBehaviour:
   coordinatesR: 0
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1231943735
 PolygonCollider2D:
@@ -18948,9 +19189,12 @@ MonoBehaviour:
   coordinatesR: 0
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1240990257
 PolygonCollider2D:
@@ -19479,9 +19723,12 @@ MonoBehaviour:
   coordinatesR: -4
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1281986343
 PolygonCollider2D:
@@ -19839,9 +20086,12 @@ MonoBehaviour:
   coordinatesR: 4
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1317291739
 PolygonCollider2D:
@@ -20199,9 +20449,12 @@ MonoBehaviour:
   coordinatesR: -2
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1378146002
 PolygonCollider2D:
@@ -20479,9 +20732,12 @@ MonoBehaviour:
   coordinatesR: 1
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1387978931
 PolygonCollider2D:
@@ -20919,9 +21175,12 @@ MonoBehaviour:
   coordinatesR: 0
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1412175933
 PolygonCollider2D:
@@ -21177,9 +21436,12 @@ MonoBehaviour:
   coordinatesR: -4
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1441939424
 PolygonCollider2D:
@@ -21344,9 +21606,12 @@ MonoBehaviour:
   coordinatesR: 6
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1454976360
 PolygonCollider2D:
@@ -21511,9 +21776,12 @@ MonoBehaviour:
   coordinatesR: -5
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1464669093
 PolygonCollider2D:
@@ -21769,9 +22037,12 @@ MonoBehaviour:
   coordinatesR: 0
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1483485282
 PolygonCollider2D:
@@ -22027,9 +22298,12 @@ MonoBehaviour:
   coordinatesR: -5
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1509004821
 PolygonCollider2D:
@@ -22285,9 +22559,12 @@ MonoBehaviour:
   coordinatesR: 2
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1516581166
 PolygonCollider2D:
@@ -22543,9 +22820,12 @@ MonoBehaviour:
   coordinatesR: 0
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1526876183
 PolygonCollider2D:
@@ -22801,9 +23081,12 @@ MonoBehaviour:
   coordinatesR: -3
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1533871280
 PolygonCollider2D:
@@ -22968,9 +23251,12 @@ MonoBehaviour:
   coordinatesR: -6
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1538199858
 PolygonCollider2D:
@@ -23408,9 +23694,12 @@ MonoBehaviour:
   coordinatesR: 1
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1570230411
 PolygonCollider2D:
@@ -23575,9 +23864,12 @@ MonoBehaviour:
   coordinatesR: -5
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1572433962
 PolygonCollider2D:
@@ -24015,9 +24307,12 @@ MonoBehaviour:
   coordinatesR: 5
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1595806416
 PolygonCollider2D:
@@ -24364,9 +24659,12 @@ MonoBehaviour:
   coordinatesR: 4
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1619025300
 PolygonCollider2D:
@@ -24531,9 +24829,12 @@ MonoBehaviour:
   coordinatesR: -5
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1629477508
 PolygonCollider2D:
@@ -24880,9 +25181,12 @@ MonoBehaviour:
   coordinatesR: -3
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1658378655
 PolygonCollider2D:
@@ -25047,9 +25351,12 @@ MonoBehaviour:
   coordinatesR: -2
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1658518701
 PolygonCollider2D:
@@ -25214,9 +25521,12 @@ MonoBehaviour:
   coordinatesR: -4
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1658911300
 PolygonCollider2D:
@@ -25472,9 +25782,12 @@ MonoBehaviour:
   coordinatesR: -3
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1672079772
 PolygonCollider2D:
@@ -25730,9 +26043,12 @@ MonoBehaviour:
   coordinatesR: -1
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1674493006
 PolygonCollider2D:
@@ -25908,9 +26224,12 @@ MonoBehaviour:
   coordinatesR: 2
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1679606063
 PolygonCollider2D:
@@ -26075,9 +26394,12 @@ MonoBehaviour:
   coordinatesR: 6
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1696194566
 PolygonCollider2D:
@@ -26242,9 +26564,12 @@ MonoBehaviour:
   coordinatesR: 4
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1698689848
 PolygonCollider2D:
@@ -26390,6 +26715,7 @@ MonoBehaviour:
   gridManager: {fileID: 314139850}
   influenceRadius: 4
   influenceDecay: 1.5
+  heatMapVisualizer: {fileID: 0}
 --- !u!4 &1715793925
 Transform:
   m_ObjectHideFlags: 0
@@ -26508,6 +26834,14 @@ PrefabInstance:
       propertyPath: boton
       value: 
       objectReference: {fileID: 101158119}
+    - target: {fileID: 2331717418107845961, guid: 5b5fde016ecd17a43ac874e8a18417af, type: 3}
+      propertyPath: jugadorHumano
+      value: 
+      objectReference: {fileID: 1678639885}
+    - target: {fileID: 2331717418107845961, guid: 5b5fde016ecd17a43ac874e8a18417af, type: 3}
+      propertyPath: jugadorEnemigo
+      value: 
+      objectReference: {fileID: 1366585032}
     - target: {fileID: 7588236526768889369, guid: 5b5fde016ecd17a43ac874e8a18417af, type: 3}
       propertyPath: m_Name
       value: UI_canva
@@ -27023,9 +27357,12 @@ MonoBehaviour:
   coordinatesR: 0
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1788496914
 PolygonCollider2D:
@@ -27281,9 +27618,12 @@ MonoBehaviour:
   coordinatesR: -2
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1813683750
 PolygonCollider2D:
@@ -27539,9 +27879,12 @@ MonoBehaviour:
   coordinatesR: -1
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1822377400
 PolygonCollider2D:
@@ -27958,9 +28301,12 @@ MonoBehaviour:
   coordinatesR: 2
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1835740444
 PolygonCollider2D:
@@ -28125,9 +28471,12 @@ MonoBehaviour:
   coordinatesR: 5
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1845576669
 PolygonCollider2D:
@@ -28383,9 +28732,12 @@ MonoBehaviour:
   coordinatesR: 1
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1848495374
 PolygonCollider2D:
@@ -28823,9 +29175,12 @@ MonoBehaviour:
   coordinatesR: 3
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1877397049
 PolygonCollider2D:
@@ -29081,9 +29436,12 @@ MonoBehaviour:
   coordinatesR: -4
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1884539844
 PolygonCollider2D:
@@ -29339,9 +29697,12 @@ MonoBehaviour:
   coordinatesR: 0
   terrainType: 2
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1916279116
 PolygonCollider2D:
@@ -29688,9 +30049,12 @@ MonoBehaviour:
   coordinatesR: 2
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1940690467
 PolygonCollider2D:
@@ -29855,9 +30219,12 @@ MonoBehaviour:
   coordinatesR: 6
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1941089061
 PolygonCollider2D:
@@ -30113,9 +30480,12 @@ MonoBehaviour:
   coordinatesR: 1
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1954816731
 PolygonCollider2D:
@@ -30280,9 +30650,12 @@ MonoBehaviour:
   coordinatesR: -1
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1965263372
 PolygonCollider2D:
@@ -30629,9 +31002,12 @@ MonoBehaviour:
   coordinatesR: -4
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1975510006
 PolygonCollider2D:
@@ -30796,9 +31172,12 @@ MonoBehaviour:
   coordinatesR: -3
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1987717412
 PolygonCollider2D:
@@ -30963,9 +31342,12 @@ MonoBehaviour:
   coordinatesR: 1
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1994155425
 PolygonCollider2D:
@@ -31130,9 +31512,12 @@ MonoBehaviour:
   coordinatesR: 0
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1996921340
 PolygonCollider2D:
@@ -31297,9 +31682,12 @@ MonoBehaviour:
   coordinatesR: -1
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &1998629352
 PolygonCollider2D:
@@ -31555,9 +31943,12 @@ MonoBehaviour:
   coordinatesR: -2
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &2006345158
 PolygonCollider2D:
@@ -31813,9 +32204,12 @@ MonoBehaviour:
   coordinatesR: -5
   terrainType: 4
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &2007213599
 PolygonCollider2D:
@@ -32355,9 +32749,12 @@ MonoBehaviour:
   coordinatesR: -1
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &2063986267
 PolygonCollider2D:
@@ -32613,9 +33010,12 @@ MonoBehaviour:
   coordinatesR: -1
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &2072714924
 PolygonCollider2D:
@@ -32871,9 +33271,12 @@ MonoBehaviour:
   coordinatesR: 2
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &2084913109
 PolygonCollider2D:
@@ -33038,9 +33441,12 @@ MonoBehaviour:
   coordinatesR: 0
   terrainType: 1
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &2092308693
 PolygonCollider2D:
@@ -33205,9 +33611,12 @@ MonoBehaviour:
   coordinatesR: -3
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &2097618371
 PolygonCollider2D:
@@ -33372,9 +33781,12 @@ MonoBehaviour:
   coordinatesR: 1
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &2097675825
 PolygonCollider2D:
@@ -33812,9 +34224,12 @@ MonoBehaviour:
   coordinatesR: -2
   terrainType: 3
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &2118600296
 PolygonCollider2D:
@@ -34161,9 +34576,12 @@ MonoBehaviour:
   coordinatesR: 6
   terrainType: 0
   listaEstructuras: 
+  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
+  esBasePrincipal: 0
+  colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
 --- !u!60 &2133413948
 PolygonCollider2D:
