@@ -2,6 +2,11 @@ using UnityEngine;
 
 public class AlaEoStrike : Troop
 {
+    protected override LocalTroopAI CrearArbolLocal()
+    {
+        return new LocalTroopAI(this, .45f, .8f, 4, .9f);
+    }
+
     private void Reset()
     {
         troopType = TroopType.EoStrike;
