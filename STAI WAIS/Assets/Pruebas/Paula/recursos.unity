@@ -40503,6 +40503,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: c50a480b46d89e64780a2746bb9d2de6, type: 3}
     - target: {fileID: 830050336906156311, guid: b32e5d0c71fd9464b942e3b0582792cc, type: 3}
+      propertyPath: navePrincipalIAPrefab
+      value: 
+      objectReference: {fileID: 7258010190998331722, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+    - target: {fileID: 830050336906156311, guid: b32e5d0c71fd9464b942e3b0582792cc, type: 3}
+      propertyPath: navePrincipalHumanoPrefab
+      value: 
+      objectReference: {fileID: 7258010190998331722, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+    - target: {fileID: 830050336906156311, guid: b32e5d0c71fd9464b942e3b0582792cc, type: 3}
       propertyPath: terrainSprites.Array.size
       value: 6
       objectReference: {fileID: 0}
