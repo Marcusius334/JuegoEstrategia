@@ -3017,6 +3017,66 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1001 &130768759
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3792035724375993161, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.11468
+      objectReference: {fileID: 0}
+    - target: {fileID: 3792035724375993161, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.01192
+      objectReference: {fileID: 0}
+    - target: {fileID: 3792035724375993161, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3792035724375993161, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3792035724375993161, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3792035724375993161, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3792035724375993161, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3792035724375993161, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3792035724375993161, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3792035724375993161, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3841646939471758094, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+      propertyPath: m_Name
+      value: BasePrincipal
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3841646939471758094, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2064862916}
+  m_SourcePrefab: {fileID: 100100000, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
 --- !u!1 &131007756
 GameObject:
   m_ObjectHideFlags: 0
@@ -15811,6 +15871,14 @@ PrefabInstance:
       propertyPath: baseHumanoPrefab
       value: 
       objectReference: {fileID: 5354358307204103557, guid: 642d5bd20ffc3b248b7e1745a327165b, type: 3}
+    - target: {fileID: 830050336906156311, guid: b32e5d0c71fd9464b942e3b0582792cc, type: 3}
+      propertyPath: navePrincipalIAPrefab
+      value: 
+      objectReference: {fileID: 2064862916}
+    - target: {fileID: 830050336906156311, guid: b32e5d0c71fd9464b942e3b0582792cc, type: 3}
+      propertyPath: navePrincipalHumanoPrefab
+      value: 
+      objectReference: {fileID: 2064862916}
     - target: {fileID: 1106275829480559028, guid: b32e5d0c71fd9464b942e3b0582792cc, type: 3}
       propertyPath: m_Name
       value: HexGrid
@@ -45058,6 +45126,25 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &2064862915 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3841646939471758094, guid: 31e9aed27058a2542b74c3e549b1e98a, type: 3}
+  m_PrefabInstance: {fileID: 130768759}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2064862916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2064862915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89084c2e8a4ecb44bb985b86f1cf42c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasePrincipal
+  vidaMaxima: 1000
+  vidaActual: 0
 --- !u!1 &2065384238
 GameObject:
   m_ObjectHideFlags: 0
@@ -46544,3 +46631,4 @@ SceneRoots:
   - {fileID: 959150082}
   - {fileID: 1382144784}
   - {fileID: 5243712504193065893}
+  - {fileID: 130768759}

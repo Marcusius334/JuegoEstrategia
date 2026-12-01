@@ -129,7 +129,13 @@ public class TurnsManager : MonoBehaviour
 
     public void PressButton()
     {
-        if (estaEnTransicion) return;
+        if (estaEnTransicion || !enTurno || partidaTerminada) return;
+
+        if (jugadorHumano == null)
+        {
+            Debug.LogError($"TurnsManager ({gameObject.scene.name}, ID {GetInstanceID()}): falta HumanPlayer.", this);
+            return;
+        }
 
         switch (faseActual)
         {
@@ -211,18 +217,19 @@ public class TurnsManager : MonoBehaviour
         // =========================================
         // DEVOLVER EL TURNO AL JUGADOR
         // =========================================
-        if (jugadorHumano != null)
+        if (partidaTerminada) yield break;
+        if (jugadorHumano == null)
         {
-            jugadorHumano.PlayerTurnStart();
-            jugadorHumano.ActualizarMapasInfluencia();
+            Debug.LogError($"TurnsManager ({gameObject.scene.name}, ID {GetInstanceID()}): HumanPlayer no disponible al devolver el turno.", this);
+            yield break;
         }
+        jugadorHumano.PlayerTurnStart();
+        jugadorHumano.ActualizarMapasInfluencia();
+        jugadorHumano.ReiniciarTropas();
 
         enTurno = true;
         boton.SetActive(true); //Activamos la tienda
         faseActual = Fase.Construccion;
-
-        //Reiniciamos los estados de las naves:
-        jugadorHumano.ReiniciarTropas();
 
         yield return StartCoroutine(AnimarTransicionFase());
 
