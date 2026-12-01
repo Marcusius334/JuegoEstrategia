@@ -62,6 +62,34 @@ public struct SkinFaction
 
 public class Troop : MonoBehaviour
 {
+    private LocalTroopAI localAI;
+
+    protected virtual LocalTroopAI CrearArbolLocal()
+    {
+        return new LocalTroopAI(this, 0.30f, 0.5f, range, 1f);
+    }
+
+    private LocalTroopAI ObtenerIALocal()
+    {
+        if (localAI == null) localAI = CrearArbolLocal();
+        return localAI;
+    }
+
+    public void RecibirOrdenIA(OrdenIA orden)
+    {
+        if (owner is AIPlayer) ObtenerIALocal().RecibirOrden(orden);
+    }
+
+    public void EjecutarMovimientoIA(HexGridManager grid, TacticalInfluenceManager maps)
+    {
+        if (owner is AIPlayer) ObtenerIALocal().Mover(grid, maps);
+    }
+
+    public void EjecutarAtaqueIA(HexGridManager grid, TacticalInfluenceManager maps)
+    {
+        if (owner is AIPlayer) ObtenerIALocal().Atacar(grid, maps);
+    }
+
     public HexCell currentCell;
     public Player owner;
 
@@ -253,7 +281,9 @@ public class Troop : MonoBehaviour
     }
     public virtual void Attack(Troop target)
     {
-        if (target == null || target.owner == this.owner) return;
+        if (haAtacado || hp <= 0 || target == null || target.hp <= 0 || target.owner == this.owner ||
+            currentCell == null || target.currentCell == null ||
+            currentCell.Coordinates.DistanceTo(target.currentCell.Coordinates) > range) return;
 
         int finalDamage = CalculateDamageAgainst(target);
         Debug.Log($"{name} ataca a {target.name} causando {finalDamage} de daño.");
@@ -266,7 +296,9 @@ public class Troop : MonoBehaviour
     }
     public virtual void Attack(BasePrincipal target) //para las naves principales
     {
-        if (target == null || target.Propietario == owner)
+        if (haAtacado || hp <= 0 || target == null || target.VidaActual <= 0 || target.Propietario == owner ||
+            currentCell == null || target.CasillaActual == null ||
+            currentCell.Coordinates.DistanceTo(target.CasillaActual.Coordinates) > range)
             return;
 
         int finalDamage = CalculateDamageAgainst(target);
@@ -293,6 +325,7 @@ public class Troop : MonoBehaviour
     }
     protected virtual void Die()
     {
+        if (currentCell != null) currentCell.ClearOccupant(this);
         if (owner is HumanPlayer human) human.EliminarTropa(this);
         Destroy(gameObject);
     }
@@ -374,6 +407,7 @@ public class Troop : MonoBehaviour
     public void MoveToCell(HexCell targetCell, HexGridManager hexGridManager)
     {
 
+        if (seHaMovido || hp <= 0) return;
         if (currentCell == null || targetCell == null)
         {
             Debug.LogWarning("Movimiento imposible: no existe una casilla válida.");
@@ -403,27 +437,17 @@ public class Troop : MonoBehaviour
             return;
         }
 
-        // Ocupar la nueva casilla
-        if (!targetCell.TrySetOccupant(this))
-            return;
-
-        // Liberar la anterior
+        // La casilla real de llegada es la salida si se usa un agujero de gusano.
+        HexCell arrival = targetCell;
+        if (targetCell.TerrainType == HexTerrainType.TerrenoAgujeroDeGusano)
+        {
+            arrival = targetCell.destino;
+            if (arrival == null || arrival == previousCell || !TerrenoValido(arrival)) return;
+        }
+        if (arrival.HasStructure || arrival.esBasePrincipal || !arrival.TrySetOccupant(this)) return;
         previousCell.ClearOccupant(this);
-
-        // Actualizar posición
-        if (targetCell.TerrainType == HexTerrainType.TerrenoAgujeroDeGusano) //Ha entrado en un agujero de gusano:
-        {
-            if (targetCell.destino != null) //Está conectado com otro agujero de gusano:
-            {
-                currentCell = targetCell.destino;
-                transform.position = targetCell.destino.transform.position;
-            }
-        }
-        else
-        {
-            currentCell = targetCell;
-            transform.position = targetCell.transform.position;
-        }
+        currentCell = arrival;
+        transform.position = arrival.transform.position;
 
         Debug.Log("Tropa movida a " + currentCell.Coordinates);
 
