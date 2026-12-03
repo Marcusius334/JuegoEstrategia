@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 
 public class TurnsManager : MonoBehaviour
 {
@@ -35,7 +36,8 @@ public class TurnsManager : MonoBehaviour
     public Fase faseActual;
     private bool estaEnTransicion = false;
     private bool partidaTerminada = false;
-    
+    public bool PartidaTerminada => partidaTerminada;
+
     //Variable general para deshabilitar las casillas:
     public static bool EstaEnTransicion { get; private set; }
 
@@ -278,8 +280,11 @@ public class TurnsManager : MonoBehaviour
         if (partidaTerminada) return;
 
         partidaTerminada = true;
+        enTurno = false;
+        EstaEnTransicion = false;
+        estaEnTransicion = false;
 
-        string ganador;
+        /*string ganador;
 
         if (propietarioBaseDestruida == jugadorHumano)
             ganador = "¡GANA LA IA!";
@@ -296,9 +301,13 @@ public class TurnsManager : MonoBehaviour
 
         enTurno = false;
         EstaEnTransicion = false;
-        estaEnTransicion = false;
-        
+        estaEnTransicion = false;*/
 
         StopAllCoroutines();
+
+        if (propietarioBaseDestruida == jugadorHumano)
+            SceneManager.LoadScene("Lose");
+        else
+            SceneManager.LoadScene("Win");
     }
 }
