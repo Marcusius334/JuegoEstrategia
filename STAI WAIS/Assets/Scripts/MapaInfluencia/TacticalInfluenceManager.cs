@@ -10,6 +10,10 @@ public class TacticalInfluenceManager : MonoBehaviour
 
     [SerializeField] private HeatMapVisualizer heatMapVisualizer;
 
+    [Header("Pesos de influencia")]
+    [SerializeField] private float Vt = 1.5f;
+    [SerializeField] private float Vo = 1f;
+
     //Mapas de Influencia
     public TerrainInfluenceMap TerrainMap { get; private set; }
     public MilitaryInfluenceMap MilitaryMap { get; private set; }
@@ -75,11 +79,16 @@ public class TacticalInfluenceManager : MonoBehaviour
     public float GetTroopInfluence(HexGridManager gridManager, HexCoordinates coordinates, Troop troop)
     {
         //Obtener el value del GetInfluence, y si es distinto de 0 ponemos las cosas delas tropas
-        float value = TerrainMap.GetInfluence(coordinates);
-        value += SecurityMap.GetInfluence(coordinates);
-        value += StructureMap.GetInfluence(coordinates);
+        float terrainInfluence = TerrainMap.GetInfluence(coordinates);
+        float otherInfluence = SecurityMap.GetInfluence(coordinates) + StructureMap.GetInfluence(coordinates);
 
-        if(value != 0)
+        float value = terrainInfluence * Vt + otherInfluence * Vo;
+
+        /*float value = TerrainMap.GetInfluence(coordinates);
+        value += SecurityMap.GetInfluence(coordinates);
+        value += StructureMap.GetInfluence(coordinates);*/
+
+        if (value != 0)
         {
             //Obtenemos la cell y el terreno a partir de las coordenadas con el gridManager
             HexCell cell = gridManager.GetCell(coordinates);
