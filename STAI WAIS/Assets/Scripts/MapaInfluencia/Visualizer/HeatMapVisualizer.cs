@@ -56,6 +56,7 @@ public class HeatMapVisualizer : MonoBehaviour
             float normalizedValue = Mathf.InverseLerp(minValue, maxValue, value);
             Color color = heatGradient.Evaluate(normalizedValue);
             cell.SetHeatmapColor(color);
+            cell.ShowInfluenceNumber(value);
         }
         
     }
@@ -67,8 +68,11 @@ public class HeatMapVisualizer : MonoBehaviour
 
         foreach (HexCell cell in cells)
         {
-            if (cell != null)
+            if (cell != null) 
+            {
                 cell.HideHeatmap();
+                cell.HideInfluenceNumber();
+            }
         }
     }
 
