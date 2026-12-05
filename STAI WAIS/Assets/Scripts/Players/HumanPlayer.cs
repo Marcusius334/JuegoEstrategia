@@ -201,6 +201,7 @@ public class HumanPlayer : Player
                 //Debug.Log("Hexexexe");
                 hex.EnableBorder(false);
             }
+            validPositions = new List<HexCoordinates> {};
         }
         
         if (hit.collider != null)
