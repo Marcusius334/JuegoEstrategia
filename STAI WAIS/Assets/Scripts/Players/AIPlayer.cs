@@ -201,9 +201,15 @@ public class AIPlayer : Player
     // =========================================
     // FASE 2: MOVIMIENTO
     // =========================================
-    private HexCell ChoosBestCell(Troop troop)
+    private List<HexCell> ChoosBestCellTarget(Troop troop, HexCoordinates endCoordinates)
     {
-        return gridManager.GetCell(PathfindingAStar.GetBestPosition(gridManager, troop, troop.currentCell.Coordinates, influenceManager));  //cambiar Pathfinding por A* y en el parentesis falta la variable que será la cordenada de donde esta la tropa
+        List<HexCell> path = new List<HexCell> {};
+        List<HexCoordinates> coordinates = PathfindingAStar.GetBestPosition(gridManager, troop, endCoordinates, influenceManager);
+        foreach(HexCoordinates coordinate in coordinates)
+        {
+            path.Add(gridManager.GetCell(coordinate));
+        }
+        return path;  //cambiar Pathfinding por A* y en el parentesis falta la variable que será la cordenada de donde esta la tropa
     }
     public void PerformMovementPhase()
     {
@@ -843,7 +849,7 @@ public class AIPlayer : Player
         if (candidateCells.Count == 0) return false;
 
         List<Troop> enemies = _blackboard.Get<List<Troop>>("EnemyTroops");
-        HexCell safestCell = null;
+        List<HexCell> safestCell = new List<HexCell> {};
         float bestSafety = float.MinValue;
 
         foreach (HexCell cell in candidateCells)
@@ -862,17 +868,16 @@ public class AIPlayer : Player
             if (safety > bestSafety)
             {
                 bestSafety = safety;
-                safestCell = cell;
+                safestCell.Add(cell);
             }
         }
 
         if (safestCell == null) return false;
 
         // Trazamos la ruta de retirada con A* hacia la casilla segura elegida
-        HexCoordinates aStarCoords = PathfindingAStar.GetBestPosition(gridManager, troop, safestCell.Coordinates, influenceManager);
-        HexCell aStarCell = gridManager.GetCell(aStarCoords);
+        List<HexCell> aStarCell = ChoosBestCellTarget(troop, safestCell[0].Coordinates);
 
-        _blackboard.Set("MoveDestination", (aStarCell != null && !aStarCell.IsOccupied) ? aStarCell : safestCell);
+        _blackboard.Set("MoveDestination", (aStarCell[0] != null && !aStarCell[0].IsOccupied) ? aStarCell : safestCell);
         return true;
     }
 
@@ -892,13 +897,12 @@ public class AIPlayer : Player
         if (influenceManager != null) influenceManager.RefreshMaps(this);
 
         HexCoordinates goal = plan.TargetEnemy.currentCell.Coordinates;
-        HexCoordinates stepCoords = PathfindingAStar.GetBestPosition(gridManager, troop, goal, influenceManager);
-        HexCell stepCell = gridManager.GetCell(stepCoords);
+        List<HexCell> stepCell = ChoosBestCellTarget(troop, goal);
 
-        if (stepCell == null || stepCell == troop.currentCell || stepCell.IsOccupied) return false;
+        if (stepCell == null || stepCell[0] == troop.currentCell || stepCell[0].IsOccupied) return false;
 
         _blackboard.Set("MoveDestination", stepCell);
-        Debug.Log($"IA Global (A*): {troop.name} persigue a {plan.TargetEnemy.name} -> paso a {stepCell.Coordinates}");
+        Debug.Log($"IA Global (A*): {troop.name} persigue a {plan.TargetEnemy.name} -> paso a {stepCell[0].Coordinates}");
         return true;
     }
 
@@ -919,13 +923,12 @@ public class AIPlayer : Player
 
         if (influenceManager != null) influenceManager.RefreshMaps(this);
 
-        HexCoordinates stepCoords = PathfindingAStar.GetBestPosition(gridManager, troop, plan.TargetCoordinates, influenceManager);
-        HexCell stepCell = gridManager.GetCell(stepCoords);
+        List<HexCell> stepCell = ChoosBestCellTarget(troop, plan.TargetCoordinates);
 
-        if (stepCell == null || stepCell == troop.currentCell || stepCell.IsOccupied) return false;
+        if (stepCell == null || stepCell[0] == troop.currentCell || stepCell[0].IsOccupied) return false;
 
         _blackboard.Set("MoveDestination", stepCell);
-        Debug.Log($"IA Global (A*): {troop.name} rumbo a {plan.TargetStructure.StructureType} ({plan.TargetStructure.ResourceProduced}) -> paso a {stepCell.Coordinates}");
+        Debug.Log($"IA Global (A*): {troop.name} rumbo a {plan.TargetStructure.StructureType} ({plan.TargetStructure.ResourceProduced}) -> paso a {stepCell[0].Coordinates}");
         return true;
     }
 
@@ -1022,20 +1025,17 @@ public class AIPlayer : Player
             return false;
 
         // Usamos A* para trazar el camino hacia la posición del objetivo enemigo
-        HexCoordinates stepCoords = PathfindingAStar.GetBestPosition(
-            gridManager, troop, target.currentCell.Coordinates, influenceManager
-        );
-        HexCell bestCell = gridManager.GetCell(stepCoords);
+        List<HexCell> bestCell = ChoosBestCellTarget(troop, target.currentCell.Coordinates);
 
         // Si no encontramos una posición mejor, se queda donde está.
-        if (bestCell == null || bestCell == troop.currentCell || bestCell.IsOccupied)
+        if (bestCell == null || bestCell[0] == troop.currentCell || bestCell[0].IsOccupied)
             return false;
 
         _blackboard.Set("MoveDestination", bestCell);
 
         Debug.Log(
             $"{troop.name} busca posicionarse frente a {target.name} " +
-            $"a distancia {bestCell.Coordinates.DistanceTo(target.currentCell.Coordinates)}"
+            $"a distancia {bestCell[0].Coordinates.DistanceTo(target.currentCell.Coordinates)}"
         );
 
         return true;
@@ -1045,8 +1045,8 @@ public class AIPlayer : Player
     private NodeState MoveCurrentTroopAction()
     {
         Troop troop = _blackboard.Get<Troop>("CurrentTroop");
-        HexCell destination = _blackboard.Get<HexCell>("MoveDestination");
-        if (troop == null || destination == null) return NodeState.Failure;
+        List<HexCell> destinationPath = _blackboard.Get<List<HexCell>>("MoveDestination");
+        if (troop == null || destinationPath[0] == null) return NodeState.Failure;
 
         //  Prototipo de More
        // troop.MoveToCell(destination);
@@ -1054,8 +1054,8 @@ public class AIPlayer : Player
         // Para Dijstra
         // Cuando actives Dijkstra arriba, comentamos la linea de arriba que esta de forma temporal.
 
-        // Esta carga de Troop.cs puede dar por valido el destino usando PathfindingDijkstra.GetValidPositions(): Me la dio chaty por si sirve de ayuda.
-         troop.MoveToCell(destination, gridManager);
+        // Esta carga de Troop.cs puede dar por valido el destiFno usando PathfindingDijkstra.GetValidPositions(): Me la dio chaty por si sirve de ayuda.
+         troop.MovePath(destinationPath, gridManager);
 
         return NodeState.Success;
     }

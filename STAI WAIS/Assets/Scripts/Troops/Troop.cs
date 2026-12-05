@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 
 // ================================
@@ -142,6 +143,9 @@ public class Troop : MonoBehaviour
 
     [Header("Barra de vida")]
     public HealthBar healthBar;
+
+    [Header("Tiempo entre movimientos")]
+    public float movementTime = 0.2f;
 
     void Awake()
     {
@@ -404,6 +408,24 @@ public class Troop : MonoBehaviour
     // ==========================================
     // MOVIMIENTO
     // ==========================================
+    public void MovePath(List<HexCell> path, HexGridManager hexGridManager)
+    {
+        StartCoroutine(MoveTroop(path, hexGridManager));
+    }
+
+    IEnumerator MoveTroop(List<HexCell> path, HexGridManager hexGridManager)
+    {
+        HexCell end = path[0];
+        path.Reverse();
+        foreach(HexCell hex in path)
+        {
+            transform.position = hex.transform.position;
+            yield return new WaitForSeconds(movementTime);
+        }
+
+        MoveToCell(end, gridManager);
+    }
+
     public void MoveToCell(HexCell targetCell, HexGridManager hexGridManager)
     {
 

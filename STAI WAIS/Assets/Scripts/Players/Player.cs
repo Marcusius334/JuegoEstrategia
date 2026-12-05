@@ -138,4 +138,5 @@ public class Player : MonoBehaviour
         if(otherPlayer != null)
             otherPlayer.PlayerTurnStart();
     }
+    
 }

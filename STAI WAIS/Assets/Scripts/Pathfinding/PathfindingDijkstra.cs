@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Unity.IO.LowLevel.Unsafe;
 using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
 using UnityEditor.ProjectWindowCallback;
 using UnityEngine;
 
@@ -10,7 +11,7 @@ public class PathfindingDijkstra : PathfindingManager
     // ================================
     // Realizar Dijkstra
     // ================================
-    public static HexCoordinates GetBestPosition(HexGridManager newGridManager, Troop newTroop, TacticalInfluenceManager newInfluenceMap)
+    public static List<HexCoordinates> GetBestPosition(HexGridManager newGridManager, Troop newTroop, TacticalInfluenceManager newInfluenceMap)
     {
         //Iniciar el gridManager, tropa y el influence map
         gridManager = newGridManager;
@@ -46,7 +47,9 @@ public class PathfindingDijkstra : PathfindingManager
             end = start;
         }
 
-        return end.coordinates;
+        List<HexCoordinates> path = GetPath(end);
+
+        return path;
     }
     // ================================
 
@@ -78,6 +81,40 @@ public class PathfindingDijkstra : PathfindingManager
             if (!CellIsOccupied(hex))
             {
                 validpositions.Add(hex.coordinates);
+            }
+        }
+        return validpositions;
+    }
+    // ================================
+
+    // ================================
+    // Obtener posiciones validas con Dijkstra
+    // ================================
+    public static List<HexNode> GetValidNodes(HexGridManager newGridManager, Troop newTroop, TacticalInfluenceManager newInfluenceMap)
+    {
+        //Iniciar el gridManager, tropa y el influence map
+        gridManager = newGridManager;
+        troop = newTroop;
+        influenceMap = newInfluenceMap;
+
+        visiting.Clear();
+        closed.Clear();
+
+        //Iniciar el primer nodo
+        HexCoordinates coordinates = troop.currentCell.Coordinates;
+        Terrain terrain = gridManager.GetTerrain(coordinates);
+        float priority = CalculatePriority(coordinates);
+        HexNode start = new HexNode(coordinates, priority, troop.velocity, null);
+        AddToVisiting(start);
+
+        CalculateDijkstra();
+
+        List<HexNode> validpositions = new List<HexNode> {};
+        foreach(HexNode hex in closed)
+        {
+            if (!CellIsOccupied(hex))
+            {
+                validpositions.Add(hex);
             }
         }
         return validpositions;

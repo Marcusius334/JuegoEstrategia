@@ -24,6 +24,7 @@ public class HumanPlayer : Player
     public Troop selectedTroop;
     private Troop selectedAttackTroop;
     private List<HexCoordinates> validPositions;//Cosa para bordear y desbordear las casillas a las que se mueve
+    private List<HexNode> validNodes; //Cosa para mover la tropa
     [SerializeField] private HexGridManager gridManager;
     [SerializeField] private TacticalInfluenceManager influenceMap;
 
@@ -37,6 +38,7 @@ public class HumanPlayer : Player
 
     void Start(){
         validPositions = new List<HexCoordinates>{};
+        validNodes = new List<HexNode> {};
     }
     public void ActualizarMapasInfluencia()
     {
@@ -228,7 +230,12 @@ public class HumanPlayer : Player
                 if (influenceMap == null) return;
 
                 //Mostramos las posiciones válidas:
-                validPositions = PathfindingDijkstra.GetValidPositions(gridManager, clickedTroop, influenceMap);
+                validNodes = PathfindingDijkstra.GetValidNodes(gridManager, clickedTroop, influenceMap);
+                foreach(HexNode node in validNodes)
+                {
+                    validPositions.Add(node.coordinates);
+                }
+                
                 foreach(HexCoordinates position in validPositions)
                 {
                     HexCell hex = gridManager.GetCell(position);
@@ -249,7 +256,22 @@ public class HumanPlayer : Player
                 HexCell previousCell = troopToMove.currentCell;
 
                 // Intentamos moverla.
-                troopToMove.MoveToCell(clickedCell, gridManager);
+                List<HexCell> path = new List<HexCell> {};
+                List<HexCoordinates> coordinates = new List<HexCoordinates> {};
+                foreach (HexNode node in validNodes)
+                {
+                    if(node.coordinates.Q == clickedCell.Coordinates.Q && node.coordinates.R == clickedCell.Coordinates.R)
+                    {
+                        coordinates = PathfindingManager.GetPath(node);
+                        break;
+                    }
+                }
+
+                foreach (HexCoordinates coordinate in coordinates)
+                {
+                    path.Add(gridManager.GetCell(coordinate));
+                }
+                troopToMove.MovePath(path, gridManager);
 
                 // Comprobamos si realmente se ha movido.
                 bool seHaMovido = troopToMove.currentCell != previousCell;
