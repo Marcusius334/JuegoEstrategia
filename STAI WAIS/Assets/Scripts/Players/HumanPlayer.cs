@@ -25,6 +25,7 @@ public class HumanPlayer : Player
     private Troop selectedAttackTroop;
     private List<HexCoordinates> validPositions;//Cosa para bordear y desbordear las casillas a las que se mueve
     private List<HexNode> validNodes; //Cosa para mover la tropa
+    private List<HexCell> inAttackRange; //Cosa para marcar rango de ataque 
     [SerializeField] private HexGridManager gridManager;
     [SerializeField] private TacticalInfluenceManager influenceMap;
 
@@ -39,6 +40,7 @@ public class HumanPlayer : Player
     void Start(){
         validPositions = new List<HexCoordinates>{};
         validNodes = new List<HexNode> {};
+        inAttackRange = new List<HexCell> {};
     }
     public void ActualizarMapasInfluencia()
     {
@@ -188,6 +190,7 @@ public class HumanPlayer : Player
     // =========================================
     private void Movimiento(RaycastHit2D hit)
     {
+        DisableAttackRange();
         //reseteo de los bordes de las posiciones valid
         if(validPositions.Count > 0)
         {
@@ -302,6 +305,10 @@ public class HumanPlayer : Player
 
         if (clickedTroop == null && clickedBase == null) return;
 
+        //Resetear las casillas marcadas del inAttackRange por si acaso
+        DisableAttackRange();
+        
+
         // 1. Si no tenemos ninguna tropa seleccionada,
         // seleccionamos una tropa propia.
 
@@ -317,6 +324,9 @@ public class HumanPlayer : Player
 
                 selectedAttackTroop = clickedTroop;
                 Debug.Log("Tropa atacante seleccionada: " + selectedAttackTroop.name);
+
+                EnableRange();
+
             }
 
             return;
@@ -335,6 +345,7 @@ public class HumanPlayer : Player
 
             selectedAttackTroop = clickedTroop;
             Debug.Log("Nueva tropa atacante seleccionada: " + selectedAttackTroop.name);
+            EnableRange();
             return;
         }
 
@@ -343,6 +354,7 @@ public class HumanPlayer : Player
         if (selectedAttackTroop.currentCell == null)
         {
             Debug.LogWarning("No se puede atacar: la tropa atacante no tiene casilla.");
+            DisableAttackRange();
             return;
         }
 
@@ -397,6 +409,58 @@ public class HumanPlayer : Player
             Debug.Log(selectedAttackTroop.name + " ataca a la base principal.");
 
             selectedAttackTroop.Attack(clickedBase);
+        }
+    }
+
+    private void EnableRange()
+    {
+        //Esto marca el rango de ataque
+        HexCoordinates startCoordinates = selectedAttackTroop.currentCell.Coordinates;
+        List<HexCoordinates> visited = new List<HexCoordinates> {startCoordinates};
+        List<HexCoordinates> visiting = new List<HexCoordinates> {startCoordinates};
+        List<HexCoordinates> toVisit = new List<HexCoordinates> {startCoordinates};
+        
+        for(int distance = 0; distance <= selectedAttackTroop.range; distance++)
+        {
+            visiting = toVisit;
+            toVisit = new List<HexCoordinates>();
+            foreach(HexCoordinates coordinate in visiting)
+            {
+                int[] directions = {0,1,2,3,4,5};
+
+                foreach (int direction in directions)
+                {
+                    HexCoordinates newCoordinates = coordinate.GetNeighbor(direction);
+                    if (gridManager.CoordinateInWorld(newCoordinates))
+                    {
+                        visited.Add(coordinate);
+                        if(!visited.Contains(newCoordinates))
+                        {
+                            toVisit.Add(newCoordinates);
+                        }
+                    }
+                }
+            }
+        }
+
+        visited.Remove(startCoordinates);
+        foreach(HexCoordinates coordinate in visited)
+        {
+            HexCell cell = gridManager.GetCell(coordinate);
+            inAttackRange.Add(cell);
+            cell.EnableAttackBorder(true);
+        }
+    }
+
+    private void DisableAttackRange()
+    {
+        if(inAttackRange.Count > 0)
+        {
+            foreach(HexCell cell in inAttackRange)
+            {
+                cell.EnableAttackBorder(false);
+            }
+            inAttackRange = new List<HexCell> {};
         }
     }
 

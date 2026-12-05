@@ -41,6 +41,7 @@ public class HexCell : MonoBehaviour //Representa cada hexágono individual que 
     public Troop OccupyingTroop => occupyingTroop;
 
     private SpriteRenderer outline;
+    private SpriteRenderer outlineAttack;
 
     // Comprobar si la casilla está ocupada
     public bool IsOccupied => occupyingTroop != null;
@@ -65,8 +66,11 @@ public class HexCell : MonoBehaviour //Representa cada hexágono individual que 
 
     void Awake()
     {
-        outline = transform.GetChild(0).GetComponent<SpriteRenderer>();
+        outline = transform.GetChild(0).GetChild(0).GetComponent<SpriteRenderer>();
         outline.enabled = false;
+
+        outlineAttack = transform.GetChild(0).GetComponent<SpriteRenderer>();
+        outlineAttack.enabled = false;
 
         heatmapOverlay = transform.GetChild(1).GetComponent<SpriteRenderer>();
         heatmapOverlay.enabled = false;
@@ -191,6 +195,11 @@ public class HexCell : MonoBehaviour //Representa cada hexágono individual que 
     public void EnableBorder(bool enable)
     {
         outline.enabled = enable;
+    }
+
+    public void EnableAttackBorder(bool enable)
+    {
+        outlineAttack.enabled = enable;
     }
 
     public void SetTerrain(Terrain terrain)
