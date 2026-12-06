@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 
 // ================================
@@ -143,6 +144,9 @@ public class Troop : MonoBehaviour
     [Header("Barra de vida")]
     public HealthBar healthBar;
 
+    [Header("Tiempo entre movimientos")]
+    public float movementTime = 0.2f;
+
     void Awake()
     {
         influenceManager = FindAnyObjectByType<TacticalInfluenceManager>();
@@ -185,6 +189,10 @@ public class Troop : MonoBehaviour
         }
     } */
 
+
+    /////////////////////////////////////
+    /// FACCIONES Y SKINS
+    ///////////////////////////////////
     public virtual void ChangeSkin()
     {
         if (impSprite == null) return;
@@ -257,7 +265,6 @@ public class Troop : MonoBehaviour
 
         return totalDamage;
     }
-
     public virtual int CalculateDamageAgainst(BasePrincipal target)//para las naves principales
     {
         int totalDamage = attack;
@@ -276,7 +283,6 @@ public class Troop : MonoBehaviour
 
         return Mathf.Max(1, totalDamage);
     }
-
     public virtual void Attack(Troop target)
     {
         if (haAtacado || hp <= 0 || target == null || target.hp <= 0 || target.owner == this.owner ||
@@ -292,8 +298,6 @@ public class Troop : MonoBehaviour
         
         target.TakeDamage(finalDamage);
     }
-
-
     public virtual void Attack(BasePrincipal target) //para las naves principales
     {
         if (haAtacado || hp <= 0 || target == null || target.VidaActual <= 0 || target.Propietario == owner ||
@@ -311,8 +315,6 @@ public class Troop : MonoBehaviour
 
         target.RecibirDaño(finalDamage);
     }
-
-
     public virtual void TakeDamage(int amount)
     {
         hp -= amount;
@@ -325,14 +327,12 @@ public class Troop : MonoBehaviour
             Die();
         }
     }
-
     protected virtual void Die()
     {
         if (currentCell != null) currentCell.ClearOccupant(this);
         if (owner is HumanPlayer human) human.EliminarTropa(this);
         Destroy(gameObject);
     }
-
     public int GetCurrentTerrainDefense()
     {
         if (currentCell == null || defenseBonuses == null) return 0;
@@ -405,6 +405,27 @@ public class Troop : MonoBehaviour
         return true;
     }
 
+    // ==========================================
+    // MOVIMIENTO
+    // ==========================================
+    public void MovePath(List<HexCell> path, HexGridManager hexGridManager)
+    {
+        StartCoroutine(MoveTroop(path, hexGridManager));
+    }
+
+    IEnumerator MoveTroop(List<HexCell> path, HexGridManager hexGridManager)
+    {
+        HexCell end = path[0];
+        path.Reverse();
+        foreach(HexCell hex in path)
+        {
+            transform.position = hex.transform.position;
+            yield return new WaitForSeconds(movementTime);
+        }
+
+        MoveToCell(end, gridManager);
+    }
+
     public void MoveToCell(HexCell targetCell, HexGridManager hexGridManager)
     {
 
@@ -455,7 +476,6 @@ public class Troop : MonoBehaviour
         //Declaramos que la tropa ya se ha movido:
         seHaMovido = true;
     }
-
     private bool TerrenoValido(HexCell casilla)
     {
         if (impassableTerrains != null)
@@ -470,21 +490,47 @@ public class Troop : MonoBehaviour
         }
         return true;
     }
-
+    // ==========================================
+    // ESTADOS?
+    // ==========================================
     public bool EstadoMovimiento()
     {
         return seHaMovido;
     }
-
     public bool EstadoAtaque()
     {
         return haAtacado;
     }
-
     public void ReiniciarEstado()
     {
         seHaMovido = false;
         haAtacado = false;
+    }
+
+
+    // ==========================================
+    // MAPAS INFLUENCIA
+    // ==========================================
+    public float CalculateMilitaryStrength() 
+    {
+        if (maxhp <= 0 || hp <= 0) return 0f;
+
+        //Ataque daño adicional
+        float offensivePower = attack + extradmg;
+        //Influencia del alcance 
+        float rangePower = range * 1.5f;
+        //Movilidad
+        float mobilityFactor = 1f + velocity / 20f;
+        //Estado de salud
+        float healthFactor = (float)hp / maxhp;
+        //Defensa del terreno actual
+        float defense = GetCurrentTerrainDefense();
+
+        float defenseFactor = 1f + defense / 20f;
+
+        float strength = (offensivePower + rangePower) * mobilityFactor * healthFactor * defenseFactor;
+
+        return Mathf.Max(0f, strength);
     }
 }
 

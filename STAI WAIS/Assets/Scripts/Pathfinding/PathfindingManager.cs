@@ -137,6 +137,20 @@ public class PathfindingManager
     // ================================
 
     // ================================
+    // Obtener el recorrido
+    // ================================
+    public static List<HexCoordinates> GetPath(HexNode node)
+    {
+        List<HexCoordinates> path = new List<HexCoordinates> {};
+        while(node.parent != null)
+        {
+            path.Add(node.coordinates);
+            node = node.parent;
+        }
+        return path;
+    }
+
+    // ================================
     // Ver si la casilla está ocupada
     // ================================
     public static bool CellIsOccupied(HexNode hex)

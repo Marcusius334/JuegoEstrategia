@@ -409,11 +409,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 3841646939471758094}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a752e824109c274389bd2eb1e51398f, type: 3}
+  m_Script: {fileID: 11500000, guid: 9218038f8f98924428429264d086f0f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasePrincipal
-  vidaMaxima: 3
-  vidaActual: 3
+  vidaMaxima: 1000
+  vidaActual: 0
 --- !u!60 &-1706030531132039974
 PolygonCollider2D:
   m_ObjectHideFlags: 0

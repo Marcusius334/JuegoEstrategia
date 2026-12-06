@@ -10,6 +10,10 @@ public class SceneLoader : MonoBehaviour
     {
         SceneManager.LoadScene(name);
     }
+    public void ExitGame() 
+    {
+        Application.Quit();
+    }
 
     //Hay una opción de cargar una escena pesada de forma asíncrona para que no se quede parado mientras carga.
     //Lo dejo aquí debajo por si cargar el nivel fuera demasiado pesado.
