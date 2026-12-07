@@ -80,7 +80,23 @@ public class HumanPlayer : Player
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
 
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        RaycastHit2D hit = Physics2D.Raycast(mousePos, Vector2.zero);
+    
+        //en caso de que hayan varios coliders, obtiene todos y escoge el de la nave
+        RaycastHit2D[] hits = Physics2D.RaycastAll(mousePos, Vector2.zero);
+        RaycastHit2D hit = new RaycastHit2D();
+
+        foreach (RaycastHit2D currentHit in hits)
+        {
+            if (currentHit.collider.GetComponentInParent<Troop>() != null)
+            {
+                hit = currentHit;
+                break;
+            }
+            if (hit.collider == null)
+            {
+                hit = currentHit;
+            }
+        }
 
         if (turnsManager.faseActual == TurnsManager.Fase.Construccion)
         {

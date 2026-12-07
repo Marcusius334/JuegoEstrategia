@@ -343,6 +343,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2385398201247493490, guid: af0f4fe5dd38a904cad263feaa65f40d, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 2385398201247493490, guid: af0f4fe5dd38a904cad263feaa65f40d, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1.88
+      objectReference: {fileID: 0}
     - target: {fileID: 2705571814516224481, guid: af0f4fe5dd38a904cad263feaa65f40d, type: 3}
       propertyPath: hp
       value: 800
@@ -397,6 +405,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2705571814516224481, guid: af0f4fe5dd38a904cad263feaa65f40d, type: 3}
+    - {fileID: -3826174068796890338, guid: af0f4fe5dd38a904cad263feaa65f40d, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1748656496520048997, guid: af0f4fe5dd38a904cad263feaa65f40d, type: 3}
@@ -472,3 +481,4 @@ MonoBehaviour:
     sprite: {fileID: -1409330379305639698, guid: 2d67bf04f2eeb9d4aaa94df40402630b, type: 3}
   estructurasConstruibles: 00000000
   healthBar: {fileID: 612118407410860337}
+  movementTime: 0.2
