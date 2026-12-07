@@ -606,6 +606,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasePrincipal
   vidaMaxima: 1000
   vidaActual: 0
+  barraVida: {fileID: 5100869682140039837}
   visualRebeldes: {fileID: 4611073073356452496}
   visualImperio: {fileID: 3282425516669252566}
 --- !u!60 &-1706030531132039974

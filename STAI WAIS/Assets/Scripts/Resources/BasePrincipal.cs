@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BasePrincipal : MonoBehaviour
 {
     [Header("Vida de la base")]
     [SerializeField] private int vidaMaxima = 1000;
     [SerializeField] private int vidaActual;
+    [SerializeField] private Image barraVida;
 
     [Header("Visuales de las bases")]
     [SerializeField] private GameObject visualRebeldes;
@@ -53,6 +55,8 @@ public class BasePrincipal : MonoBehaviour
         vidaActual -= cantidad;
         vidaActual = Mathf.Max(0, vidaActual);
 
+        ActualizarBarra();
+
         Debug.Log("Base principal de " + propietario.name +
                 " recibe " + cantidad + " de daño. Vida: " +
                 vidaActual + "/" + vidaMaxima);
@@ -61,6 +65,15 @@ public class BasePrincipal : MonoBehaviour
         if (vidaActual <= 0)
         {
             DestruirBase();
+        }
+    }
+
+    private void ActualizarBarra()
+    {
+        if (barraVida != null)
+        {
+            // fillAmount va de 0.0 a 1.0, por eso dividimos
+            barraVida.fillAmount = (float)vidaActual / vidaMaxima;
         }
     }
 
