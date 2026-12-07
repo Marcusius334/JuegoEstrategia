@@ -14,6 +14,7 @@ public class TurnsManager : MonoBehaviour
     [Header("Interfaz")]
     [SerializeField] private TextMeshProUGUI textoDeFase;
     [SerializeField] private TextMeshProUGUI textoDeTurno;
+    [SerializeField] private Image turnoContainer;
 
     [Header("UI de Transición de Fase")]
     [SerializeField] private CanvasGroup panelTransicion;
@@ -280,7 +281,11 @@ public class TurnsManager : MonoBehaviour
     }
 
     private void ActFaseTexto() { textoDeFase.text = "Fase de " + faseActual.ToString(); }
-    private void ActTurnoTexto() { textoDeTurno.text = enTurno ? "Tu turno" : "Turno del enemigo"; }
+    private void ActTurnoTexto() 
+    {
+        textoDeTurno.text = enTurno ? "Turno Rebeldes" : "Turno imperio";
+        ActualizarColorTurno();
+    }
 
     public void FinalizarPartida(Player propietarioBaseDestruida)
     {
@@ -316,5 +321,11 @@ public class TurnsManager : MonoBehaviour
             SceneManager.LoadScene("Lose");
         else
             SceneManager.LoadScene("Win");
+    }
+    private void ActualizarColorTurno()
+    {
+        if (turnoContainer == null) return;
+
+        turnoContainer.color = enTurno ? Color.blue : Color.red;
     }
 }
