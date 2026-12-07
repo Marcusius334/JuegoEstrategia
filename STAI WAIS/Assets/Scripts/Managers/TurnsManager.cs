@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 
 public class TurnsManager : MonoBehaviour
 {
@@ -35,7 +36,8 @@ public class TurnsManager : MonoBehaviour
     public Fase faseActual;
     private bool estaEnTransicion = false;
     private bool partidaTerminada = false;
-    
+    public bool PartidaTerminada => partidaTerminada;
+
     //Variable general para deshabilitar las casillas:
     public static bool EstaEnTransicion { get; private set; }
 
@@ -91,7 +93,15 @@ public class TurnsManager : MonoBehaviour
         ActButton();
         ActFaseTexto();
         ActTurnoTexto();
-        if(jugadorHumano != null) jugadorHumano.PlayerTurnStart();
+        if (jugadorHumano != null)
+        {
+            jugadorHumano.PlayerTurnStart();
+            jugadorHumano.ActualizarMapasInfluencia();
+        }
+        else 
+        {
+            Debug.LogError("TurnsManager: No hay HumanPlayer asignado.");
+        }
     }
 
     private void ActButton()
@@ -121,7 +131,13 @@ public class TurnsManager : MonoBehaviour
 
     public void PressButton()
     {
-        if (estaEnTransicion) return;
+        if (estaEnTransicion || !enTurno || partidaTerminada) return;
+
+        if (jugadorHumano == null)
+        {
+            Debug.LogError($"TurnsManager ({gameObject.scene.name}, ID {GetInstanceID()}): falta HumanPlayer.", this);
+            return;
+        }
 
         switch (faseActual)
         {
@@ -203,14 +219,19 @@ public class TurnsManager : MonoBehaviour
         // =========================================
         // DEVOLVER EL TURNO AL JUGADOR
         // =========================================
-        if (jugadorHumano != null) jugadorHumano.PlayerTurnStart();
+        if (partidaTerminada) yield break;
+        if (jugadorHumano == null)
+        {
+            Debug.LogError($"TurnsManager ({gameObject.scene.name}, ID {GetInstanceID()}): HumanPlayer no disponible al devolver el turno.", this);
+            yield break;
+        }
+        jugadorHumano.PlayerTurnStart();
+        jugadorHumano.ActualizarMapasInfluencia();
+        jugadorHumano.ReiniciarTropas();
 
         enTurno = true;
         boton.SetActive(true); //Activamos la tienda
         faseActual = Fase.Construccion;
-
-        //Reiniciamos los estados de las naves:
-        jugadorHumano.ReiniciarTropas();
 
         yield return StartCoroutine(AnimarTransicionFase());
 
@@ -266,8 +287,11 @@ public class TurnsManager : MonoBehaviour
         if (partidaTerminada) return;
 
         partidaTerminada = true;
+        enTurno = false;
+        EstaEnTransicion = false;
+        estaEnTransicion = false;
 
-        string ganador;
+        /*string ganador;
 
         if (propietarioBaseDestruida == jugadorHumano)
             ganador = "¡GANA LA IA!";
@@ -284,9 +308,13 @@ public class TurnsManager : MonoBehaviour
 
         enTurno = false;
         EstaEnTransicion = false;
-        estaEnTransicion = false;
-        
+        estaEnTransicion = false;*/
 
         StopAllCoroutines();
+
+        if (propietarioBaseDestruida == jugadorHumano)
+            SceneManager.LoadScene("Lose");
+        else
+            SceneManager.LoadScene("Win");
     }
 }

@@ -6,7 +6,13 @@ public class TacticalInfluenceManager : MonoBehaviour
     [SerializeField] private HexGridManager gridManager;
     [Header("Configuracion de influencia militar")]
     [SerializeField] private int influenceRadius = 4;
-    [SerializeField] private float influenceDecay = 1.5f;
+    [SerializeField] private float influenceDecay = 1f;
+
+    [SerializeField] private HeatMapVisualizer heatMapVisualizer;
+
+    [Header("Pesos de influencia")]
+    [SerializeField] private float Vt = 1.5f;
+    [SerializeField] private float Vo = 1f;
 
     //Mapas de Influencia
     public TerrainInfluenceMap TerrainMap { get; private set; }
@@ -23,14 +29,15 @@ public class TacticalInfluenceManager : MonoBehaviour
         if (gridManager == null) gridManager = FindFirstObjectByType<HexGridManager>();
     }
     //Actualizar todos los mapas
-    public void RefreshMaps(Player perspective, Troop troop) 
+    public void RefreshMaps(Player perspective) 
     {
+        Debug.Log("REFRESH MAPS: método ejecutado.");
         if (gridManager == null) 
         {
             Debug.LogError("No existe HexGridManager.");
             return;
         }
-        if (perspective == null || troop == null) 
+        if (perspective == null) 
         {
             Debug.LogError("Faltan referencias para actualizar los mapas.");
             return;
@@ -39,22 +46,49 @@ public class TacticalInfluenceManager : MonoBehaviour
         //1.Calcular influencia del terreno
         TerrainMap.Calculate(gridManager);
         //2.Calcular influencia militar;
-        MilitaryMap.Calculate(perspective, influenceRadius, influenceDecay);
+        MilitaryMap.Calculate(perspective, influenceRadius, influenceDecay, gridManager);
         //3. Calcular seguridad
-        SecurityMap.Calculate(MilitaryMap);
+        SecurityMap.Calculate(MilitaryMap, gridManager);
         //Calcular recursos
-        StructureMap.Calculate(influenceRadius, influenceDecay);
-        Debug.Log("Mapas de influencia actualizados.");
+        StructureMap.Calculate(influenceRadius, influenceDecay,gridManager);
+        Debug.Log("Mapas de influencia actualizados correctamente.");
+        
+        
+        //DebugInfluenceMapCounts();
+        if (heatMapVisualizer != null)
+        {
+            heatMapVisualizer.RefreshCurrentHeatMap();
+        }
     }
+    /*//FUNCION DEBUG
+    private void DebugInfluenceMapCounts()
+    {
+        HexCell[] cells =
+            Object.FindObjectsByType<HexCell>(FindObjectsSortMode.None);
+
+        Debug.Log(
+            $"Casillas detectadas: {cells.Length} | " +
+            $"Terreno: {TerrainMap.GetStoredCellCount()} | " +
+            $"Aliadas: {MilitaryMap.AlliedInfluence.GetStoredCellCount()} | " +
+            $"Enemigas: {MilitaryMap.EnemyInfluence.GetStoredCellCount()} | " +
+            $"Seguridad: {SecurityMap.GetStoredCellCount()} | " +
+            $"Estructuras: {StructureMap.GetStoredCellCount()}"
+        );
+    }*/
 
     public float GetTroopInfluence(HexGridManager gridManager, HexCoordinates coordinates, Troop troop)
     {
         //Obtener el value del GetInfluence, y si es distinto de 0 ponemos las cosas delas tropas
-        float value = TerrainMap.GetInfluence(coordinates);
-        value += SecurityMap.GetInfluence(coordinates);
-        value += StructureMap.GetInfluence(coordinates);
+        float terrainInfluence = TerrainMap.GetInfluence(coordinates);
+        float otherInfluence = SecurityMap.GetInfluence(coordinates) + StructureMap.GetInfluence(coordinates);
 
-        if(value != 0)
+        float value = terrainInfluence * Vt + otherInfluence * Vo;
+
+        /*float value = TerrainMap.GetInfluence(coordinates);
+        value += SecurityMap.GetInfluence(coordinates);
+        value += StructureMap.GetInfluence(coordinates);*/
+
+        if (value != 0)
         {
             //Obtenemos la cell y el terreno a partir de las coordenadas con el gridManager
             HexCell cell = gridManager.GetCell(coordinates);

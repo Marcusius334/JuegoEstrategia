@@ -2,6 +2,11 @@ using UnityEngine;
 
 public class MartiillooDefensor : Troop
 {
+    protected override LocalTroopAI CrearArbolLocal()
+    {
+        return new LocalTroopAI(this, .20f, .15f, 1, .6f);
+    }
+
     private void Reset()
     {
         troopType = TroopType.MartilloODefensor;

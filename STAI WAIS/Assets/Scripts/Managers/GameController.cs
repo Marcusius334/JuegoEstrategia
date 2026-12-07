@@ -14,7 +14,7 @@ public class GameController : MonoBehaviour
     {
         // --- BLOQUEO ESTRICTO ---
         // Si no hay turnsManager asignado, o estamos en transición, o NO es nuestro turno -> salimos del Update
-        if (turnsManager == null || TurnsManager.EstaEnTransicion || !turnsManager.EsTurnoJugador)
+        if (turnsManager == null || TurnsManager.EstaEnTransicion || !turnsManager.EsTurnoJugador || turnsManager.PartidaTerminada)
         {
             return; // Esto "corta" el código y evita que lea los clics del ratón
         }
@@ -35,7 +35,21 @@ public class GameController : MonoBehaviour
                     if (activeTroop == null)
                     {
                         activeTroop = Instantiate(troopPrefab);
-                        activeTroop.Initialize(clickedCell, currentPlayer);
+                        bool creada = activeTroop.Initialize(clickedCell, currentPlayer);
+
+                        if (creada)
+                        {
+                            HumanPlayer humanPlayer = currentPlayer as HumanPlayer;
+
+                            if (humanPlayer != null)
+                            {
+                                humanPlayer.ActualizarMapasInfluencia();
+                            }
+                        }
+                        else
+                        {
+                            activeTroop = null;
+                        }
                     }
                     else
                     {

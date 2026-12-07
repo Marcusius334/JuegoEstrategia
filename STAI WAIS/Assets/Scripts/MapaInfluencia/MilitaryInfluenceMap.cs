@@ -9,11 +9,12 @@ public class MilitaryInfluenceMap
         AlliedInfluence = new InfluenceMap();
         EnemyInfluence = new InfluenceMap();
     }
-    public void Calculate(Player perspective, int radius, float decay) 
+    public void Calculate(Player perspective, int radius, float decay, HexGridManager gridManager) 
     {
-        AlliedInfluence.Clear();
-        EnemyInfluence.Clear();
-        if(perspective == null) return;
+        AlliedInfluence.InitializeForGrid(gridManager);
+        EnemyInfluence.InitializeForGrid(gridManager);
+        if(gridManager == null || perspective == null) return;
+   
 
         HexCell[] allCells = Object.FindObjectsByType<HexCell>(FindObjectsSortMode.None);
 
@@ -26,7 +27,8 @@ public class MilitaryInfluenceMap
             bool allied = source.owner.team == perspective.team;
             InfluenceMap targetMap = allied? AlliedInfluence : EnemyInfluence;
 
-            int strenght = Mathf.Max(0, source.attack);
+            //fuerza militar de la tropa
+            float strength = source.CalculateMilitaryStrength();
 
             foreach (HexCell cell in allCells) 
             {
@@ -35,8 +37,22 @@ public class MilitaryInfluenceMap
                 int distance = source.currentCell.Coordinates.DistanceTo(cell.Coordinates);
                 //Limitar el radio de influendia 
                 if (distance > radius) continue;
-                //Decaimineto linera
-                float influence = Mathf.Max(0f, strenght - decay * distance);
+
+
+                //DECAIMIENTO BASADO EN EL RADIO (Influencia inicial * (1- (distancia/ (Radio influenca + 1)))
+                float distanceFactor = Mathf.Clamp01(1f - (float)distance / (radius + 1));
+                //FORMULA DE CALCULO DE INFLUENCIA MILITAR: I = (A + E + R) * V * H * D
+                // Donde:
+                //A = Ataque de la tropa (attack)
+                //E = daño adicional (extradmg)
+                //R = influecia del alcance (range * K) donde K es configurable
+                //v = factor de movilidad (1 + (velocity/20))
+                //H = factor de salud (hp/maxhp)
+                //D = factor defensivo (1 + (defense/K))
+                float influence = strength * distanceFactor;
+
+
+
 
                 targetMap.AddInfluence(cell.Coordinates, influence);
             }

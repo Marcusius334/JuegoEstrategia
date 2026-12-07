@@ -47,3 +47,4 @@ MonoBehaviour:
   gridManager: {fileID: 0}
   influenceRadius: 4
   influenceDecay: 1.5
+  heatMapVisualizer: {fileID: 0}

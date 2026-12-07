@@ -2,11 +2,11 @@ using UnityEngine;
 
 public class SecurityInfluenceMap : InfluenceMap //Combina los mapas de influencia de los enemigos y de los aliados
 {
-    public void Calculate(MilitaryInfluenceMap militaryMap) 
+    public void Calculate(MilitaryInfluenceMap militaryMap, HexGridManager gridManager) 
     {
-        Clear();
+        InitializeForGrid(gridManager);
 
-        if (militaryMap == null) return;
+        if (militaryMap == null || gridManager == null) return;
         HexCell[] allCells = Object.FindObjectsByType<HexCell>(FindObjectsSortMode.None);
 
         foreach (HexCell cell in allCells) 

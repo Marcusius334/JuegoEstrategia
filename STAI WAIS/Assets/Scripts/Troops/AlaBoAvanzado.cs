@@ -2,6 +2,11 @@ using UnityEngine;
 
 public class AlaBoAvanzado : Troop
 {
+    protected override LocalTroopAI CrearArbolLocal()
+    {
+        return new LocalTroopAI(this, .30f, .35f, 2, .7f);
+    }
+
     private void Reset()
     {
         troopType = TroopType.BoAvanzado;

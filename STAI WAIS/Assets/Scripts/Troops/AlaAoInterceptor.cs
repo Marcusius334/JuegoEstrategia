@@ -2,6 +2,11 @@ using UnityEngine;
 
 public class AlaAoInterceptor : Troop
 {
+    protected override LocalTroopAI CrearArbolLocal()
+    {
+        return new LocalTroopAI(this, .40f, .65f, 2, .8f);
+    }
+
     private void Reset()
     {
         troopType = TroopType.AoInterceptor;

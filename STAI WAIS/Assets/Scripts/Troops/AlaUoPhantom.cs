@@ -2,6 +2,11 @@ using UnityEngine;
 
 public class AlaUoPhantom : Troop
 {
+    protected override LocalTroopAI CrearArbolLocal()
+    {
+        return new LocalTroopAI(this, .35f, .45f, 1, 1.6f);
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Reset()
     {
