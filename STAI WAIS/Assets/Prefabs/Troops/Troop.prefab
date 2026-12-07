@@ -72,7 +72,7 @@ MonoBehaviour:
   factionSkins: []
   estructurasConstruibles: 
   healthBar: {fileID: 0}
-  movementTime: 0.2
+  movementTime: 0.5
 --- !u!212 &-5218783866795178269
 SpriteRenderer:
   serializedVersion: 2
