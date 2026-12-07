@@ -155,6 +155,9 @@ public class Troop : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         healthBar = GetComponentInChildren<HealthBar>();
 
+        //Rotamos para direccionarla a la base enemiga:
+        transform.rotation = Quaternion.Euler(0f, 0f, -90f);
+
         //Inicializamos los estados:
         seHaMovido = false;
         haAtacado = false;
@@ -198,7 +201,7 @@ public class Troop : MonoBehaviour
         if (impSprite == null) return;
 
         spriteRenderer.sprite = impSprite; 
-        spriteRenderer.flipX = true;
+        spriteRenderer.flipY = true;
     }
 
     public SkinFaction GetFactionSkin(Faction playerFaction)

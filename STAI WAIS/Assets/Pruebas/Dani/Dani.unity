@@ -351,17 +351,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -3
-  coordinatesR: 2
-  terrainType: 1
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -3
+  coordinatesR: 2
+  terrainType: 1
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &17642928
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -524,17 +525,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -2
-  coordinatesR: -1
-  terrainType: 0
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -2
+  coordinatesR: -1
+  terrainType: 0
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &36610504
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -697,17 +699,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 3
-  coordinatesR: -3
-  terrainType: 0
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 3
+  coordinatesR: -3
+  terrainType: 0
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &47673412
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -1052,17 +1055,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 2
-  coordinatesR: -3
-  terrainType: 3
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 2
+  coordinatesR: -3
+  terrainType: 3
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &65559793
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -1412,17 +1416,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 2
-  coordinatesR: 1
-  terrainType: 1
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 2
+  coordinatesR: 1
+  terrainType: 1
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &138145979
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -2222,17 +2227,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 0
-  coordinatesR: -1
-  terrainType: 0
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 0
+  coordinatesR: -1
+  terrainType: 0
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &213058322
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -2588,17 +2594,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -3
-  coordinatesR: 1
-  terrainType: 4
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -3
+  coordinatesR: 1
+  terrainType: 4
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &257615418
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -3691,17 +3698,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -1
-  coordinatesR: 0
-  terrainType: 1
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -1
+  coordinatesR: 0
+  terrainType: 1
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &432635448
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -4228,17 +4236,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 1
-  coordinatesR: 1
-  terrainType: 0
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 1
+  coordinatesR: 1
+  terrainType: 0
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &484324259
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -4401,17 +4410,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 1
-  coordinatesR: -2
-  terrainType: 2
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 1
+  coordinatesR: -2
+  terrainType: 2
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &496562191
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -4574,17 +4584,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -2
-  coordinatesR: 1
-  terrainType: 0
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -2
+  coordinatesR: 1
+  terrainType: 0
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &498987596
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -4929,17 +4940,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 2
-  coordinatesR: -2
-  terrainType: 2
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 2
+  coordinatesR: -2
+  terrainType: 2
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &532708313
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -5193,17 +5205,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 1
-  coordinatesR: -3
-  terrainType: 2
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 1
+  coordinatesR: -3
+  terrainType: 2
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &535723262
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -5730,17 +5743,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -2
-  coordinatesR: 2
-  terrainType: 4
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -2
+  coordinatesR: 2
+  terrainType: 4
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &586823270
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -6267,17 +6281,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 2
-  coordinatesR: -1
-  terrainType: 2
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 2
+  coordinatesR: -1
+  terrainType: 2
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &625449680
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -6440,17 +6455,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 2
-  coordinatesR: 0
-  terrainType: 0
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 2
+  coordinatesR: 0
+  terrainType: 0
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &641720136
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -6795,17 +6811,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -1
-  coordinatesR: 1
-  terrainType: 4
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -1
+  coordinatesR: 1
+  terrainType: 4
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &681083430
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -6968,17 +6985,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -2
-  coordinatesR: 3
-  terrainType: 2
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -2
+  coordinatesR: 3
+  terrainType: 2
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &682240712
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -7141,17 +7159,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 0
-  coordinatesR: 0
-  terrainType: 3
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 0
+  coordinatesR: 0
+  terrainType: 3
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &688532560
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -7598,17 +7617,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -2
-  coordinatesR: 0
-  terrainType: 3
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -2
+  coordinatesR: 0
+  terrainType: 3
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &722250456
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -8529,17 +8549,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 1
-  coordinatesR: 0
-  terrainType: 2
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 1
+  coordinatesR: 0
+  terrainType: 2
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &832764604
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -9766,17 +9787,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 0
-  coordinatesR: 2
-  terrainType: 1
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 0
+  coordinatesR: 2
+  terrainType: 1
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &971778318
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -10495,17 +10517,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 3
-  coordinatesR: 0
-  terrainType: 2
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 3
+  coordinatesR: 0
+  terrainType: 2
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1018577618
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -10850,17 +10873,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 0
-  coordinatesR: -2
-  terrainType: 2
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 0
+  coordinatesR: -2
+  terrainType: 2
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1044009658
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -11023,17 +11047,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -1
-  coordinatesR: -2
-  terrainType: 0
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -1
+  coordinatesR: -2
+  terrainType: 0
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1047857235
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -11469,17 +11494,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 0
-  coordinatesR: 3
-  terrainType: 4
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 0
+  coordinatesR: 3
+  terrainType: 4
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1089835356
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -11733,17 +11759,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -3
-  coordinatesR: 0
-  terrainType: 0
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -3
+  coordinatesR: 0
+  terrainType: 0
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1117399696
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -12543,17 +12570,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -1
-  coordinatesR: -1
-  terrainType: 3
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -1
+  coordinatesR: -1
+  terrainType: 3
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1168288612
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -14456,17 +14484,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 0
-  coordinatesR: -3
-  terrainType: 1
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 0
+  coordinatesR: -3
+  terrainType: 1
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1339081910
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -14629,17 +14658,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 3
-  coordinatesR: -2
-  terrainType: 2
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 3
+  coordinatesR: -2
+  terrainType: 2
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1339108437
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -14813,17 +14843,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -1
-  coordinatesR: 2
-  terrainType: 3
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -1
+  coordinatesR: 2
+  terrainType: 3
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1370325811
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -14986,17 +15017,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -3
-  coordinatesR: 3
-  terrainType: 1
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -3
+  coordinatesR: 3
+  terrainType: 1
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1375166903
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -15529,17 +15561,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 1
-  coordinatesR: 2
-  terrainType: 3
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 1
+  coordinatesR: 2
+  terrainType: 3
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1466298935
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -16703,17 +16736,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: -1
-  coordinatesR: 3
-  terrainType: 3
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: -1
+  coordinatesR: 3
+  terrainType: 3
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1675439385
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -17234,6 +17268,8 @@ MonoBehaviour:
   influenceRadius: 4
   influenceDecay: 1.5
   heatMapVisualizer: {fileID: 0}
+  Vt: 1.5
+  Vo: 1
 --- !u!4 &1715793925
 Transform:
   m_ObjectHideFlags: 0
@@ -17299,17 +17335,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 3
-  coordinatesR: -1
-  terrainType: 1
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 3
+  coordinatesR: -1
+  terrainType: 1
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1723907044
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -17980,6 +18017,14 @@ PrefabInstance:
       propertyPath: boton
       value: 
       objectReference: {fileID: 101158119}
+    - target: {fileID: 2331717418107845961, guid: 5b5fde016ecd17a43ac874e8a18417af, type: 3}
+      propertyPath: jugadorHumano
+      value: 
+      objectReference: {fileID: 1678639885}
+    - target: {fileID: 2331717418107845961, guid: 5b5fde016ecd17a43ac874e8a18417af, type: 3}
+      propertyPath: jugadorEnemigo
+      value: 
+      objectReference: {fileID: 1366585032}
     - target: {fileID: 7588236526768889369, guid: 5b5fde016ecd17a43ac874e8a18417af, type: 3}
       propertyPath: m_Name
       value: UI_canva
@@ -18928,17 +18973,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 0
-  coordinatesR: 1
-  terrainType: 3
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 0
+  coordinatesR: 1
+  terrainType: 3
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1829461694
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -19101,17 +19147,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d8212c59594c27458b792e16a30e051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexCell
-  coordinatesQ: 1
-  coordinatesR: -1
-  terrainType: 0
-  listaEstructuras: 
-  tieneBaseCerca: 0
   normalColor: {r: 1, g: 1, b: 1, a: 0}
   hoverColor: {r: 0, g: 0, b: 0, a: 0.25}
   selectedColor: {r: 0, g: 0, b: 0, a: 0.4}
   esBasePrincipal: 0
   colorBasePrincipal: {r: 0.8, g: 0.1, b: 0.1, a: 1}
   destino: {fileID: 0}
+  coordinatesQ: 1
+  coordinatesR: -1
+  terrainType: 0
+  listaEstructuras: 
+  tieneBaseCerca: 0
+  influenceNumber: {fileID: 0}
 --- !u!60 &1841939811
 PolygonCollider2D:
   m_ObjectHideFlags: 0

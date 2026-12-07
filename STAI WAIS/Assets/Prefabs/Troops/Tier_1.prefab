@@ -448,3 +448,4 @@ MonoBehaviour:
     sprite: {fileID: -435622858714437253, guid: 9ea175867d9e8db4ebb3aa4ac1d4b19f, type: 3}
   estructurasConstruibles: 00000000010000000200000003000000
   healthBar: {fileID: 376038344405915138}
+  movementTime: 0.2
