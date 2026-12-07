@@ -99,10 +99,10 @@ public class HumanPlayer : Player
 
     private void ActText()
     {
-        textoCreditos.text = "Creditos: " + creditos.ToString();
-        textoChatarra.text = "Chatarra: " + chatarra.ToString();
-        textoTritio.text = "Tritio: " + tritio.ToString();
-        textoCristales.text = "Cristales Kayber: " + cristal.ToString();
+        textoCreditos.text = /*"Creditos: " +*/ creditos.ToString();
+        textoChatarra.text = /*"Chatarra: " + */ chatarra.ToString();
+        textoTritio.text = /*"Tritio: " +*/ tritio.ToString();
+        textoCristales.text = /*"Cristales Kayber: " +*/ cristal.ToString();
     }
 
     // =========================================

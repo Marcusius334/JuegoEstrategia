@@ -6,6 +6,11 @@ public class BasePrincipal : MonoBehaviour
     [SerializeField] private int vidaMaxima = 1000;
     [SerializeField] private int vidaActual;
 
+    [Header("Visuales de las bases")]
+    [SerializeField] private GameObject visualRebeldes;
+    [SerializeField] private GameObject visualImperio;
+
+
     private Player propietario;
     private HexCell casillaActual;
     private TurnsManager turnsManager;
@@ -14,6 +19,7 @@ public class BasePrincipal : MonoBehaviour
     public int VidaMaxima => vidaMaxima;
     public Player Propietario => propietario;
     public HexCell CasillaActual => casillaActual;
+
 
     private void Awake()
     {
@@ -33,6 +39,8 @@ public class BasePrincipal : MonoBehaviour
         propietario = jugador;
 
         transform.position = casilla.transform.position;
+
+        ActualizarSprite();
         Debug.Log("Base principal inicializada en " + casillaActual.Coordinates);
     }
 
@@ -64,5 +72,24 @@ public class BasePrincipal : MonoBehaviour
             turnsManager.FinalizarPartida(propietario);
 
         Destroy(gameObject);
+    }
+    private void ActualizarSprite()
+    {
+        if (visualRebeldes == null || visualImperio == null)
+        {
+            Debug.LogError("Faltan los objetos visuales de las bases.");
+            return;
+        }
+
+        if (propietario is HumanPlayer)
+        {
+            visualRebeldes.SetActive(true);
+            visualImperio.SetActive(false);
+        }
+        else if (propietario is AIPlayer)
+        {
+            visualRebeldes.SetActive(false);
+            visualImperio.SetActive(true);
+        }
     }
 }
