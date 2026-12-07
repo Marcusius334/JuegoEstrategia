@@ -1,40 +1,80 @@
+
 using UnityEngine;
 
 public class BackgorundScroll : MonoBehaviour
 {
-    public Transform background1;
-    public Transform background2;
+    public RectTransform background1;
+    public RectTransform background2;
 
-    public float scrollSpeed = 1f;
+    public float scrollSpeed = 100f;
 
     private float backgroundHeight;
-    private Camera mainCamera;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private float previousHeight;
+
     void Start()
     {
-        mainCamera = Camera.main;
-
-        backgroundHeight = background1.GetComponent<SpriteRenderer>().bounds.size.y;
+        UpdateBackgroundHeight();
+        PositionBackgrounds();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        float movement = scrollSpeed * Time.deltaTime;
-
-        background1.position += Vector3.down * movement;
-        background2.position += Vector3.down * movement;
-
-        float cameraBottom = mainCamera.transform.position.y -mainCamera.orthographicSize;
-
-        if (background1.position.y + backgroundHeight / 2< cameraBottom)
+        // Comprobar si ha cambiado el tamaño de las imágenes
+        if (!Mathf.Approximately(background1.rect.height, previousHeight))
         {
-            background1.position = new Vector3(background1.position.x,background2.position.y + backgroundHeight,background1.position.z);
+            UpdateBackgroundHeight();
+            PositionBackgrounds();
         }
 
-        if (background2.position.y + backgroundHeight / 2< cameraBottom)
+        float movement = scrollSpeed * Time.deltaTime;
+
+        background1.anchoredPosition += Vector2.down * movement;
+        background2.anchoredPosition += Vector2.down * movement;
+
+        // Recolocar cuando background1 sale por abajo
+        if (background1.anchoredPosition.y <= -backgroundHeight)
         {
-            background2.position = new Vector3(background2.position.x,background1.position.y + backgroundHeight,background2.position.z);
+            background1.anchoredPosition = new Vector2(
+                background1.anchoredPosition.x,
+                background2.anchoredPosition.y + backgroundHeight
+            );
+        }
+
+        // Recolocar cuando background2 sale por abajo
+        if (background2.anchoredPosition.y <= -backgroundHeight)
+        {
+            background2.anchoredPosition = new Vector2(
+                background2.anchoredPosition.x,
+                background1.anchoredPosition.y + backgroundHeight
+            );
+        }
+    }
+
+    void UpdateBackgroundHeight()
+    {
+        backgroundHeight = background1.rect.height;
+        previousHeight = backgroundHeight;
+    }
+
+    void PositionBackgrounds()
+    {
+        float y1 = background1.anchoredPosition.y;
+        float y2 = background2.anchoredPosition.y;
+
+        // Comprobar cuál de las imágenes está más arriba
+        if (y1 > y2)
+        {
+            background2.anchoredPosition = new Vector2(
+                background2.anchoredPosition.x,
+                y1 - backgroundHeight
+            );
+        }
+        else
+        {
+            background1.anchoredPosition = new Vector2(
+                background1.anchoredPosition.x,
+                y2 - backgroundHeight
+            );
         }
     }
 }

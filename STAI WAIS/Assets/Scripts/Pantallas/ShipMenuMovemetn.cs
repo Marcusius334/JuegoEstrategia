@@ -1,78 +1,106 @@
+
 using UnityEngine;
-using System.Collections;
 
-public class ShipMenuMovemetn : MonoBehaviour
+public class ShipMovement : MonoBehaviour
 {
-    [Header("Aparición")]
-    public float startY = -7f;
-    public float targetY = -2f;
-    public float riseSpeed = 2f;
-    [Header("Movimiento horizontal")]
-    public float horizontalRange = 1.5f;
-    public float moveSpeed = 2f;
-    public float minWait = 1f;
-    public float maxWait = 3f;
-    private float centerX;
-    private float targetX;
-    private float velocityX;
-    private bool arrived = false;
+    public RectTransform ship;
+    public RectTransform canvas;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Movimiento vertical")]
+    public float verticalSpeed = 200f;
+
+    [Range(0f, 1f)]
+    public float targetHeight = 0.3f;
+
+    [Header("Movimiento horizontal")]
+    public float horizontalSpeed = 200f;
+
+    [Range(0.1f, 1f)]
+    public float horizontalRange = 0.45f;
+
+    public float minWaitTime = 0.5f;
+    public float maxWaitTime = 1.5f;
+
+    private bool movingHorizontally = false;
+
+    private float targetX;
+    private float nextMovementTime;
+
     void Start()
     {
-        centerX = transform.position.x;
-        targetX = centerX;
-
-        transform.position = new Vector3(centerX, startY, transform.position.z);
+        // Aparecer debajo de la pantalla
+        ship.anchoredPosition = new Vector2(
+            ship.anchoredPosition.x,
+            -canvas.rect.height / 2f - ship.rect.height
+        );
     }
 
-    // Update is called once per frame
     void Update()
     {
-        Vector3 position = transform.position;
+        float screenHeight = canvas.rect.height;
 
-        // La nave sube hasta su altura inicial
-        if (!arrived)
+        // Altura objetivo
+        float targetY = -screenHeight / 2f +
+                        screenHeight * targetHeight;
+
+        if (!movingHorizontally)
         {
-            position.y = Mathf.MoveTowards(
-                position.y,
-                targetY,
-                riseSpeed * Time.deltaTime
-            );
+            // Movimiento vertical
+            ship.anchoredPosition += Vector2.up *
+                verticalSpeed * Time.deltaTime;
 
-            transform.position = position;
-
-            if (Mathf.Approximately(position.y, targetY))
+            if (ship.anchoredPosition.y >= targetY)
             {
-                arrived = true;
-                StartCoroutine(HorizontalMovement());
+                movingHorizontally = true;
+
+                // Primer movimiento horizontal
+                ChooseNewTarget();
             }
         }
         else
         {
-            // Movimiento horizontal suave
-            position.x = Mathf.SmoothDamp(
-                position.x,
-                targetX,
-                ref velocityX,
-                moveSpeed
-            );
-
-            transform.position = position;
+            MoveHorizontally();
         }
     }
-    IEnumerator HorizontalMovement()
-    {
-        while (true)
-        {
-            yield return new WaitForSeconds(
-                Random.Range(minWait, maxWait)
-            );
 
-            targetX = centerX + Random.Range(
-                -horizontalRange,
-                horizontalRange
-            );
+    void MoveHorizontally()
+    {
+        Vector2 position = ship.anchoredPosition;
+
+        position.x = Mathf.MoveTowards(
+            position.x,
+            targetX,
+            horizontalSpeed * Time.deltaTime
+        );
+
+        ship.anchoredPosition = position;
+
+        // Cuando llega al destino, esperar antes de elegir otro
+        if (Mathf.Approximately(position.x, targetX))
+        {
+            if (Time.time >= nextMovementTime)
+            {
+                ChooseNewTarget();
+            }
         }
+    }
+
+    void ChooseNewTarget()
+    {
+        float screenWidth = canvas.rect.width;
+
+        // Límites horizontales
+        float leftLimit = -screenWidth / 2f + ship.rect.width / 2f;
+
+        float rightLimit = -screenWidth / 2f +
+                           screenWidth * horizontalRange -
+                           ship.rect.width / 2f;
+
+        // Elegir una posición aleatoria
+        targetX = Random.Range(leftLimit, rightLimit);
+
+        // Tiempo aleatorio antes del siguiente movimiento
+        nextMovementTime = Time.time +
+            Random.Range(minWaitTime, maxWaitTime);
     }
 }
