@@ -170,4 +170,22 @@ public class PathfindingManager
         return a.coordinates.Q == b.coordinates.Q &&
             a.coordinates.R == b.coordinates.R;
     }
+
+    // ================================
+    // Cosas para lo de animar el camino de la IA porque patata
+    // ================================
+    public static List<HexCoordinates> GetEndPath(HexGridManager newGridManager, Troop newTroop, HexCoordinates endCoordinates, TacticalInfluenceManager newInfluenceMap)
+    {
+        List<HexCoordinates> path = new List<HexCoordinates> {};
+        List<HexNode> validNodes = PathfindingDijkstra.GetValidNodes(newGridManager, newTroop, newInfluenceMap);
+        foreach(HexNode node in validNodes)
+        {
+            if(node.coordinates.Q == endCoordinates.Q && node.coordinates.R == endCoordinates.R)
+            {
+                path = GetPath(node);
+                break;
+            }
+        }
+        return path;
+    }
 }

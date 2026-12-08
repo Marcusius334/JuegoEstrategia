@@ -447,6 +447,6 @@ MonoBehaviour:
     factionTroopName: Caza Tie
     factionDescription: "El tie m\xE1s basico del imperio"
     sprite: {fileID: -435622858714437253, guid: 9ea175867d9e8db4ebb3aa4ac1d4b19f, type: 3}
-  estructurasConstruibles: 
+  estructurasConstruibles: 00000000
   healthBar: {fileID: 376038344405915138}
   movementTime: 0.2

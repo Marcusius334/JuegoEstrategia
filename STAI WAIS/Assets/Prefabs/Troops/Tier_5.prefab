@@ -456,6 +456,6 @@ MonoBehaviour:
     factionDescription: "Efectivo para aguantar numerosos ataques pero no provocara
       mucho da\xF1o"
     sprite: {fileID: 7677847752203320847, guid: 44ce50bda5945464ebe94200a1db23e7, type: 3}
-  estructurasConstruibles: 
+  estructurasConstruibles: 0000000001000000
   healthBar: {fileID: 4091314008238472417}
   movementTime: 0.2

@@ -446,7 +446,7 @@ MonoBehaviour:
   - terrain: 2
     value: -1
   defenseBonuses: []
-  impassableTerrains: 05000000
+  impassableTerrains: 
   creditos: 0
   chatarra: 300
   tritio: 0
@@ -467,6 +467,6 @@ MonoBehaviour:
     factionTroopName: Interceptor TIE
     factionDescription: Tie util para neutralizar Alas-B
     sprite: {fileID: -4081884353770112701, guid: 5cbf5b10d8b5c5447a46dcc0b4fc9568, type: 3}
-  estructurasConstruibles: 
+  estructurasConstruibles: 00000000
   healthBar: {fileID: 6314245507227499181}
   movementTime: 0.2

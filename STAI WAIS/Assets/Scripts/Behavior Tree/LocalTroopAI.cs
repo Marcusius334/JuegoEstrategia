@@ -76,11 +76,20 @@ public class LocalTroopAI
         return cells;
     }
     private float Seguridad(HexCell c) => maps == null ? 0 : maps.SecurityMap.GetInfluence(c.Coordinates);
-    private NodeState MoverA(HexCell c)
+    private NodeState MoverA(List<HexCoordinates> c)
     {
-        if (c == null || c == troop.currentCell) return NodeState.Success;
+        List<HexCell> path = new List<HexCell> {};
+        foreach (HexCoordinates coordinate in c)
+        {
+            if (grid.CoordinateInWorld(coordinate))
+            {
+                path.Add(grid.GetCell(coordinate));
+            }
+        }
+
+        if (path[0] == null || path[0] == troop.currentCell) return NodeState.Success;
         blackboard.Set("MoveDestination", c);
-        troop.MoveToCell(c,grid);
+        troop.MovePath(path,grid);
         return troop.EstadoMovimiento() ? NodeState.Success : NodeState.Failure;
     }
     private NodeState Retirarse()
@@ -94,7 +103,8 @@ public class LocalTroopAI
             if (value > score) { score = value; best = c; }
         }
         Debug.Log("IA Local " + troop.name + ": prioriza retirada/seguridad.");
-        return MoverA(best);
+        List<HexCoordinates> bestCoordinates = PathfindingManager.GetEndPath(grid, troop, best.Coordinates, maps);
+        return MoverA(bestCoordinates);
     }
     private float DistanciaObjetivo(HexCell c)
     {
@@ -124,7 +134,9 @@ public class LocalTroopAI
         }
         if (best == troop.currentCell && !troop.currentCell.Coordinates.Equals(order.Destino))
             Debug.Log("IA Local " + troop.name + ": mantiene posición por alcance/seguridad.");
-        return MoverA(best);
+
+        List<HexCoordinates> bestCoordinates = PathfindingManager.GetEndPath(grid, troop, best.Coordinates, maps);
+        return MoverA(bestCoordinates);
     }
     private bool SeleccionarEnemigo(bool lethal)
     {
