@@ -430,7 +430,7 @@ MonoBehaviour:
   damageBonuses:
   - allShips: 0
     allBuildings: 1
-    targetType: 0
+    targetType: 6
     extraDamage: 250
   attack: 300
   maxhp: 1500
@@ -438,7 +438,11 @@ MonoBehaviour:
   velocity: 6
   extradmg: 0
   range: 1
-  movementBonuses: []
+  movementBonuses:
+  - terrain: 4
+    value: 1
+  - terrain: 2
+    value: -1
   defenseBonuses: []
   impassableTerrains: 
   creditos: 650
@@ -461,6 +465,6 @@ MonoBehaviour:
     factionDescription: "Una de las naves m\xE1s poderosas, efectiva contra edificios
       y naves grandes"
     sprite: {fileID: -512339760866797728, guid: a4a290710799829438ac291118f7e9ea, type: 3}
-  estructurasConstruibles: 
+  estructurasConstruibles: 00000000
   healthBar: {fileID: 7278024660577302839}
   movementTime: 0.2

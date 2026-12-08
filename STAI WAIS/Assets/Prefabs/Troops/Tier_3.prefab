@@ -445,9 +445,9 @@ MonoBehaviour:
   troopType: 2
   damageBonuses:
   - allShips: 0
-    allBuildings: 0
-    targetType: 2
-    extraDamage: 0
+    allBuildings: 1
+    targetType: 4
+    extraDamage: 200
   attack: 250
   maxhp: 800
   hp: 800
@@ -458,7 +458,7 @@ MonoBehaviour:
   defenseBonuses:
   - terrain: 3
     value: 100
-  impassableTerrains: 
+  impassableTerrains: 04000000
   creditos: 150
   chatarra: 700
   tritio: 0
@@ -479,6 +479,6 @@ MonoBehaviour:
     factionTroopName: Bombardero tie
     factionDescription: Efectivo para destruir naves y estructuras de gran calibre
     sprite: {fileID: -1409330379305639698, guid: 2d67bf04f2eeb9d4aaa94df40402630b, type: 3}
-  estructurasConstruibles: 00000000
+  estructurasConstruibles: 
   healthBar: {fileID: 612118407410860337}
   movementTime: 0.2

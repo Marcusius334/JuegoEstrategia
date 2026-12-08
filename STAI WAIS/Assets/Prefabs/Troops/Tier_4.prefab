@@ -430,12 +430,12 @@ MonoBehaviour:
   velocity: 6
   extradmg: 0
   range: 2
-  movementBonuses: []
+  movementBonuses:
+  - terrain: 4
+    value: 1
   defenseBonuses:
   - terrain: 2
     value: -100
-  - terrain: 4
-    value: 100
   impassableTerrains: 
   creditos: 0
   chatarra: 1200
@@ -455,6 +455,6 @@ MonoBehaviour:
     factionTroopName: Tie avanzado
     factionDescription: Un tie hecho para arrasar contra las naves enemigas
     sprite: {fileID: 5339220066031868377, guid: 3714e88fe1f638b43a957b1caa0180fe, type: 3}
-  estructurasConstruibles: 00000000
+  estructurasConstruibles: 
   healthBar: {fileID: 3448152127295461160}
   movementTime: 0.2

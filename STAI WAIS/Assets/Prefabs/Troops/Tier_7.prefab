@@ -442,8 +442,14 @@ MonoBehaviour:
   velocity: 10
   extradmg: 0
   range: 4
-  movementBonuses: []
-  defenseBonuses: []
+  movementBonuses:
+  - terrain: 4
+    value: 2
+  - terrain: 2
+    value: -2
+  defenseBonuses:
+  - terrain: 2
+    value: -100
   impassableTerrains: 
   creditos: 800
   chatarra: 2000
@@ -465,6 +471,6 @@ MonoBehaviour:
     factionTroopName: Tie Strike
     factionDescription: Un tie megaOfensivo contra todo tipo de naves
     sprite: {fileID: 6195373481580250214, guid: 0fca3fb6f0ff08f47bf01c08f7c08610, type: 3}
-  estructurasConstruibles: 
+  estructurasConstruibles: 00000000
   healthBar: {fileID: 3237790256822598032}
   movementTime: 0.2
