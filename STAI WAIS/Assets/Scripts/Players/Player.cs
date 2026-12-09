@@ -16,6 +16,8 @@ public class Player : MonoBehaviour
     public int tritio = 9999;
     public int cristal = 9999;
 
+    [SerializeField] protected TacticalInfluenceManager influenceMap;
+
     //[Header("Managers")]
     //public GameManager gameManager;
 
@@ -35,6 +37,29 @@ public class Player : MonoBehaviour
             tritio = gameManager.ia_tritio;
             cristal = gameManager.ia_cristal;
         } */
+    }
+
+    public void ActualizarMapasInfluencia()
+    {
+        // Buscar el manager si no está asignado en el Inspector.
+        if (influenceMap == null)
+        {
+            influenceMap = FindFirstObjectByType<TacticalInfluenceManager>();
+        }
+
+        if (influenceMap == null)
+        {
+            Debug.LogError(
+                "HumanPlayer: No se ha encontrado TacticalInfluenceManager."
+            );
+            return;
+        }
+
+        Debug.Log("HUMAN PLAYER: Actualizando mapas de influencia.");
+
+        influenceMap.RefreshMaps(this);
+
+        Debug.Log("HUMAN PLAYER: Actualización de mapas solicitada.");
     }
 
     public void PlayerTurnStart(){

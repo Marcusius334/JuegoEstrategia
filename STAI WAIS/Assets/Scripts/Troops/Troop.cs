@@ -423,6 +423,7 @@ public class Troop : MonoBehaviour
         foreach(HexCell hex in path)
         {
             transform.position = hex.transform.position;
+            Debug.Log("posicion tropa " + hex.Coordinates);
             yield return new WaitForSeconds(movementTime);
         }
 
@@ -478,6 +479,7 @@ public class Troop : MonoBehaviour
 
         //Declaramos que la tropa ya se ha movido:
         seHaMovido = true;
+        owner.ActualizarMapasInfluencia();
     }
     private bool TerrenoValido(HexCell casilla)
     {

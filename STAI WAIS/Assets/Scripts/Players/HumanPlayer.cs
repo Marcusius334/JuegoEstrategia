@@ -27,7 +27,7 @@ public class HumanPlayer : Player
     private List<HexNode> validNodes; //Cosa para mover la tropa
     private List<HexCell> inAttackRange; //Cosa para marcar rango de ataque 
     [SerializeField] private HexGridManager gridManager;
-    [SerializeField] private TacticalInfluenceManager influenceMap;
+    
 
     [Header("Interfaz de usuario")]
     [SerializeField] private TextMeshProUGUI textoCreditos;
@@ -42,28 +42,7 @@ public class HumanPlayer : Player
         validNodes = new List<HexNode> {};
         inAttackRange = new List<HexCell> {};
     }
-    public void ActualizarMapasInfluencia()
-    {
-        // Buscar el manager si no está asignado en el Inspector.
-        if (influenceMap == null)
-        {
-            influenceMap = FindFirstObjectByType<TacticalInfluenceManager>();
-        }
-
-        if (influenceMap == null)
-        {
-            Debug.LogError(
-                "HumanPlayer: No se ha encontrado TacticalInfluenceManager."
-            );
-            return;
-        }
-
-        Debug.Log("HUMAN PLAYER: Actualizando mapas de influencia.");
-
-        influenceMap.RefreshMaps(this);
-
-        Debug.Log("HUMAN PLAYER: Actualización de mapas solicitada.");
-    }
+    
     // --- NUEVO: Necesitamos leer el turno ---
     public TurnsManager turnsManager;
 
