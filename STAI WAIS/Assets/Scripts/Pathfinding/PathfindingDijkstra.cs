@@ -128,7 +128,14 @@ public class PathfindingDijkstra : PathfindingManager
     {
         float priority = 0;
 
-        priority -= influenceMap.GetTroopInfluence(gridManager, coordinates, troop);
+        // Comprobamos que influenceMap exista antes de consultar la influencia
+        if (influenceMap != null)
+        {
+            //priority -= influenceMap.GetTroopInfluence(gridManager, coordinates, troop);
+            float influence = influenceMap.GetTroopInfluence(gridManager, coordinates, troop);
+            influence = Mathf.Abs(influence);
+            priority -= influence;
+        }
 
         if(priority == -Mathf.Infinity)
         {
