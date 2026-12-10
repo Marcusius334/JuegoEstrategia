@@ -31,7 +31,7 @@ public class TacticalInfluenceManager : MonoBehaviour
     //Actualizar todos los mapas
     public void RefreshMaps(Player perspective) 
     {
-        Debug.Log("REFRESH MAPS: m�todo ejecutado.");
+        Debug.Log("REFRESH MAPS: m�todo ejecutado.");
         if (gridManager == null) 
         {
             Debug.LogError("No existe HexGridManager.");
@@ -76,13 +76,15 @@ public class TacticalInfluenceManager : MonoBehaviour
         );
     }*/
 
+    //Esta función solo obtiene la influencia de las casillas para las tropas, es para reutilizar el código con el reste de mapas.
+    //Lo comentado es lo que había antes
     public float GetTroopInfluence(HexGridManager gridManager, HexCoordinates coordinates, Troop troop)
     {
         //Obtener el value del GetInfluence, y si es distinto de 0 ponemos las cosas delas tropas
-        float terrainInfluence = TerrainMap.GetInfluence(coordinates);
-        float otherInfluence = SecurityMap.GetInfluence(coordinates) + StructureMap.GetInfluence(coordinates);
+        /*float terrainInfluence = TerrainMap.GetInfluence(coordinates);
+        float otherInfluence = SecurityMap.GetInfluence(coordinates) + StructureMap.GetInfluence(coordinates);*/
 
-        float value = terrainInfluence * Vt + otherInfluence * Vo;
+        float value = 0;//terrainInfluence * Vt + otherInfluence * Vo;
 
         /*float value = TerrainMap.GetInfluence(coordinates);
         value += SecurityMap.GetInfluence(coordinates);
@@ -135,6 +137,56 @@ public class TacticalInfluenceManager : MonoBehaviour
         InfluenceMap alliedMap = perspective? MilitaryMap.AlliedInfluence : MilitaryMap.EnemyInfluence;
         InfluenceMap enemyMap = !perspective? MilitaryMap.AlliedInfluence : MilitaryMap.EnemyInfluence;
         return new InfluenceMap[] {enemyMap, alliedMap};
+    }
+
+    //--------------------------------
+    //FUNCIONES QUE DEVUELVEN VALORES EN POSICIONES DE DIFERENTES MAPAS, SUMANDO LAS TROPAS
+    //DE MOMENTO TODAS LAS DEVOLUCIONES UTILIZAN TAMBIÉN EL DEL TERRENO
+    //--------------------------------
+    //Todos los mapas juntos (seguridad + estructuras)
+    public float GetAllInfluence(HexGridManager gridManager, HexCoordinates coordinates, Troop troop)
+    {
+        float value = TerrainMap.GetInfluence(coordinates);
+        value += SecurityMap.GetInfluence(coordinates);
+        value += StructureMap.GetInfluence(coordinates);
+        value += GetTroopInfluence(gridManager, coordinates, troop);
+        return value;
+    }
+
+    //Seguridad
+    public float GetSecurityInfluence(HexGridManager gridManager, HexCoordinates coordinates, Troop troop)
+    {
+        float value = TerrainMap.GetInfluence(coordinates);
+        value += SecurityMap.GetInfluence(coordinates);
+        value += GetTroopInfluence(gridManager, coordinates, troop);
+        return value;
+    }
+
+    //Estructuras
+    public float GetStructureInfluence(HexGridManager gridManager, HexCoordinates coordinates, Troop troop)
+    {
+        float value = TerrainMap.GetInfluence(coordinates);
+        value += StructureMap.GetInfluence(coordinates);
+        value += GetTroopInfluence(gridManager, coordinates, troop);
+        return value;
+    }
+
+    //Aliados
+    public float GetAlliedInfluence(HexGridManager gridManager, HexCoordinates coordinates, Troop troop)
+    {
+        float value = TerrainMap.GetInfluence(coordinates);
+        value += (troop.owner? MilitaryMap.AlliedInfluence : MilitaryMap.EnemyInfluence).GetInfluence(coordinates);
+        value += GetTroopInfluence(gridManager, coordinates, troop);
+        return value;
+    }
+
+    //Enemigos
+    public float GetEnemyInfluence(HexGridManager gridManager, HexCoordinates coordinates, Troop troop)
+    {
+        float value = TerrainMap.GetInfluence(coordinates);
+        value += (!troop.owner? MilitaryMap.AlliedInfluence : MilitaryMap.EnemyInfluence).GetInfluence(coordinates);
+        value += GetTroopInfluence(gridManager, coordinates, troop);
+        return value;
     }
 
     

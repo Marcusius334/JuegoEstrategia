@@ -60,16 +60,7 @@ public class PathfindingAStar : PathfindingManager
     // ================================
     public static float CalculatePriority(HexCoordinates coordinates, HexCoordinates start, HexCoordinates end)
     {
-        float priority = 0;
-
-        // Comprobamos que influenceMap exista antes de consultar la influencia
-        if (influenceMap != null)
-        {
-            //priority -= influenceMap.GetTroopInfluence(gridManager, coordinates, troop);
-            float influence = influenceMap.GetTroopInfluence(gridManager, coordinates, troop);
-            influence = Mathf.Abs(influence);
-            priority -= influence;
-        }
+        float priority = GetInfluencePriority(coordinates, influenceMap);
 
         if(priority == -Mathf.Infinity)
         {
@@ -78,7 +69,7 @@ public class PathfindingAStar : PathfindingManager
 
         //Calcular distancia - DIRÍA QUE NO SE PUEDE HACER MAPA DE INFLUENCIAS DE DISTANCIAS A LO A*
         // Usamos coordinates (la casilla evaluada) hasta end para que la heurística A* guíe hacia el objetivo
-        priority += AxialDistance(coordinates, end) * 10f; //Mayor distancia = peor
+        priority += AxialDistance(coordinates, end) * 7f; //Mayor distancia = peor
 
         return priority;
     }

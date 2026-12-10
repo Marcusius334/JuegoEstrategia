@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Mathematics;
+using Unity.IO.LowLevel.Unsafe;
 
 public class PathfindingManager
 {
@@ -18,6 +19,7 @@ public class PathfindingManager
     //Saber el orden de las casillas visitando por su prioridad (número más pequeño mayor prioridad)
     //Al añadir algo luego hay que poner -> visiting.Sort((a, b) => a.priority.CompareTo(b.priority));
     protected static List<HexNode> visiting = new List<HexNode>();
+    protected static int strategy;
 
     // ================================
     // Poner casilla en visitando
@@ -174,10 +176,10 @@ public class PathfindingManager
     // ================================
     // Cosas para lo de animar el camino de la IA porque patata
     // ================================
-    public static List<HexCoordinates> GetEndPath(HexGridManager newGridManager, Troop newTroop, HexCoordinates endCoordinates, TacticalInfluenceManager newInfluenceMap)
+    public static List<HexCoordinates> GetEndPath(HexGridManager newGridManager, Troop newTroop, HexCoordinates endCoordinates, TacticalInfluenceManager newInfluenceMap, int strategy)
     {
         List<HexCoordinates> path = new List<HexCoordinates> {};
-        List<HexNode> validNodes = PathfindingDijkstra.GetValidNodes(newGridManager, newTroop, newInfluenceMap);
+        List<HexNode> validNodes = PathfindingDijkstra.GetValidNodes(newGridManager, newTroop, newInfluenceMap, strategy);
         foreach(HexNode node in validNodes)
         {
             if(node.coordinates.Q == endCoordinates.Q && node.coordinates.R == endCoordinates.R)
@@ -187,5 +189,60 @@ public class PathfindingManager
             }
         }
         return path;
+    }
+
+    // ================================
+    // Cosas para la prioridad con los mapas de influencia
+    // ================================
+    /*
+    Los números de las estrategias significan:
+    1-Todos los mapas
+    2-El mapa de seguridad
+    3-El mapa de estructuras
+    4-El mapa de aliados
+    5-El mapa de enemigos
+    */
+    protected static float GetInfluencePriority(HexCoordinates coordinates, TacticalInfluenceManager inflenceMap)
+    {
+        float priority = 0;
+
+        // Comprobamos que influenceMap exista antes de consultar la influencia
+        if (influenceMap == null)
+        {
+            return priority;
+        }
+
+        float influence;
+        switch(strategy){
+            case 1:
+                influence = influenceMap.GetAllInfluence(gridManager, coordinates, troop);
+                break;
+            case 2:
+                influence = influenceMap.GetSecurityInfluence(gridManager, coordinates, troop);
+                break;
+            case 3:
+                influence = influenceMap.GetStructureInfluence(gridManager, coordinates, troop);
+                break;
+            case 4:
+                influence = influenceMap.GetAlliedInfluence(gridManager, coordinates, troop);
+                break;
+            case 5:
+                influence = influenceMap.GetEnemyInfluence(gridManager, coordinates, troop);
+                break;
+            default:
+                influence = 0;
+                Debug.Log("No se ha encontrado estategia, el valor está fuera de rango");
+                break;
+        }
+
+        influence = Mathf.Abs(influence);
+        priority -= influence;
+
+        if(priority == -Mathf.Infinity)
+        {
+            priority = Mathf.Infinity;
+        }
+
+        return priority;
     }
 }

@@ -68,7 +68,7 @@ public class LocalTroopAI
     private List<HexCell> Opciones()
     {
         var cells = new List<HexCell> { troop.currentCell };
-        foreach (HexCoordinates p in PathfindingDijkstra.GetValidPositions(grid,troop,maps))
+        foreach (HexCoordinates p in PathfindingDijkstra.GetValidPositions(grid,troop,maps,1))
         {
             HexCell c = grid.GetCell(p);
             if (c != null && Llegada(c) != null) cells.Add(c);
@@ -103,7 +103,7 @@ public class LocalTroopAI
             if (value > score) { score = value; best = c; }
         }
         Debug.Log("IA Local " + troop.name + ": prioriza retirada/seguridad.");
-        List<HexCoordinates> bestCoordinates = PathfindingManager.GetEndPath(grid, troop, best.Coordinates, maps);
+        List<HexCoordinates> bestCoordinates = PathfindingManager.GetEndPath(grid, troop, best.Coordinates, maps, 1);
         return MoverA(bestCoordinates);
     }
     private float DistanciaObjetivo(HexCell c)
@@ -135,7 +135,7 @@ public class LocalTroopAI
         if (best == troop.currentCell && !troop.currentCell.Coordinates.Equals(order.Destino))
             Debug.Log("IA Local " + troop.name + ": mantiene posición por alcance/seguridad.");
 
-        List<HexCoordinates> bestCoordinates = PathfindingManager.GetEndPath(grid, troop, best.Coordinates, maps);
+        List<HexCoordinates> bestCoordinates = PathfindingManager.GetEndPath(grid, troop, best.Coordinates, maps,1);
         return MoverA(bestCoordinates);
     }
     private bool SeleccionarEnemigo(bool lethal)

@@ -11,12 +11,13 @@ public class PathfindingDijkstra : PathfindingManager
     // ================================
     // Realizar Dijkstra
     // ================================
-    public static List<HexCoordinates> GetBestPosition(HexGridManager newGridManager, Troop newTroop, TacticalInfluenceManager newInfluenceMap)
+    public static List<HexCoordinates> GetBestPosition(HexGridManager newGridManager, Troop newTroop, TacticalInfluenceManager newInfluenceMap, int newStrategy)
     {
         //Iniciar el gridManager, tropa y el influence map
         gridManager = newGridManager;
         troop = newTroop;
         influenceMap = newInfluenceMap;
+        strategy = newStrategy;
 
         visiting.Clear();
         closed.Clear(); //para que no se guarden las listas
@@ -56,12 +57,13 @@ public class PathfindingDijkstra : PathfindingManager
     // ================================
     // Obtener posiciones validas con Dijkstra
     // ================================
-    public static List<HexCoordinates> GetValidPositions(HexGridManager newGridManager, Troop newTroop, TacticalInfluenceManager newInfluenceMap)
+    public static List<HexCoordinates> GetValidPositions(HexGridManager newGridManager, Troop newTroop, TacticalInfluenceManager newInfluenceMap, int newStrategy)
     {
         //Iniciar el gridManager, tropa y el influence map
         gridManager = newGridManager;
         troop = newTroop;
         influenceMap = newInfluenceMap;
+        strategy = newStrategy;
 
         visiting.Clear();
         closed.Clear();
@@ -90,12 +92,13 @@ public class PathfindingDijkstra : PathfindingManager
     // ================================
     // Obtener posiciones validas con Dijkstra
     // ================================
-    public static List<HexNode> GetValidNodes(HexGridManager newGridManager, Troop newTroop, TacticalInfluenceManager newInfluenceMap)
+    public static List<HexNode> GetValidNodes(HexGridManager newGridManager, Troop newTroop, TacticalInfluenceManager newInfluenceMap, int newStrategy)
     {
         //Iniciar el gridManager, tropa y el influence map
         gridManager = newGridManager;
         troop = newTroop;
         influenceMap = newInfluenceMap;
+        strategy = newStrategy;
 
         visiting.Clear();
         closed.Clear();
@@ -126,16 +129,7 @@ public class PathfindingDijkstra : PathfindingManager
     // ================================
     public static float CalculatePriority(HexCoordinates coordinates)
     {
-        float priority = 0;
-
-        // Comprobamos que influenceMap exista antes de consultar la influencia
-        if (influenceMap != null)
-        {
-            //priority -= influenceMap.GetTroopInfluence(gridManager, coordinates, troop);
-            float influence = influenceMap.GetTroopInfluence(gridManager, coordinates, troop);
-            influence = Mathf.Abs(influence);
-            priority -= influence;
-        }
+        float priority = GetInfluencePriority(coordinates, influenceMap);
 
         if(priority == -Mathf.Infinity)
         {

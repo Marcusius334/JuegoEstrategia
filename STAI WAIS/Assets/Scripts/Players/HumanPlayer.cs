@@ -229,7 +229,7 @@ public class HumanPlayer : Player
                 if (influenceMap == null) return;
 
                 //Mostramos las posiciones válidas:
-                validNodes = PathfindingDijkstra.GetValidNodes(gridManager, clickedTroop, influenceMap);
+                validNodes = PathfindingDijkstra.GetValidNodes(gridManager, clickedTroop, influenceMap, 1);
                 foreach(HexNode node in validNodes)
                 {
                     validPositions.Add(node.coordinates);
