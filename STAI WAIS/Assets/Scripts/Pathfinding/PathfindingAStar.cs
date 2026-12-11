@@ -60,7 +60,15 @@ public class PathfindingAStar : PathfindingManager
     // ================================
     public static float CalculatePriority(HexCoordinates coordinates, HexCoordinates start, HexCoordinates end)
     {
-        float priority = GetInfluencePriority(coordinates, influenceMap);
+        //obtener la influencia de seguridad
+        float security = GetInfluencePriority(coordinates, influenceMap);
+        //Convertir la influencia negativa en un coste positivo
+        float securityCost = Mathf.Max(0f, -security);
+        //Calcular distancia hasta el objetivo
+        float distanceCost = AxialDistance(coordinates, end) * 7f;
+
+        return security + distanceCost;
+        /*float priority = GetInfluencePriority(coordinates, influenceMap);
 
         if(priority == -Mathf.Infinity)
         {
@@ -71,7 +79,7 @@ public class PathfindingAStar : PathfindingManager
         // Usamos coordinates (la casilla evaluada) hasta end para que la heurística A* guíe hacia el objetivo
         priority += AxialDistance(coordinates, end) * 7f; //Mayor distancia = peor
 
-        return priority;
+        return priority;*/
     }
     // ================================
 
