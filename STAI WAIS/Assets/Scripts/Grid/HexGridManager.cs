@@ -74,19 +74,22 @@ public class HexGridManager : MonoBehaviour //Administra todo el tablero
 
             else if (cell.TerrainType == HexTerrainType.TerrenoAgujeroDeGusano)
             {
+                Debug.Log("Conectando");
                 if (agujeroDeGusano1 == null) //NO hay otro agujero de gusano encontrado aún:
                 {
                     //destinoAgujero = cell.Coordinates;
                     agujeroDeGusano1 = cell;
+                    Debug.Log("Conectando1");
                 }
 
                 else if (agujeroDeGusano2 == null) //NO hay otro agujero de gusano encontrado aún:
                 {
                     //destinoAgujero = cell.Coordinates;
                     agujeroDeGusano2 = cell;
+                    Debug.Log("Conectando2");
                 }
 
-                else //Ya se ha encontrado el otro agujero de gusano:
+                if(agujeroDeGusano1 != null && agujeroDeGusano2 != null) //Ya se ha encontrado el otro agujero de gusano:
                 {
                     if (!primerAgujeroConectado)
                     {
@@ -100,6 +103,7 @@ public class HexGridManager : MonoBehaviour //Administra todo el tablero
                         cell.SetDestinoAgujeroDeGusano(agujeroDeGusano2);
                         agujeroDeGusano2.SetDestinoAgujeroDeGusano(cell);
                     }
+                    Debug.Log("Conexióon");
                 }
             }
         }

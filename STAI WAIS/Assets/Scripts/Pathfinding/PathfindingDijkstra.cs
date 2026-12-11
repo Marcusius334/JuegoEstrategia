@@ -153,10 +153,11 @@ public class PathfindingDijkstra : PathfindingManager
             if (gridManager.GetTerrain(hex.coordinates).Type == HexTerrainType.TerrenoAgujeroDeGusano)
             {
                 HexCell agujeroDeGusano1 = gridManager.GetCell(hex.coordinates);
+                Debug.Log("GujeroOG");
 
                 if (agujeroDeGusano1 == null || agujeroDeGusano1.destino == null) continue;
                 HexCell agujeroDeGusano2 = agujeroDeGusano1.destino;
-
+                Debug.Log("Gujero");
 
                 HexNode hexGusano = new HexNode(agujeroDeGusano2.Coordinates, Mathf.Infinity, 0, hex);
                 List<HexCoordinates> neighborsCoordinates = GetNeighborsCoordinates(hexGusano);
@@ -167,6 +168,7 @@ public class PathfindingDijkstra : PathfindingManager
                         float newPriority = CalculatePriority(newCoordinate);
                         int currentMovement = 0;
                         HexNode newHex = new HexNode(newCoordinate, newPriority, currentMovement, hexGusano);
+                        Debug.Log("Gujerosss");
                         AddToVisiting(newHex);
                     }
                 }

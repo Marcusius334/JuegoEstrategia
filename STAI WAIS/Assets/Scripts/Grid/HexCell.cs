@@ -229,7 +229,6 @@ public class HexCell : MonoBehaviour //Representa cada hexágono individual que 
     public void SetDestinoAgujeroDeGusano(HexCell c)
     {
         if (terrainType != HexTerrainType.TerrenoAgujeroDeGusano) return;
-
         destino = c;
     }
 
