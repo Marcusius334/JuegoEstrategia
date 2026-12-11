@@ -91315,7 +91315,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
       propertyPath: cristal
-      value: 9999
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
       propertyPath: faction
@@ -91342,13 +91342,41 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1678639885}
     - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
-      propertyPath: troopPrefab
-      value: 
-      objectReference: {fileID: -4939925475776703209, guid: ced35092c1e4087459aa773a504a0808, type: 3}
-    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
       propertyPath: influenceManager
       value: 
       objectReference: {fileID: 703865990}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: availableTroopPrefabs.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: 'availableTroopPrefabs.Array.data[0]'
+      value: 
+      objectReference: {fileID: 5674261329887699120, guid: e8421c5cbecb7114c98a373cb95cb010, type: 3}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: 'availableTroopPrefabs.Array.data[1]'
+      value: 
+      objectReference: {fileID: -4939925475776703209, guid: ced35092c1e4087459aa773a504a0808, type: 3}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: 'availableTroopPrefabs.Array.data[2]'
+      value: 
+      objectReference: {fileID: -7495714381606187131, guid: 1c40c50ae6308254b8c652323a7b74d3, type: 3}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: 'availableTroopPrefabs.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2074064472521130050, guid: 4d365e191bcc5ff488714b714e25b37e, type: 3}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: 'availableTroopPrefabs.Array.data[4]'
+      value: 
+      objectReference: {fileID: -8720059250120229199, guid: 6ea7b60c1dbaf854ab0d0548fd6d3174, type: 3}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: 'availableTroopPrefabs.Array.data[5]'
+      value: 
+      objectReference: {fileID: -9033096892636416898, guid: 4437d0baa20cca44b86442b5f1fed441, type: 3}
+    - target: {fileID: 6522023628248702051, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
+      propertyPath: 'availableTroopPrefabs.Array.data[6]'
+      value: 
+      objectReference: {fileID: -6378629955758997280, guid: d5700a2eb6b0a6a4885f230a3de2848a, type: 3}
     - target: {fileID: 6760899455878015759, guid: 2ca32107412a88a409242e24d0d75cd1, type: 3}
       propertyPath: m_Name
       value: AIPlayer
@@ -125537,11 +125565,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9178774287994692858, guid: 1a11af9401a128a43a031d77b30399c5, type: 3}
       propertyPath: tritio
-      value: 9999
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9178774287994692858, guid: 1a11af9401a128a43a031d77b30399c5, type: 3}
       propertyPath: cristal
-      value: 9999
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9178774287994692858, guid: 1a11af9401a128a43a031d77b30399c5, type: 3}
       propertyPath: faction
@@ -125549,11 +125577,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9178774287994692858, guid: 1a11af9401a128a43a031d77b30399c5, type: 3}
       propertyPath: chatarra
-      value: 9999
+      value: 900
       objectReference: {fileID: 0}
     - target: {fileID: 9178774287994692858, guid: 1a11af9401a128a43a031d77b30399c5, type: 3}
       propertyPath: creditos
-      value: 9999
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 9178774287994692858, guid: 1a11af9401a128a43a031d77b30399c5, type: 3}
       propertyPath: gameManager
