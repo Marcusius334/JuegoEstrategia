@@ -129,14 +129,12 @@ public class PathfindingDijkstra : PathfindingManager
     // ================================
     public static float CalculatePriority(HexCoordinates coordinates)
     {
-        float priority = GetInfluencePriority(coordinates, influenceMap);
+        //obtener la influencia de seguridad
+        float security = GetInfluencePriority(coordinates, influenceMap);
+        //Convertir la influencia negativa en un coste positivo
+        float securityCost = Mathf.Max(0f, -security);
 
-        if(priority == -Mathf.Infinity)
-        {
-            priority = Mathf.Infinity;
-        }
-
-        return priority;
+        return securityCost;
     }
     // ================================
 

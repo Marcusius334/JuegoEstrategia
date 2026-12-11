@@ -67,7 +67,7 @@ public class PathfindingAStar : PathfindingManager
         //Calcular distancia hasta el objetivo
         float distanceCost = AxialDistance(coordinates, end) * 7f;
 
-        return security + distanceCost;
+        return securityCost + distanceCost;
         /*float priority = GetInfluencePriority(coordinates, influenceMap);
 
         if(priority == -Mathf.Infinity)
