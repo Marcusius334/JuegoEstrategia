@@ -444,7 +444,7 @@ MonoBehaviour:
   name: Ala-B
   descripcion: "Una mejora del Ala-X, mayor aguante, vida, ataque, movimiento y rango.
     Especializada en la destrucci\xF3n de otras naves."
-  impSprite: {fileID: 0}
+  impSprite: {fileID: 5339220066031868377, guid: 3714e88fe1f638b43a957b1caa0180fe, type: 3}
   factionSkins:
   - faction: 0
     factionTroopName: Ala-B

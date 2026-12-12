@@ -452,7 +452,7 @@ MonoBehaviour:
   name: Ala-U
   descripcion: Nave bombardera mejorada, cuenta con un mayor poder ofensivo y defensivo.
     Ideal para abrirse paso y detruir todo tipo de estructuras o naves pesadas
-  impSprite: {fileID: 0}
+  impSprite: {fileID: -512339760866797728, guid: a4a290710799829438ac291118f7e9ea, type: 3}
   factionSkins:
   - faction: 0
     factionTroopName: Ala-U

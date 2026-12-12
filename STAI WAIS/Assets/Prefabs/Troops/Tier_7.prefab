@@ -459,7 +459,7 @@ MonoBehaviour:
   descripcion: Perfeccionamiento final del Ala-X, mejora defensiva, ofensiva, de
     velocidad y alcance. Resulta en un equilibrio sensacional con una gran fuerza
     ofensiva contra otras naves
-  impSprite: {fileID: 0}
+  impSprite: {fileID: 6195373481580250214, guid: 0fca3fb6f0ff08f47bf01c08f7c08610, type: 3}
   factionSkins:
   - faction: 0
     factionTroopName: Ala-E
