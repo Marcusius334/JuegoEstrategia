@@ -86,7 +86,11 @@ public class LocalTroopAI
                 path.Add(grid.GetCell(coordinate));
             }
         }
-
+        if (path.Count == 0)
+        {
+            Debug.LogWarning("IA Local " + troop.name + ": camino vacío, mantiene posición.");
+            return NodeState.Success;
+        }
         if (path[0] == null || path[0] == troop.currentCell) return NodeState.Success;
         blackboard.Set("MoveDestination", c);
         troop.MovePath(path,grid);

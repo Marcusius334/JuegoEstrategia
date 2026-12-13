@@ -20,7 +20,7 @@ public class PathfindingAStar : PathfindingManager
         //Iniciar el primer nodo
         HexCoordinates coordinates = troop.currentCell.Coordinates;
         Terrain terrain = gridManager.GetTerrain(coordinates);
-        float priority = CalculatePriority(coordinates, coordinates, endCoordinates);
+        float priority = CalculatePriority(coordinates, coordinates, endCoordinates,0f);
         HexNode start = new HexNode(coordinates, priority, troop.velocity, null);
         AddToVisiting(start);
 
