@@ -68,7 +68,7 @@ public class LocalTroopAI
     private List<HexCell> Opciones()
     {
         var cells = new List<HexCell> { troop.currentCell };
-        foreach (HexCoordinates p in PathfindingDijkstra.GetValidPositions(grid,troop,maps,1))
+        foreach (HexCoordinates p in PathfindingDijkstra.GetValidPositions(grid,troop,maps,2)) //la retirada debe priorizar la seguridad
         {
             HexCell c = grid.GetCell(p);
             if (c != null && Llegada(c) != null) cells.Add(c);
@@ -139,7 +139,30 @@ public class LocalTroopAI
         if (best == troop.currentCell && !troop.currentCell.Coordinates.Equals(order.Destino))
             Debug.Log("IA Local " + troop.name + ": mantiene posición por alcance/seguridad.");
 
-        List<HexCoordinates> bestCoordinates = PathfindingManager.GetEndPath(grid, troop, best.Coordinates, maps,1);
+
+        //seguún el rol usa unos mapas u otros
+        int strategy = 1;
+
+        switch (order.Rol)
+        {
+            case RolIA.Retirada:
+                strategy = 2;
+                break;
+
+            case RolIA.Reagruparse:
+                strategy = 4;
+                break;
+
+            case RolIA.CazarObjetivo:
+                strategy = 5;
+                break;
+
+            case RolIA.AtacarBase:
+                strategy = 1;
+                break;
+        }
+
+        List<HexCoordinates> bestCoordinates = PathfindingManager.GetEndPath(grid, troop, best.Coordinates, maps,strategy);
         return MoverA(bestCoordinates);
     }
     private bool SeleccionarEnemigo(bool lethal)
