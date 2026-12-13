@@ -105,5 +105,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Structure
   structureType: 0
-  recursosPorTurno: 10
+  recursosPorTurno: 150
   strategicValue: 5
