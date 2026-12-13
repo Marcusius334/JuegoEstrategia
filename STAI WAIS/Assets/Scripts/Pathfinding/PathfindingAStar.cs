@@ -58,7 +58,7 @@ public class PathfindingAStar : PathfindingManager
     // ================================
     // Obtener la prioidad de una casilla
     // ================================
-    public static float CalculatePriority(HexCoordinates coordinates, HexCoordinates start, HexCoordinates end)
+    public static float CalculatePriority(HexCoordinates coordinates, HexCoordinates start, HexCoordinates end, float lastPriority)
     {
         //obtener la influencia de seguridad
         float security = GetInfluencePriority(coordinates, influenceMap);
@@ -67,7 +67,7 @@ public class PathfindingAStar : PathfindingManager
         //Calcular distancia hasta el objetivo
         float distanceCost = AxialDistance(coordinates, end) * 7f;
 
-        return securityCost + distanceCost;
+        return securityCost + distanceCost + lastPriority;
         /*float priority = GetInfluencePriority(coordinates, influenceMap);
 
         if(priority == -Mathf.Infinity)
@@ -109,7 +109,7 @@ public class PathfindingAStar : PathfindingManager
                 {
                     if(gridManager.CoordinateInWorld(newCoordinate)){
                         Terrain newTerrain = gridManager.GetTerrain(newCoordinate);
-                        float newPriority = CalculatePriority(newCoordinate, start, end);
+                        float newPriority = CalculatePriority(newCoordinate, start, end, hex.priority);
                         int currentMovement = 0;
                         HexNode newHex = new HexNode(newCoordinate, newPriority, currentMovement, hexGusano);
                         AddToVisiting(newHex);
@@ -125,7 +125,7 @@ public class PathfindingAStar : PathfindingManager
                 {
                     if(gridManager.CoordinateInWorld(newCoordinate)){
                         Terrain newTerrain = gridManager.GetTerrain(newCoordinate);
-                        float newPriority = CalculatePriority(newCoordinate, start, end);
+                        float newPriority = CalculatePriority(newCoordinate, start, end, hex.priority);
                         int currentMovement = CalculateMovement(hex, newTerrain);
                         HexNode newHex = new HexNode(newCoordinate, newPriority, currentMovement, hex);
                         AddToVisiting(newHex);
@@ -148,7 +148,7 @@ public class PathfindingAStar : PathfindingManager
                     {
                         if(gridManager.CoordinateInWorld(newCoordinate)){
                             Terrain newTerrain = gridManager.GetTerrain(newCoordinate);
-                            float newPriority = CalculatePriority(newCoordinate, start, end);
+                            float newPriority = CalculatePriority(newCoordinate, start, end, newHex.priority);
                             newPriority -= 1;//Bonus extra por estar cerca o en el camino ideal (es uno porque si tiene muchos vecinos puede que aumente demasiado si fuera mas de 1)
                             int currentMovement = CalculateMovement(hex, newTerrain);
                             HexNode neighborHex = new HexNode(newCoordinate, newPriority, currentMovement, hex);
