@@ -146,7 +146,11 @@ public class PathfindingManager
         List<HexCoordinates> path = new List<HexCoordinates> {};
         while(node.parent != null)
         {
-            path.Add(node.coordinates);
+            if (gridManager.GetTerrain(node.coordinates).Type != HexTerrainType.TerrenoAgujeroDeGusano)
+            {
+                path.Add(node.coordinates);
+            }
+            
             node = node.parent;
         }
         return path;

@@ -80,7 +80,7 @@ public class PathfindingDijkstra : PathfindingManager
         List<HexCoordinates> validpositions = new List<HexCoordinates> {};
         foreach(HexNode hex in closed)
         {
-            if (!CellIsOccupied(hex))
+            if (!CellIsOccupied(hex) && gridManager.GetTerrain(hex.coordinates).Type != HexTerrainType.TerrenoAgujeroDeGusano)
             {
                 validpositions.Add(hex.coordinates);
             }
@@ -115,7 +115,7 @@ public class PathfindingDijkstra : PathfindingManager
         List<HexNode> validpositions = new List<HexNode> {};
         foreach(HexNode hex in closed)
         {
-            if (!CellIsOccupied(hex))
+            if (!CellIsOccupied(hex) && gridManager.GetTerrain(hex.coordinates).Type != HexTerrainType.TerrenoAgujeroDeGusano)
             {
                 validpositions.Add(hex);
             }
