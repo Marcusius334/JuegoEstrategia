@@ -80,7 +80,7 @@ public class PathfindingDijkstra : PathfindingManager
         List<HexCoordinates> validpositions = new List<HexCoordinates> {};
         foreach(HexNode hex in closed)
         {
-            if (!CellIsOccupied(hex) && gridManager.GetTerrain(hex.coordinates).Type != HexTerrainType.TerrenoAgujeroDeGusano)
+            if (!CellIsOccupied(hex) && gridManager.GetTerrain(hex.coordinates).Type != HexTerrainType.TerrenoAgujeroDeGusano && hex.priority != Mathf.Infinity)
             {
                 validpositions.Add(hex.coordinates);
             }
@@ -115,7 +115,7 @@ public class PathfindingDijkstra : PathfindingManager
         List<HexNode> validpositions = new List<HexNode> {};
         foreach(HexNode hex in closed)
         {
-            if (!CellIsOccupied(hex) && gridManager.GetTerrain(hex.coordinates).Type != HexTerrainType.TerrenoAgujeroDeGusano)
+            if (!CellIsOccupied(hex) && gridManager.GetTerrain(hex.coordinates).Type != HexTerrainType.TerrenoAgujeroDeGusano && hex.priority != Mathf.Infinity)
             {
                 validpositions.Add(hex);
             }
@@ -148,40 +148,51 @@ public class PathfindingDijkstra : PathfindingManager
             //Sacar el nodo más prioritario de visiting y comprobar si le queda movimiento
             HexNode hex = PopVisiting();
 
-            if (gridManager.GetTerrain(hex.coordinates).Type == HexTerrainType.TerrenoAgujeroDeGusano)
-            {
-                HexCell agujeroDeGusano1 = gridManager.GetCell(hex.coordinates);
-                Debug.Log("GujeroOG");
-
-                if (agujeroDeGusano1 == null || agujeroDeGusano1.destino == null) continue;
-                HexCell agujeroDeGusano2 = agujeroDeGusano1.destino;
-                Debug.Log("Gujero");
-
-                HexNode hexGusano = new HexNode(agujeroDeGusano2.Coordinates, Mathf.Infinity, 0, hex);
-                List<HexCoordinates> neighborsCoordinates = GetNeighborsCoordinates(hexGusano);
-                foreach(HexCoordinates newCoordinate in neighborsCoordinates)
+            if(hex.priority != Mathf.Infinity){
+                if (gridManager.GetTerrain(hex.coordinates).Type == HexTerrainType.TerrenoAgujeroDeGusano)
                 {
-                    if(gridManager.CoordinateInWorld(newCoordinate)){
-                        Terrain newTerrain = gridManager.GetTerrain(newCoordinate);
-                        float newPriority = CalculatePriority(newCoordinate);
-                        int currentMovement = 0;
-                        HexNode newHex = new HexNode(newCoordinate, newPriority, currentMovement, hexGusano);
-                        Debug.Log("Gujerosss");
-                        AddToVisiting(newHex);
+                    HexCell agujeroDeGusano1 = gridManager.GetCell(hex.coordinates);
+                    Debug.Log("GujeroOG");
+
+                    if (agujeroDeGusano1 == null || agujeroDeGusano1.destino == null) continue;
+                    HexCell agujeroDeGusano2 = agujeroDeGusano1.destino;
+                    Debug.Log("Gujero");
+
+                    HexNode hexGusano = new HexNode(agujeroDeGusano2.Coordinates, Mathf.Infinity, 0, hex);
+                    List<HexCoordinates> neighborsCoordinates = GetNeighborsCoordinates(hexGusano);
+                    foreach(HexCoordinates newCoordinate in neighborsCoordinates)
+                    {
+                        if(gridManager.CoordinateInWorld(newCoordinate)){
+                            Terrain newTerrain = gridManager.GetTerrain(newCoordinate);
+                            float newPriority = CalculatePriority(newCoordinate);
+                            int currentMovement = 0;
+                            
+                            foreach(HexTerrainType impassableTerrain in troop.impassableTerrains)
+                            {
+                                if (gridManager.GetTerrain(hex.coordinates).Type == impassableTerrain)
+                                {
+                                    newPriority = Mathf.Infinity;
+                                }
+                            }  
+                        
+                            HexNode newHex = new HexNode(newCoordinate, newPriority, currentMovement, hexGusano);
+                            Debug.Log("Gujerosss");
+                            AddToVisiting(newHex);
+                        }
                     }
                 }
-            }
-            else if(hex.currentMovementPoints > 0){
-                //Obtener sus vecinos y meter los vecinos en visiting
-                List<HexCoordinates> neighborsCoordinates = GetNeighborsCoordinates(hex);
-                foreach(HexCoordinates newCoordinate in neighborsCoordinates)
-                {
-                    if(gridManager.CoordinateInWorld(newCoordinate)){
-                        Terrain newTerrain = gridManager.GetTerrain(newCoordinate);
-                        float newPriority = CalculatePriority(newCoordinate);
-                        int currentMovement = CalculateMovement(hex, newTerrain);
-                        HexNode newHex = new HexNode(newCoordinate, newPriority, currentMovement, hex);
-                        AddToVisiting(newHex);
+                else if(hex.currentMovementPoints > 0){
+                    //Obtener sus vecinos y meter los vecinos en visiting
+                    List<HexCoordinates> neighborsCoordinates = GetNeighborsCoordinates(hex);
+                    foreach(HexCoordinates newCoordinate in neighborsCoordinates)
+                    {
+                        if(gridManager.CoordinateInWorld(newCoordinate)){
+                            Terrain newTerrain = gridManager.GetTerrain(newCoordinate);
+                            float newPriority = CalculatePriority(newCoordinate);
+                            int currentMovement = CalculateMovement(hex, newTerrain);
+                            HexNode newHex = new HexNode(newCoordinate, newPriority, currentMovement, hex);
+                            AddToVisiting(newHex);
+                        }
                     }
                 }
             }

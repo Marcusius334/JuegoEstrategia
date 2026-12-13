@@ -93,72 +93,84 @@ public class PathfindingAStar : PathfindingManager
             //Sacar el nodo más prioritario de visiting (no comprobamos el movimiento, eso se mira más tarde)
             HexNode hex = PopVisiting();
 
-            Terrain currentTerrain = gridManager.GetTerrain(hex.coordinates);
+            if(hex.priority != Mathf.Infinity){
 
-            if (currentTerrain != null && currentTerrain.Type == HexTerrainType.TerrenoAgujeroDeGusano)
-            {
-                HexCell agujeroDeGusano1 = gridManager.GetCell(hex.coordinates);
-                // Evitamos error si el agujero de gusano aún no tiene destino conectado
-                if (agujeroDeGusano1 == null || agujeroDeGusano1.destino == null) continue;
-                HexCell agujeroDeGusano2 = agujeroDeGusano1.destino;
+                Terrain currentTerrain = gridManager.GetTerrain(hex.coordinates);
 
-
-                HexNode hexGusano = new HexNode(agujeroDeGusano2.Coordinates, Mathf.Infinity, 0, hex);
-                List<HexCoordinates> neighborsCoordinates = GetNeighborsCoordinates(hexGusano);
-                foreach(HexCoordinates newCoordinate in neighborsCoordinates)
+                if (currentTerrain != null && currentTerrain.Type == HexTerrainType.TerrenoAgujeroDeGusano)
                 {
-                    if(gridManager.CoordinateInWorld(newCoordinate)){
-                        Terrain newTerrain = gridManager.GetTerrain(newCoordinate);
-                        float newPriority = CalculatePriority(newCoordinate, start, end, hex.priority);
-                        int currentMovement = 0;
-                        HexNode newHex = new HexNode(newCoordinate, newPriority, currentMovement, hexGusano);
-                        AddToVisiting(newHex);
-                    }
-                }
-            }
-            else
-            //Si estamos en end paramos
-            if(!hex.SameCoordinates(end)){
-                //Obtener sus vecinos y meter los vecinos en visiting
-                List<HexCoordinates> neighborsCoordinates = GetNeighborsCoordinates(hex);
-                foreach(HexCoordinates newCoordinate in neighborsCoordinates)
-                {
-                    if(gridManager.CoordinateInWorld(newCoordinate)){
-                        Terrain newTerrain = gridManager.GetTerrain(newCoordinate);
-                        float newPriority = CalculatePriority(newCoordinate, start, end, hex.priority);
-                        int currentMovement = CalculateMovement(hex, newTerrain);
-                        HexNode newHex = new HexNode(newCoordinate, newPriority, currentMovement, hex);
-                        AddToVisiting(newHex);
-                    }
-                }
-            }
-            else
-            {
-                //Al llegar al final obtenemos el camino idóneo y bufamos esas casillas y las de alrededor
-                while (hex != null && !hex.SameCoordinates(start))
-                {
-                    HexNode newHex = hex.parent;
-                    // Evitamos NullReferenceException al llegar al nodo raíz (parent == null)
-                    if (newHex == null) break;
-                    newHex.priority -= 2;
+                    HexCell agujeroDeGusano1 = gridManager.GetCell(hex.coordinates);
+                    // Evitamos error si el agujero de gusano aún no tiene destino conectado
+                    if (agujeroDeGusano1 == null || agujeroDeGusano1.destino == null) continue;
+                    HexCell agujeroDeGusano2 = agujeroDeGusano1.destino;
 
-                    //Obtener sus vecinos, bufarlos y meterlos en closed
-                    List<HexCoordinates> neighborsCoordinates = GetNeighborsCoordinates(newHex);
+
+                    HexNode hexGusano = new HexNode(agujeroDeGusano2.Coordinates, Mathf.Infinity, 0, hex);
+                    List<HexCoordinates> neighborsCoordinates = GetNeighborsCoordinates(hexGusano);
                     foreach(HexCoordinates newCoordinate in neighborsCoordinates)
                     {
                         if(gridManager.CoordinateInWorld(newCoordinate)){
                             Terrain newTerrain = gridManager.GetTerrain(newCoordinate);
-                            float newPriority = CalculatePriority(newCoordinate, start, end, newHex.priority);
-                            newPriority -= 1;//Bonus extra por estar cerca o en el camino ideal (es uno porque si tiene muchos vecinos puede que aumente demasiado si fuera mas de 1)
-                            int currentMovement = CalculateMovement(hex, newTerrain);
-                            HexNode neighborHex = new HexNode(newCoordinate, newPriority, currentMovement, hex);
-                            AddToClosed(neighborHex);
+                            float newPriority = CalculatePriority(newCoordinate, start, end, hex.priority);
+                            int currentMovement = 0;
+
+                            foreach(HexTerrainType impassableTerrain in troop.impassableTerrains)
+                            {
+                                if (gridManager.GetTerrain(hex.coordinates).Type == impassableTerrain)
+                                {
+                                    newPriority = Mathf.Infinity;
+                                }
+                            } 
+
+                            HexNode newHex = new HexNode(newCoordinate, newPriority, currentMovement, hexGusano);
+                            AddToVisiting(newHex);
                         }
                     }
-
-                    hex = newHex;
                 }
-                break;
+                else
+                //Si estamos en end paramos
+                if(!hex.SameCoordinates(end)){
+                    //Obtener sus vecinos y meter los vecinos en visiting
+                    List<HexCoordinates> neighborsCoordinates = GetNeighborsCoordinates(hex);
+                    foreach(HexCoordinates newCoordinate in neighborsCoordinates)
+                    {
+                        if(gridManager.CoordinateInWorld(newCoordinate)){
+                            Terrain newTerrain = gridManager.GetTerrain(newCoordinate);
+                            float newPriority = CalculatePriority(newCoordinate, start, end, hex.priority);
+                            int currentMovement = CalculateMovement(hex, newTerrain);
+                            HexNode newHex = new HexNode(newCoordinate, newPriority, currentMovement, hex);
+                            AddToVisiting(newHex);
+                        }
+                    }
+                }
+                else
+                {
+                    //Al llegar al final obtenemos el camino idóneo y bufamos esas casillas y las de alrededor
+                    while (hex != null && !hex.SameCoordinates(start))
+                    {
+                        HexNode newHex = hex.parent;
+                        // Evitamos NullReferenceException al llegar al nodo raíz (parent == null)
+                        if (newHex == null) break;
+                        newHex.priority -= 2;
+
+                        //Obtener sus vecinos, bufarlos y meterlos en closed
+                        List<HexCoordinates> neighborsCoordinates = GetNeighborsCoordinates(newHex);
+                        foreach(HexCoordinates newCoordinate in neighborsCoordinates)
+                        {
+                            if(gridManager.CoordinateInWorld(newCoordinate)){
+                                Terrain newTerrain = gridManager.GetTerrain(newCoordinate);
+                                float newPriority = CalculatePriority(newCoordinate, start, end, newHex.priority);
+                                newPriority -= 1;//Bonus extra por estar cerca o en el camino ideal (es uno porque si tiene muchos vecinos puede que aumente demasiado si fuera mas de 1)
+                                int currentMovement = CalculateMovement(hex, newTerrain);
+                                HexNode neighborHex = new HexNode(newCoordinate, newPriority, currentMovement, hex);
+                                AddToClosed(neighborHex);
+                            }
+                        }
+
+                        hex = newHex;
+                    }
+                    break;
+                }
             }
         }
     }
