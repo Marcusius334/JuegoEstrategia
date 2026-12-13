@@ -104,7 +104,7 @@ public class AIPlayer : Player
         influenceManager.RefreshMaps(this);
     }
 
-    private bool NecesitaRecursos() => chatarra < 600 || creditos < 300 || tritio < 60 || cristal < 2;
+    private bool NecesitaRecursos() => chatarra < 600 || creditos < 300 || tritio < 60 || cristal < 1;
     private bool HayObjetivosEconomicos() => structures.Exists(s => s.ControllingPLayer != this);
     private float Fuerza(List<Troop> list)
     {
@@ -130,7 +130,7 @@ public class AIPlayer : Player
         turnPrepared = true;
         _blackboard.Clear();
         _strategyTree.Evaluate();
-        _constructionTree.Evaluate(); // una construcción por turno, como antes
+        _constructionTree.Evaluate(); // una construcción por turno, para nivelarlo y que no nos parta el culo
     }
 
     public void PerformMovementPhase()
@@ -141,7 +141,7 @@ public class AIPlayer : Player
         _strategyTree.Evaluate();
         EvaluarEstrategiaGlobal();
         Debug.Log("IA Global: " + estrategiaActual);
-        // Primero todas las naves reciben sus órdenes; después actúan por su cuenta.
+        // Primero todas las naves reciben sus ordenes; despues actuan por su cuenta.
         foreach (Troop t in myTroops) t.RecibirOrdenIA(_globalPlan[t]);
         foreach (Troop t in myTroops) t.EjecutarMovimientoIA(gridManager, influenceManager);
     }
@@ -149,7 +149,7 @@ public class AIPlayer : Player
     public void PerformAttackPhase()
     {
         if (!PrepararReferencias()) return;
-        // Las tropas conservan su orden. Cada árbol local decide el ataque.
+        // Las tropas conservan su orden. Cada arbol local decide el ataque que quiere hacer.
         foreach (Troop t in myTroops)
         {
             if (t == null || t.hp <= 0) continue;
@@ -159,7 +159,7 @@ public class AIPlayer : Player
         turnPrepared = false;
     }
 
-    private float PesoRecurso(ResourceType r)
+    private float PesoRecurso(ResourceType r)  // esto lo hice para que algunos recursos tengan máspesos que otros y decida a por cual ir
     {
         switch (r)
         {
@@ -208,7 +208,7 @@ public class AIPlayer : Player
         _globalPlan.Clear();
         var reserved = new HashSet<HexCoordinates>();
         var assigned = new Dictionary<Structure, int>();
-        // Mantener guarniciones existentes: la propiedad depende de la mayoría adyacente.
+        // Mantener guarniciones existentes: la propiedad depende de la mayoria adyacente.
         foreach (Structure s in structures)
         {
             if (s.ControllingPLayer != this) continue;
@@ -254,7 +254,7 @@ public class AIPlayer : Player
                 if (cell == null) continue;
                 float score = s.recursosPorTurno * PesoRecurso(s.ResourceProduced) + s.StrategicValue * 5f
                     - Vecinos(s,false) * 120f - pos.DistanceTo(cell.Coordinates) * 35f
-                    + influenceManager.SecurityMap.GetInfluence(cell.Coordinates) * .1f;
+                    + influenceManager.SecurityMap.GetInfluence(cell.Coordinates) * .5f;
                 if (score > bestValue) { best = s; bestCell = cell; bestValue = score; }
             }
             if (best != null && (estrategiaActual == EstrategiaIA.Recolectar || estrategiaActual == EstrategiaIA.Expandirse))
