@@ -20,10 +20,10 @@ public class Player : MonoBehaviour
 
     //[Header("Managers")]
     //public GameManager gameManager;
-
+/*
     void Start()
     {
-        /* if (this is HumanPlayer)
+         if (this is HumanPlayer)
         {
             chatarra = gameManager.j_chatarra;
             creditos = gameManager.j_creditos;
@@ -36,8 +36,8 @@ public class Player : MonoBehaviour
             creditos = gameManager.ia_creditos;
             tritio = gameManager.ia_tritio;
             cristal = gameManager.ia_cristal;
-        } */
-    }
+        } 
+    }*/
 
     public void ActualizarMapasInfluencia()
     {
